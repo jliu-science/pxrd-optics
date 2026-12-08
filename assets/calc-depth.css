@@ -1,0 +1,73 @@
+/* PXRD Optics — sample-fit calculator: depth layer on top of look 11.
+   Plaster ground → raised white control card → raised dark instrument body
+   → recessed optical window → raised readout panel. */
+
+body { background: #f6f5f1; }
+
+/* raised white control card */
+.bench > .controls {
+  padding: 20px; background: #fff; border: 1px solid rgba(20, 21, 24, .09); border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(20, 21, 24, .04), 0 6px 20px rgba(20, 21, 24, .03);
+}
+
+/* segmented controls: crisp two-state, no grey middle state */
+.seg { background: #fff; border-color: rgba(20, 21, 24, .16); border-radius: 6px; }
+.seg button, .seg label { background: #fff; color: var(--ink); transition: none; }
+.seg button:hover, .seg label:hover { background: #f4f3ef; }
+.seg button.active, .seg label:has(input:checked),
+.seg button.active:hover, .seg label:has(input:checked):hover { background: #141518; color: #fff; }
+.seg label:has(input:checked) small { opacity: .8; }
+
+/* preset: recessed groove with a raised pill */
+#preset.seg { gap: 3px; padding: 3px; background: #efeee9; border: 0; border-radius: 8px; box-shadow: inset 0 1px 2px rgba(20, 21, 24, .08); }
+#preset.seg button { border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); padding: 8px 4px; font: 500 13px/1.2 var(--sans); letter-spacing: 0; }
+#preset.seg button:hover { background: rgba(255, 255, 255, .6); color: var(--ink); }
+#preset.seg button.active { background: #141518; color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 2px 6px rgba(20, 21, 24, .12); }
+
+/* sliders: recessed track, ink fill, solid white knob */
+input[type=range].range { height: 22px; }
+input[type=range].range::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 4px;
+  background: linear-gradient(to right, #141518 0 var(--pct), #e4e2dc var(--pct) 100%);
+  box-shadow: inset 0 1px 1px rgba(20, 21, 24, .12);
+}
+input[type=range].range::-moz-range-track { height: 4px; border-radius: 4px; background: #e4e2dc; box-shadow: inset 0 1px 1px rgba(20, 21, 24, .12); }
+input[type=range].range::-moz-range-progress { height: 4px; border-radius: 4px; background: #141518; }
+input[type=range].range::-webkit-slider-thumb {
+  width: 16px; height: 16px; margin-top: -6px; background: #fff; border: 1.5px solid #141518; box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+input[type=range].range::-moz-range-thumb { width: 13px; height: 13px; background: #fff; border: 1.5px solid #141518; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); }
+
+/* dark instrument body */
+.stage .vp {
+  background: #16191f; border: 1px solid rgba(255, 255, 255, .08); border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 17, 21, .16), 0 2px 6px rgba(15, 17, 21, .08), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.stage .vp .status { border-bottom: 0; }
+
+/* recessed optical window: deep floor, inner shadow, vignette, 3 % ruler grid */
+.stage .vp > svg {
+  width: calc(100% - 24px); margin: 0 12px; border-radius: 8px;
+  background:
+    linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px) 0 0 / 20px 20px,
+    radial-gradient(ellipse at 50% 45%, #1a1e26 0%, #0d0f13 62%, #0b0d10 100%);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(0, 0, 0, .35), 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+/* readout panel */
+.stage .vp .readout { margin-top: 12px; background: #1a1d24; border-top: 1px solid rgba(255, 255, 255, .08); }
+.stage .vp .readout + .readout { margin-top: 0; }
+.stage .vp .readout > div { border-left-color: rgba(255, 255, 255, .06); }
+.stage .vp .vp-foot { background: #1a1d24; border-top-color: rgba(255, 255, 255, .06); }
+
+/* beam: graded light with a soft halo; metal and sample with a hairline highlight */
+.stage .vp .f-beam { fill: url(#beam-grad); }
+.stage .vp .s-beam { stroke: url(#beam-grad); filter: url(#beam-glow); }
+.stage .vp .f-metal { stroke: rgba(255, 255, 255, .22); stroke-width: 1; }
+.stage .vp .s-safe { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .35)); }
+
+@media (max-width: 760px) {
+  .bench > .controls { padding: 16px; }
+  .bench > .stage { background: #f6f5f1; }
+}

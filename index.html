@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PXRD Optics · Powder X-ray diffraction optics</title>
-  <meta name="description" content="Interactive explanations of powder X-ray diffraction optics (Soller slits, divergence slits, beam masks, sample illumination) and instrument-specific calculators.">
+  <meta name="description" content="Interactive explanations of powder X-ray diffraction optics (Soller slits, divergence slits, beam masks, sample illumination) and geometry calculators for Bragg–Brentano diffractometers.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="assets/look.css?v=14">
@@ -28,7 +28,7 @@
     .bp .flow { stroke-dasharray: 2 10; animation: flow 1.4s linear infinite; }
     @keyframes flow { to { stroke-dashoffset: -24; } }
 
-    .home-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; padding: 48px 0 0; }
+    .home-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; padding: 48px 0 0; }
     .home-grid section { scroll-margin-top: 72px; }
     .home-grid h2 { margin-bottom: 4px; }
     .home-grid .sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
@@ -43,14 +43,26 @@
     .path .go { grid-column: 3; grid-row: 1; font: 400 13px/1.5 var(--sans); color: var(--faint); transition: transform .15s, color .15s; }
     .path a:hover .go, .path a:focus-visible .go, .path a.hl .go { color: var(--ink); transform: translateX(3px); }
     .path a:hover .no, .path a:focus-visible .no, .path a.hl .no { color: var(--jade); }
-    .cards { border-top: 1px solid var(--ink); }
-    .card { display: block; padding: 18px 0 20px; border-bottom: 1px solid var(--line); text-decoration: none; }
-    .card .mk { font: 500 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .card .tt { display: block; margin: 8px 0 6px; font: 400 22px/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); }
-    .card .ds { display: block; font: 400 12.5px/1.5 var(--mono); color: var(--ink-2); }
-    .card .go { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2); transition: transform .15s, color .15s; }
-    .card:hover .go { color: var(--ink); transform: translateX(3px); }
-    .card:hover .tt { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    #calculators { display: flex; flex-direction: column; }
+    .calc-feature { flex: 1; display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+    .calc-feature .cf-body { flex: 1; display: flex; flex-direction: column; margin-top: 14px; background: #fff; border: 1px solid rgba(20,21,24,.09); border-radius: 10px; box-shadow: 0 1px 2px rgba(20,21,24,.05), 0 4px 12px rgba(20,21,24,.03); overflow: hidden; }
+    .calc-feature .vp { display: block; margin: 0; flex: 1 0 156px; min-height: 156px; border: 0; border-radius: 0; background: #111317; box-shadow: inset 0 -1px 0 rgba(20,21,24,.6), inset 0 2px 10px rgba(0,0,0,.45); }
+    .calc-feature .vp svg { width: 100%; height: 100%; aspect-ratio: auto; }
+    .calc-feature .cf-main { padding: 16px 18px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .calc-feature .tt { margin: 0; white-space: nowrap; font: 400 22px/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+    .calc-feature .tt:hover { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    .calc-feature .btn { flex: none; display: inline-block; padding: 8px 14px; border-radius: 6px; background: var(--ink); color: #fff; font: 500 13px/1 var(--sans); text-decoration: none; box-shadow: 0 1px 2px rgba(20,21,24,.12); transition: transform .15s, box-shadow .15s; }
+    .calc-feature .btn:hover, .calc-feature .btn:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(20,21,24,.18); }
+    .calc-feature .qs { margin-top: auto; border-top: 1px solid var(--line); }
+    .calc-feature .qs-h { display: block; padding: 12px 18px 4px; font: 500 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+    .calc-feature .qs ul { list-style: none; margin: 0; padding: 0 8px 8px; }
+    .calc-feature .qs li + li { border-top: 1px solid var(--line); }
+    .calc-feature .qs a { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: baseline; gap: 0 12px; padding: 8px 10px; border-radius: 4px; text-decoration: none; transition: background .12s; }
+    .calc-feature .qs a:hover, .calc-feature .qs a:focus-visible { background: #f4f3ef; outline: none; }
+    .calc-feature .qs .pn { font: 500 13px/1.3 var(--sans); color: var(--ink); white-space: nowrap; }
+    .calc-feature .qs .pd { font: 400 12px/1.3 var(--mono); color: var(--muted); white-space: nowrap; }
+    .calc-feature .qs .ar { color: var(--faint); transition: transform .15s, color .15s; }
+    .calc-feature .qs a:hover .ar, .calc-feature .qs a:focus-visible .ar { color: var(--ink); transform: translateX(2px); }
     @media (max-width: 900px) { .home-grid { grid-template-columns: 1fr; gap: 40px; } }
   </style>
 </head>
@@ -60,7 +72,7 @@
       <a class="brand" href="index.html">PXRD Optics</a>
       <nav class="topnav" aria-label="Main">
         <a href="#learn">Optics</a>
-        <a href="#calculators">Calculators</a>
+        <a href="#calculators">Calculator</a>
         <a href="#beam-path" class="opt">Beam path</a>
       </nav>
       <a class="gh-pill" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -96,21 +108,42 @@
       </section>
 
       <section id="calculators" aria-labelledby="calc-title">
-        <h2 id="calc-title">Instrument calculators</h2>
-        <p class="sub" aria-hidden="true">&nbsp;</p>
-        <div class="cards">
-          <a class="card" href="calculator.html">
-            <span class="mk">Malvern Panalytical</span>
-            <span class="tt">Empyrean iCore/MultiCore</span>
-            <span class="ds">Dual-mask F × L sample-fit check · R = 240 mm</span>
-            <span class="go">Open calculator →</span>
-          </a>
-          <a class="card" href="anton-paar/index.html">
-            <span class="mk">Anton Paar</span>
-            <span class="tt">XRDynamic 500 beam mask</span>
-            <span class="ds">Mask opening m ↔ full axial width F · R = 360/400 mm</span>
-            <span class="go">Open calculator →</span>
-          </a>
+        <h2 id="calc-title">Calculator</h2>
+        <p class="sub">First-principles sample-fit and beam-mask geometry.</p>
+        <div class="calc-feature">
+          <div class="cf-body">
+            <span class="vp" aria-hidden="true">
+              <svg viewBox="-6 17 356 132" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <pattern id="cf-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#fff" stroke-opacity=".03"/></pattern>
+                  <radialGradient id="cf-stage" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#262a33"/><stop offset="1" stop-color="#1a1d23"/></radialGradient>
+                </defs>
+                <rect x="-300" y="-100" width="1020" height="400" fill="url(#cf-grid)"/>
+                <g stroke="#e5b567" stroke-opacity=".1"><path d="M0 56H182M0 88H182"/></g>
+                <path d="M44 72H146" stroke="#e5b567" stroke-width="1.4"/>
+                <path d="M146 67.5l10 4.5-10 4.5z" fill="#e5b567"/>
+                <text x="44" y="64" class="t-dim">beam</text>
+                <circle cx="220" cy="72" r="50" fill="url(#cf-stage)" stroke="#3a3f4a"/>
+                <rect x="182" y="56" width="76" height="32" fill="rgba(229,181,103,.22)" stroke="#e5b567" stroke-width="1"/>
+                <path d="M182 63H258M182 81H258" stroke="#e5b567" stroke-opacity=".4" stroke-dasharray="3 3"/>
+                <g stroke="#ebe8e0" stroke-opacity=".45"><path d="M182 130H258M182 126v8M258 126v8"/><path d="M282 56V88M278 56h8M278 88h8"/></g>
+                <text x="220" y="145" text-anchor="middle" class="t-num">L</text>
+                <text x="292" y="76" class="t-num">F</text>
+              </svg>
+            </span>
+            <div class="cf-main">
+              <a class="tt" href="calculator.html">Sample-fit calculator</a>
+              <a class="btn" href="calculator.html">Open →</a>
+            </div>
+            <nav class="qs" aria-label="Presets">
+              <span class="qs-h">Presets</span>
+              <ul>
+                <li><a href="calculator.html?preset=generic"><span class="pn">Generic</span><span class="pd">Custom R · DS · mask</span><span class="ar">→</span></a></li>
+                <li><a href="calculator.html?preset=empyrean"><span class="pn">Empyrean-class</span><span class="pd">240 mm · DS + masks</span><span class="ar">→</span></a></li>
+                <li><a href="calculator.html?preset=xrdynamic"><span class="pn">XRDynamic-class</span><span class="pd">360 / 400 mm · mask</span><span class="ar">→</span></a></li>
+              </ul>
+            </nav>
+          </div>
         </div>
       </section>
     </div>
@@ -120,7 +153,7 @@
     <div class="wrap">
       <div class="colophon">
         <p class="mark">© 2026 J. Liu · PXRD Optics</p>
-        <p class="note">An independently developed educational resource, not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.</p>
+        <p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p>
       </div>
     </div>
   </footer>

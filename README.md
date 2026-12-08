@@ -1,6 +1,6 @@
 # PXRD Optics
 
-Interactive education and instrument-specific calculation tools for powder X-ray diffraction optics.
+Interactive education and geometry calculation tools for powder X-ray diffraction optics.
 
 Website: <https://jliu-science.github.io/pxrd-optics/>
 
@@ -24,23 +24,15 @@ Interactive diagrams help users explore how different optical components affect 
 
 The diagrams are primarily intended for conceptual understanding and are not necessarily to scale.
 
-## Instrument-Specific Configurations
+## Calculator
 
-### Malvern Panalytical Empyrean iCore/MultiCore
+The calculator uses first-principles Bragg–Brentano geometry (flat sample, line focus). No manufacturer lookup tables or empirical relations are used.
 
-The Panalytical calculator uses instrument-specific reference values and geometrical relationships based on the manufacturer's instrument/software Help documentation.
+### Sample-fit calculator
 
-The FWHM and axial footprint reference tables apply to the documented dual-mask optical configuration.
+Checks whether the illuminated patch (irradiated length L × beam footprint F) fits a round sample at the scan start, for a fixed or automatic divergence slit and one or two beam masks. It starts from a generic goniometer; optional presets fill in only the geometric dimensions of an Empyrean-class (dual beam masks, R = 240 mm) or XRDynamic-class (single beam mask, R = 360/400 mm) instrument. It also gives the beam mask width: the relation between the mask opening m and the full axial width F behind the incident Soller slit, in both directions. With the XRDynamic-class preset only the beam mask is calculated, because the measurement software sets the divergence slit.
 
-These values should not be assumed valid for other incident-optics arrangements without verification.
-
-### Anton Paar XRDynamic 500
-
-The Anton Paar module provides an educational beam-mask selection calculator based on manufacturer-supplied technical guidance and elementary geometrical relationships.
-
-It estimates beam width for specified optical configurations and parameter values.
-
-The model is configuration-dependent and should only be applied within its stated assumptions.
+Results are geometric estimates and should be checked on the instrument.
 
 ## Educational Use
 
@@ -54,7 +46,7 @@ The educational content draws on established diffraction principles, manufacture
 
 Some schematic diagrams were created with AI assistance and subsequently reviewed and corrected by the developer.
 
-Instrument-specific reference values and geometrical calculations are applicable only within their documented configurations and assumptions.
+Geometrical calculations are applicable only within their stated assumptions.
 
 Users should verify calculated results against their actual instrument configuration and relevant manufacturer guidance.
 
@@ -67,8 +59,7 @@ Users should verify calculated results against their actual instrument configura
 | General XRD optics | Fixed, programmable and automatic DS | `slits.html` |
 | General XRD optics | Beam masks | `training.html` |
 | General XRD optics | Beam geometry and sample illumination | `beam-geometry.html` |
-| Instrument-specific | Malvern Panalytical Empyrean iCore/MultiCore | `calculator.html`, `app.js` |
-| Instrument-specific | Anton Paar XRDynamic 500 | `anton-paar/` |
+| Calculator | Sample-fit calculator with beam mask width (generic, with instrument geometry presets) | `calculator.html`, `app.js`, `assets/mask-calc.js` |
 
 The site is static HTML, CSS and JavaScript served by GitHub Pages; no build step is required.
 
@@ -82,4 +73,4 @@ The software is intended for educational use and does not replace appropriate in
 
 ## Disclaimer
 
-An independently developed educational resource, not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.
+An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.
