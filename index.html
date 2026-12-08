@@ -3,135 +3,227 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PXRD Optics</title>
-  <meta name="description" content="Interactive education and instrument-specific calculation tools for powder X-ray diffraction optics.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=star-1">
+  <title>PXRD Optics · Powder X-ray diffraction optics</title>
+  <meta name="description" content="Interactive explanations of powder X-ray diffraction optics (Soller slits, divergence slits, beam masks, sample illumination) and instrument-specific calculators.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="assets/look.css?v=13">
+  <style>
+    .hero { padding: 26px 0 8px; }
+    .hero h1 { font-size: clamp(32px, 3vw, 40px); line-height: 1.1; }
+    .hero .lede { max-width: 600px; }
+    .bp-wrap { margin: 0; scroll-margin-top: 72px; }
+    .bp svg { aspect-ratio: 1200 / 356; }
+    .bp .comp { cursor: pointer; }
+    .bp .comp .m { fill: var(--o-metal); transition: fill .15s; }
+    .bp .comp .o { stroke: var(--o-metal); fill: none; transition: stroke .15s; }
+    .bp .comp text { transition: fill .15s; }
+    .bp .hit { fill: transparent; }
+    .bp .comp:hover .m, .bp .comp:focus-visible .m, .bp .comp.hl .m { fill: var(--o-safe); }
+    .bp .comp:hover .o, .bp .comp:focus-visible .o, .bp .comp.hl .o { stroke: var(--o-safe); }
+    .bp .comp:hover text, .bp .comp:focus-visible text, .bp .comp.hl text { fill: var(--o-ink); }
+    .bp .comp:focus { outline: none; }
+    .bp.dim .comp:not(.hl):not(:hover) .m { fill: #4a4e57; }
+    .bp.dim .comp:not(.hl):not(:hover) .o { stroke: #4a4e57; }
+    .bp .flow { stroke-dasharray: 2 10; animation: flow 1.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -24; } }
+
+    .home-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; padding: 48px 0 0; }
+    .home-grid section { scroll-margin-top: 72px; }
+    .home-grid h2 { margin-bottom: 4px; }
+    .home-grid .sub { margin: 0 0 18px; font-size: 13px; color: var(--muted); }
+    .path { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+    .path a { display: grid; grid-template-columns: 34px minmax(0, 1fr) 16px; gap: 0 10px; padding: 14px 0 15px; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .path .no { color: var(--muted); padding-top: 1px; transition: color .15s; }
+    .path .ic { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .path .ic .soft { opacity: .55; }
+    .path .ic .fill { fill: currentColor; fill-opacity: .18; }
+    .path .t { font: 500 15px/1.4 var(--sans); color: var(--ink); }
+    .path .d { grid-column: 2; font-size: 13px; line-height: 1.5; color: var(--muted); }
+    .path .go { grid-column: 3; grid-row: 1; font: 400 13px/1.5 var(--sans); color: var(--faint); transition: transform .15s, color .15s; }
+    .path a:hover .go, .path a:focus-visible .go, .path a.hl .go { color: var(--ink); transform: translateX(3px); }
+    .path a:hover .no, .path a:focus-visible .no, .path a.hl .no { color: var(--jade); }
+    .cards { border-top: 1px solid var(--ink); }
+    .card { display: block; padding: 18px 0 20px; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .card .mk { font: 500 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .card .tt { display: block; margin: 8px 0 6px; font: 400 22px/1.2 var(--serif); letter-spacing: -.01em; color: var(--ink); }
+    .card .ds { display: block; font: 400 12.5px/1.5 var(--mono); color: var(--ink-2); }
+    .card .go { display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2); transition: transform .15s, color .15s; }
+    .card:hover .go { color: var(--ink); transform: translateX(3px); }
+    .card:hover .tt { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    @media (max-width: 900px) { .home-grid { grid-template-columns: 1fr; gap: 40px; } }
+  </style>
 </head>
-<body class="landing">
-  <header class="site-nav">
-    <div class="site-nav-inner">
-      <nav aria-label="Main">
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html">PXRD Optics</a>
+      <nav class="topnav" aria-label="Main">
         <a href="#learn">Optics</a>
         <a href="#calculators">Calculators</a>
-        <a href="#beam-path">Beam path</a>
+        <a href="#beam-path" class="opt">Beam path</a>
       </nav>
-      <a class="github-star" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer" title="Leave your star if you found it helpful" aria-label="Star this project on GitHub - leave your star if you found it helpful">&#9734; Found this useful? Star it on GitHub</a>
+      <a class="gh-pill" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
-  <main>
-    <section class="landing-hero">
-      <div class="landing-inner">
-        <div class="hero-copy">
-          <h1 class="kicker kicker-title hero-title">Powder X-ray diffraction optics</h1>
-        </div>
-      </div>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Powder X-ray diffraction optics</h1>
     </section>
 
-    <section class="landing-section" id="learn">
-      <div class="landing-inner">
-        <div class="section-intro">
-          <h2 class="kicker kicker-title">General XRD optics</h2>
-        </div>
-        <ol class="learning-path">
-          <li><a href="soller.html"><span class="step-no">1</span><span class="step-title">Soller slits</span><span class="step-desc">Axial divergence, angular acceptance and why low-angle peaks become asymmetric.</span></a></li>
-          <li><a href="divergent-slit.html"><span class="step-no">2</span><span class="step-title">Divergence slit</span><span class="step-desc">How the slit angle and the incident angle set the irradiated length along the sample.</span></a></li>
-          <li><a href="slits.html"><span class="step-no">3</span><span class="step-title">Fixed, programmable and automatic DS</span><span class="step-desc">Constant opening or constant irradiated length across a scan.</span></a></li>
-          <li><a href="training.html"><span class="step-no">4</span><span class="step-title">Beam masks</span><span class="step-desc">How a mask limits the axial width, and what core, FWHM and footprint mean.</span></a></li>
-          <li><a href="beam-geometry.html"><span class="step-no">5</span><span class="step-title">Beam geometry and sample illumination</span><span class="step-desc">Put length and width together and check them against the sample.</span></a></li>
+    <figure class="vp bp bp-wrap" id="beam-path">
+      <span class="vp-tag">Bragg–Brentano · θ–θ</span>
+      <span class="vp-hint">Hover a component · click to open its page</span>
+      <svg id="bp-svg" viewBox="0 92 1200 356" role="img" aria-labelledby="bp-title bp-desc">
+        <title id="bp-title">Generic Bragg–Brentano powder diffractometer optics</title>
+        <desc id="bp-desc">The incident beam runs from the X-ray tube through incident-beam optics, incident Soller slits, a beam mask and the divergence slit to the sample; the diffracted beam runs through the anti-scatter slit and diffracted Soller slits to the detector. Tube and detector make equal angles θ with the sample surface.</desc>
+      </svg>
+      <figcaption class="vp-foot">Schematic, not to scale. Which components are fitted, their order and their spacing depend on the instrument.</figcaption>
+    </figure>
+
+    <div class="home-grid">
+      <section id="learn" aria-labelledby="learn-title">
+        <h2 id="learn-title">General XRD optics</h2>
+        <p class="sub">Five short pages, each with a live diagram.</p>
+        <ol class="path">
+          <li><a href="soller.html" data-comp="isoller dsoller"><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 10h18M3 14h18M3 18h18"/></svg></span><span class="t">Soller slits</span><span class="go">→</span><span class="d">Axial divergence, angular acceptance and why low-angle peaks become asymmetric.</span></a></li>
+          <li><a href="divergent-slit.html" data-comp="ds"><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v6M8 15v6"/><path class="soft" d="M2 12l6-2.4M2 12l6 2.4M8 9.6L22 5M8 14.4L22 19"/></svg></span><span class="t">Divergence slit</span><span class="go">→</span><span class="d">How the slit angle and the incident angle set the irradiated length along the sample.</span></a></li>
+          <li><a href="slits.html" data-comp="ds as"><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14M5 21h14"/><path d="M12 6v4M10 8l2-2 2 2M12 18v-4M10 16l2 2 2-2"/></svg></span><span class="t">Fixed, programmable and automatic DS</span><span class="go">→</span><span class="d">Constant opening or constant irradiated length across a scan, and the matching anti-scatter slit.</span></a></li>
+          <li><a href="training.html" data-comp="mask"><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><rect class="fill" x="9" y="8" width="6" height="8"/></svg></span><span class="t">Beam masks</span><span class="go">→</span><span class="d">How a mask limits the axial width, and what core, beam width and footprint mean.</span></a></li>
+          <li><a href="beam-geometry.html" data-comp="sample"><span class="no"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect class="fill" x="6" y="9.5" width="12" height="5"/></svg></span><span class="t">Beam geometry and sample illumination</span><span class="go">→</span><span class="d">Put length and width together and check them against the sample.</span></a></li>
         </ol>
-      </div>
-    </section>
+      </section>
 
-    <section class="landing-section alt" id="calculators">
-      <div class="landing-inner">
-        <div class="section-intro">
-          <h2 class="kicker kicker-title">Instrument-specific configurations</h2>
-          <p>Each calculator states the configuration, components and reference parameters it applies to. Check that your instrument matches before using the numbers.</p>
-        </div>
-        <div class="calc-row">
-          <a class="calc-item" href="calculator.html">
-            <span class="calc-maker">Malvern Panalytical</span>
-            <span class="calc-title">Empyrean iCore/MultiCore</span>
-            <span class="calc-go">Open calculator →</span>
+      <section id="calculators" aria-labelledby="calc-title">
+        <h2 id="calc-title">Instrument calculators</h2>
+        <p class="sub" aria-hidden="true">&nbsp;</p>
+        <div class="cards">
+          <a class="card" href="calculator.html">
+            <span class="mk">Malvern Panalytical</span>
+            <span class="tt">Empyrean iCore/MultiCore</span>
+            <span class="ds">Dual-mask F × L sample-fit check · R = 240 mm</span>
+            <span class="go">Open calculator →</span>
           </a>
-          <a class="calc-item" href="anton-paar/index.html">
-            <span class="calc-maker">Anton Paar</span>
-            <span class="calc-title">XRDynamic 500 mask</span>
-            <span class="calc-go">Open calculator →</span>
+          <a class="card" href="anton-paar/index.html">
+            <span class="mk">Anton Paar</span>
+            <span class="tt">XRDynamic 500 beam mask</span>
+            <span class="ds">Mask opening m ↔ full axial width F · R = 360/400 mm</span>
+            <span class="go">Open calculator →</span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="landing-section" id="beam-path">
-      <div class="landing-inner">
-        <div class="section-intro">
-          <h2 class="kicker kicker-title">The beam path</h2>
-          <p>A generic arrangement for illustration. Which components are fitted, their order and their spacing depend on the instrument.</p>
-        </div>
-        <figure class="beam-path-figure">
-      <div class="home-diagram-scroll" role="region" aria-label="Scrollable diffractometer optics schematic" tabindex="0">
-        <svg class="home-diagram" viewBox="0 0 1200 516" role="img" aria-labelledby="schematic-title schematic-desc" xmlns="http://www.w3.org/2000/svg">
-          <title id="schematic-title">Generic Bragg–Brentano powder diffractometer optics</title>
-          <desc id="schematic-desc">Schematic of the incident path from the X-ray tube through incident-beam conditioning optics, incident Soller slits, a beam mask and the divergence slit to the sample. The diffracted path goes through the anti-scatter slit and diffracted Soller slits to the detector. The incident and diffracted rays make the same angle θ with the sample surface, and the X-ray tube and detector sit at the same distance (the goniometer radius) from the sample. Component order and spacing vary between instruments.</desc>
-          <defs>
-            <linearGradient id="housing" x2="1" y2="1"><stop stop-color="#b9d6e3"/><stop offset="1" stop-color="#79a8bd"/></linearGradient>
-            <linearGradient id="stageMetal" x2="0" y2="1"><stop stop-color="#e4edef"/><stop offset="1" stop-color="#9bb0b6"/></linearGradient>
-            <linearGradient id="detector" x2="1" y2="1"><stop stop-color="#b9d6e3"/><stop offset="1" stop-color="#79a8bd"/></linearGradient>
-            <marker id="arrowBeam" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5 0 9Z" fill="#df7940"/></marker>
-            <marker id="arrowCall" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#657e85"/></marker>
-          </defs>
-          <text x="42" y="37" class="diagram-kicker">Incident optics</text>
-          <text x="857" y="37" class="diagram-kicker">Diffracted optics</text>
-          <g transform="rotate(4.191 600 423)"><path d="M95 280 L155 297 L600 423" fill="none" stroke="#e59b68" stroke-width="30" opacity=".13"/></g>
-          <g transform="rotate(-4.191 600 423)"><path d="M600 423 L1105 280" fill="none" stroke="#e59b68" stroke-width="30" opacity=".13"/></g>
-          <g transform="rotate(4.191 600 423)"><path class="beam-flow" d="M95 280 L155 297 L600 423" fill="none" stroke="#df7940" stroke-width="3"/></g>
-          <g transform="rotate(-4.191 600 423)"><path class="beam-flow" d="M600 423 L1100 281.4" fill="none" stroke="#df7940" stroke-width="3" marker-end="url(#arrowBeam)"/></g>
-          <g transform="rotate(4.191 600 423)"><text x="103" y="248" class="beam-label">incident beam</text></g>
-          <g transform="rotate(-4.191 600 423)"><text x="840" y="342" class="beam-label" transform="rotate(-16 840 342)">diffracted beam</text></g>
-
-          <!-- source and incident components, each placed across the beam -->
-          <g transform="rotate(4.191 600 423)"><g aria-label="X-ray tube"><rect x="38" y="208" width="52" height="112" rx="9" fill="url(#housing)" stroke="#a9c6d4" stroke-width="2" transform="rotate(16 64 264)"/><rect x="70" y="263" width="27" height="13" rx="3" fill="#f59e4b" transform="rotate(16 83 270)"/></g></g>
-          <g transform="rotate(4.191 600 423)"><g aria-label="Incident-beam conditioning optics"><path d="M137 292 L177 303 L177 311 L137 300 Z" fill="#168b96" stroke="#075862" stroke-width="2"/><path d="M137 292 L177 303" stroke="#b8edf0" stroke-width="3"/></g></g>
-          <g transform="rotate(4.191 600 423)"><g aria-label="Incident Soller slits"><rect x="252" y="286" width="14" height="48" rx="2" fill="#15849a" transform="rotate(16 259 310)"/><path d="M254 290l12 4m-13 2 12 4m-13 2 12 4m-13 2 12 4m-13 2 12 4m-13 2 12 4" stroke="#c9f3f4" stroke-width="1" transform="rotate(16 259 310)"/></g></g>
-          <g transform="rotate(4.191 600 423)"><g aria-label="Beam mask"><rect x="366" y="330" width="12" height="43" rx="2" fill="#7661b5" transform="rotate(16 372 351)"/><path d="M367 351l11 3" stroke="#fff" stroke-width="3" transform="rotate(16 372 351)"/></g></g>
-          <g transform="rotate(4.191 600 423)"><g aria-label="Divergence slit"><rect x="490" y="363" width="14" height="46" rx="2" fill="#168b96" transform="rotate(16 497 386)"/><path d="M491 380l12 4" stroke="#fff" stroke-width="3" transform="rotate(16 497 386)"/></g></g>
-
-          <!-- sample and receiving side -->
-          <g aria-label="Sample on stage"><ellipse cx="600" cy="460" rx="64" ry="5" fill="#143a4b" opacity=".12"/><rect x="546" y="444" width="108" height="9" rx="4.5" fill="url(#stageMetal)" stroke="#6f878e" stroke-width="1.5"/><rect x="561" y="423" width="78" height="21" rx="4" fill="#4b626a" stroke="#34494f" stroke-width="1.5"/><rect x="567" y="423" width="66" height="9" rx="2" fill="#e6d29c" stroke="#b69a57" stroke-width="1.2"/><path d="M570 427.5h60" stroke="#f6ead0" stroke-width="2" stroke-linecap="round" opacity=".7"/><g fill="#c1a766" opacity=".7"><circle cx="578" cy="429" r="1"/><circle cx="590" cy="430" r="1"/><circle cx="610" cy="429.5" r="1"/><circle cx="622" cy="430" r="1"/></g><path d="M567 436h66" stroke="#6b838a" stroke-width="1" opacity=".7"/></g>
-          <g aria-label="Equal angles θ on both sides" fill="none" stroke="#a95c2a" stroke-width="1.6"><path d="M532 423 H668" stroke="#a95c2a" stroke-dasharray="3 4" opacity=".7"/><path d="M540 423 A60 60 0 0 1 543.62 402.48"/><path d="M656.38 402.48 A60 60 0 0 1 660 423"/></g>
-          <text x="526" y="410" class="beam-label" text-anchor="end">θ</text><text x="674" y="410" class="beam-label">θ</text>
-          <g transform="rotate(-4.191 600 423)"><g aria-label="Anti-scatter slit" transform="matrix(-1 0 0 1 1200 0)"><rect x="490" y="363" width="14" height="46" rx="2" fill="#168b96" transform="rotate(16 497 386)"/><path d="M491 380l12 4" stroke="#fff" stroke-width="3" transform="rotate(16 497 386)"/></g></g>
-          <g transform="rotate(-4.191 600 423)"><g aria-label="Diffracted Soller slits" transform="matrix(-1 0 0 1 1200 0)"><rect x="252" y="286" width="14" height="48" rx="2" fill="#15849a" transform="rotate(16 259 310)"/><path d="M254 290l12 4m-13 2 12 4m-13 2 12 4m-13 2 12 4m-13 2 12 4m-13 2 12 4" stroke="#c9f3f4" stroke-width="1" transform="rotate(16 259 310)"/></g></g>
-          <g transform="rotate(-4.191 600 423)"><g aria-label="Detector" transform="matrix(-1 0 0 1 1200 0)"><rect x="38" y="208" width="52" height="112" rx="9" fill="url(#detector)" stroke="#a9c6d4" stroke-width="2" transform="rotate(16 64 264)"/><rect x="70" y="263" width="27" height="13" rx="3" fill="#5fd0da" transform="rotate(16 83 270)"/></g></g>
-
-          <!-- callouts with independent lanes to keep every label legible -->
-          <g class="callout" transform="translate(13.05 -38.75)"><path d="M63 193V208"/><text x="63" y="180" text-anchor="middle">X-ray tube</text></g>
-          <g class="callout"><path d="M165 124V254"/><text x="155" y="68" text-anchor="middle"><tspan>Incident-beam</tspan><tspan x="155" dy="18">conditioning optics</tspan><tspan x="155" dy="17" class="callout-sub">varies with configuration</tspan></text></g>
-          <g class="callout" transform="translate(9.17 -24.62)"><path d="M258 210V279"/><text x="258" y="191" text-anchor="middle"><tspan>Incident</tspan><tspan x="258" dy="18">Soller slits</tspan></text></g>
-          <g class="callout" transform="translate(5.87 -16.47)"><path d="M372 271V323"/><text x="372" y="252" text-anchor="middle">Beam mask</text></g>
-          <g class="callout" transform="translate(2.98 -7.43)"><path d="M497 302V358"/><text x="497" y="283" text-anchor="middle"><tspan>Divergence slit</tspan><tspan x="497" dy="18">(DS)</tspan></text></g>
-          <g class="callout"><path d="M600 490v-26"/><text x="600" y="506" text-anchor="middle">Sample</text></g>
-          <g class="callout" transform="translate(-2.98 -7.43)"><path d="M703 320V358"/><text x="703" y="301" text-anchor="middle">Anti-scatter slit</text></g>
-          <g class="callout" transform="translate(-9.17 -24.62)"><path d="M942 210V279"/><text x="942" y="191" text-anchor="middle"><tspan>Diffracted</tspan><tspan x="942" dy="18">Soller slits</tspan></text></g>
-          <g class="callout" transform="translate(-13.05 -38.75)"><path d="M1137 193V208"/><text x="1137" y="180" text-anchor="middle">Detector</text></g>
-
-        </svg>
-      </div>
-          <p class="home-scroll-hint">Swipe horizontally to follow the beam path →</p>
-          <figcaption class="beam-path-caption">Bragg–Brentano reflection geometry · schematic, not to scale</figcaption>
-        </figure>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="landing-footer">
-    <div class="landing-inner">
-      <p class="footer-brand">PXRD Optics</p>
-      <p>An independently developed educational resource. It is not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.</p>
+  <footer class="site">
+    <div class="wrap">
+      <div class="colophon">
+        <p class="mark">© 2026 J. Liu · PXRD Optics</p>
+        <p class="note">An independently developed educational resource, not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.</p>
+      </div>
     </div>
   </footer>
+
+  <script src="assets/ui.js?v=12"></script>
+  <script>
+  (function () {
+    'use strict';
+    var E = UI.el, P = UI.path, n = UI.n;
+    var TH = 20 * Math.PI / 180, S = [600, 388], c = Math.cos(TH), s = Math.sin(TH), deg = 20;
+    function inc(r) { return [S[0] - r * c, S[1] - r * s]; }   // along the incident arm
+    function dif(r) { return [S[0] + r * c, S[1] - r * s]; }   // along the diffracted arm
+
+    // component drawings in local coordinates: beam along +x, origin on the beam axis
+    var shape = {
+      tube: E('rect', { x: -46, y: -28, width: 58, height: 56, rx: 6, fill: '#262930', stroke: '#3a3e48' }) +
+            E('rect', { x: 12, y: -7, width: 5, height: 14, rx: 1, class: 'f-beam' }),
+      optic: E('rect', { x: -5, y: -21, width: 10, height: 42, rx: 1.5, class: 'o', 'stroke-width': 1.4 }) +
+             E('path', { d: 'M-5 -8H5M-5 8H5', class: 'o', 'stroke-width': 1 }),
+      soller: E('rect', { x: -22, y: -24, width: 44, height: 48, rx: 2, class: 'o', 'stroke-width': 1.4 }) +
+              E('path', { d: [-16, -9.6, -3.2, 3.2, 9.6, 16].map(function (y) { return 'M-22 ' + y + 'H22'; }).join(''), class: 'o', 'stroke-width': 1 }),
+      mask: E('rect', { x: -3.5, y: -30, width: 7, height: 60, rx: 1.5, class: 'm', opacity: .45 }) +
+            E('rect', { x: -3.5, y: -30, width: 7, height: 22, rx: 1.5, class: 'm' }) +
+            E('rect', { x: -3.5, y: 8, width: 7, height: 22, rx: 1.5, class: 'm' }),
+      slit: E('rect', { x: -4, y: -30, width: 8, height: 26, rx: 1.5, class: 'm' }) +
+            E('rect', { x: -4, y: 4, width: 8, height: 26, rx: 1.5, class: 'm' }),
+      det: E('rect', { x: -12, y: -32, width: 60, height: 64, rx: 6, fill: '#262930', stroke: '#3a3e48' }) +
+           E('rect', { x: -12, y: -20, width: 4, height: 40, rx: 1, class: 'f-safe', opacity: .8 })
+    };
+
+    // id, side, distance from the sample, shape, label lines, page (null = no page)
+    var parts = [
+      ['tube', -1, 505, 'tube', ['X-ray tube'], null],
+      ['optic', -1, 418, 'optic', ['Incident-beam optics', 'varies with configuration'], null],
+      ['isoller', -1, 332, 'soller', ['Incident', 'Soller slits'], 'soller.html'],
+      ['mask', -1, 250, 'mask', ['Beam mask'], 'training.html'],
+      ['ds', -1, 168, 'slit', ['Divergence', 'slit (DS)'], 'divergent-slit.html'],
+      ['as', 1, 168, 'slit', ['Anti-scatter', 'slit'], 'slits.html'],
+      ['dsoller', 1, 332, 'soller', ['Diffracted', 'Soller slits'], 'soller.html'],
+      ['det', 1, 505, 'det', ['Detector'], null]
+    ];
+
+    var focus = inc(491), recv = dif(493), foot = 46, out = [];
+    // beam fan: diverging onto the sample, converging again at the receiving side (Bragg–Brentano focusing)
+    out.push(E('path', { d: P([focus, [S[0] - foot, S[1]], [S[0] + foot, S[1]]], true), class: 'f-beam', opacity: .09 }));
+    out.push(E('path', { d: P([[S[0] - foot, S[1]], [S[0] + foot, S[1]], recv], true), class: 'f-beam', opacity: .07 }));
+    out.push(E('path', { d: P([focus, [S[0] - foot, S[1]]]) + P([focus, [S[0] + foot, S[1]]]), class: 's-beam', 'stroke-width': .8, opacity: .45 }));
+    out.push(E('path', { d: P([[S[0] - foot, S[1]], recv]) + P([[S[0] + foot, S[1]], recv]), class: 's-beam', 'stroke-width': .8, opacity: .35 }));
+    out.push(E('path', { d: P([focus, S, recv]), class: 's-beam', 'stroke-width': 1.6, opacity: .9 }));
+    if (!UI.reduceMotion) out.push(E('path', { d: P([focus, S, recv]), class: 's-beam flow', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
+
+    // equal angles θ either side
+    var ra = 92;
+    out.push(E('path', { d: 'M' + (S[0] - 150) + ' ' + S[1] + 'H' + (S[0] + 150), class: 's-hair', 'stroke-dasharray': '3 5' }));
+    out.push(E('path', { d: 'M' + (S[0] - ra) + ' ' + S[1] + 'A' + ra + ' ' + ra + ' 0 0 1 ' + n(S[0] - ra * c) + ' ' + n(S[1] - ra * s), class: 's-dim' }));
+    out.push(E('path', { d: 'M' + n(S[0] + ra * c) + ' ' + n(S[1] - ra * s) + 'A' + ra + ' ' + ra + ' 0 0 1 ' + (S[0] + ra) + ' ' + S[1], class: 's-dim' }));
+    out.push(E('text', { x: S[0] - ra - 12, y: S[1] - 7, class: 't-sym', 'text-anchor': 'end' }, 'θ'));
+    out.push(E('text', { x: S[0] + ra + 12, y: S[1] - 7, class: 't-sym' }, 'θ'));
+
+    // sample on its stage
+    out.push('<a class="comp" data-comp="sample" href="beam-geometry.html" aria-label="Sample: beam geometry and sample illumination">' +
+      E('rect', { x: S[0] - 70, y: S[1] + 6, width: 140, height: 10, rx: 2, fill: '#262930', stroke: '#3a3e48' }) +
+      E('rect', { x: S[0] - 56, y: S[1], width: 112, height: 6, rx: 1, class: 'm' }) +
+      E('rect', { x: S[0] - 80, y: S[1] - 12, width: 160, height: 74, class: 'hit' }) +
+      E('text', { x: S[0], y: S[1] + 46, 'text-anchor': 'middle' }, 'Sample') + '</a>');
+
+    parts.forEach(function (p) {
+      var pos = p[1] < 0 ? inc(p[2]) : dif(p[2]), rot = p[1] < 0 ? deg : -deg;
+      var body = '<g transform="translate(' + n(pos[0]) + ' ' + n(pos[1]) + ') rotate(' + rot + ')">' +
+        shape[p[3]] + E('rect', { x: -30, y: -40, width: 60, height: 80, class: 'hit' }) + '</g>';
+      var below = p[0] === 'optic' || p[0] === 'mask', lines = p[4].length;
+      var ly = below ? pos[1] + 62 : pos[1] - 62 - (lines - 1) * 15;
+      var lab = p[4].map(function (t, i) {
+        var sub = p[0] === 'optic' && i === 1;
+        return E('text', { x: n(pos[0]), y: n(ly + i * 15), 'text-anchor': 'middle', class: sub ? 't-dim' : null,
+          style: sub ? 'font-size:10.5px' : (p[5] ? null : 'fill:var(--o-muted)') }, t);
+      }).join('');
+      var tick = E('path', { d: below ? 'M' + n(pos[0]) + ' ' + n(pos[1] + 36) + 'V' + n(ly - 13) : 'M' + n(pos[0]) + ' ' + n(ly + (lines - 1) * 15 + 8) + 'V' + n(pos[1] - 38), class: 's-hair' });
+      if (p[5]) out.push('<a class="comp" data-comp="' + p[0] + '" href="' + p[5] + '" aria-label="' + p[4].join(' ') + '">' + body + tick + lab + '</a>');
+      else out.push('<g>' + body.replace(/class="o"/g, 'class="s-metal"').replace(/class="m"/g, 'class="f-metal"') + tick + lab + '</g>');
+    });
+
+    var svg = document.getElementById('bp-svg'), fig = document.getElementById('beam-path');
+    svg.insertAdjacentHTML('beforeend', out.join(''));
+
+    // learning-path rows light up their components, and components light up their rows
+    function hl(ids, on) {
+      fig.classList.toggle('dim', on);
+      ids.forEach(function (id) { svg.querySelectorAll('.comp[data-comp="' + id + '"]').forEach(function (g) { g.classList.toggle('hl', on); }); });
+    }
+    document.querySelectorAll('.path a[data-comp]').forEach(function (a) {
+      var ids = a.dataset.comp.split(' ');
+      ['mouseenter', 'focus'].forEach(function (ev) { a.addEventListener(ev, function () { hl(ids, true); }); });
+      ['mouseleave', 'blur'].forEach(function (ev) { a.addEventListener(ev, function () { hl(ids, false); }); });
+    });
+    svg.querySelectorAll('.comp').forEach(function (g) {
+      var id = g.dataset.comp;
+      g.addEventListener('mouseenter', function () {
+        document.querySelectorAll('.path a[data-comp]').forEach(function (a) { a.classList.toggle('hl', a.dataset.comp.split(' ').indexOf(id) >= 0); });
+      });
+      g.addEventListener('mouseleave', function () { document.querySelectorAll('.path a.hl').forEach(function (a) { a.classList.remove('hl'); }); });
+    });
+  })();
+  </script>
 </body>
 </html>

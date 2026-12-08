@@ -72,12 +72,14 @@ Users should verify calculated results against their actual instrument configura
 
 The site is static HTML, CSS and JavaScript served by GitHub Pages; no build step is required.
 
-## Attribution and Disclaimer
-
-PXRD Optics is an independently developed educational resource and is not an official product of, or endorsed by, Malvern Panalytical or Anton Paar.
+## Attribution
 
 Manufacturer names and trademarks remain the property of their respective owners.
 
 Third-party documentation, images and technical data remain subject to their applicable rights and are not automatically covered by any licence applied to the original project code.
 
 The software is intended for educational use and does not replace appropriate instrument training or experimental verification.
+
+## Disclaimer
+
+An independently developed educational resource, not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.

@@ -97,174 +97,193 @@ function calculateSetup(input) {
     estimatedLengthStop, maskWarning, lengthWarning, capWarning,
     pass: mode === 'fixed' ? `Fixed at ${FIXED_SLIT_FRACTIONS.get(fixedDS)}°` : `Automatic at ${targetLength} mm` };
 }
-
 if (typeof document !== 'undefined') {
   const $ = id => document.getElementById(id);
-  const number = id => $(id).value.trim() === '' ? NaN : Number($(id).value);
   const format = (value, digits = 2) => Number(value.toFixed(digits)).toString();
+  const fixed2 = v => v.toFixed(2);
   const masksByMode = { fixed: [14, 6], automatic: [14, 2] };
+  const state = { fixedDS: 0.125, mask1: 14, mask2: 6, soller: '0.04' };
   let previousMode = 'fixed';
 
-  function setInlineWarning(controlId, warningId, message) {
-    const warning = $(warningId);
-    warning.hidden = !message;
-    warning.textContent = message || '';
-    $(controlId).toggleAttribute('aria-invalid', Boolean(message));
-    $(controlId).classList.toggle('input-warning', Boolean(message));
+  // Segmented button rows built from the reference lists
+  function buildSeg(id, values, label, key) {
+    const root = $(id);
+    root.innerHTML = values.map(v => `<button type="button" role="radio" data-v="${v}">${label(v)}</button>`).join('');
+    root.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      state[key] = key === 'soller' ? b.dataset.v : Number(b.dataset.v);
+      render();
+    });
   }
+  function paintSeg(id, value) {
+    $(id).querySelectorAll('button').forEach(b => {
+      const on = b.dataset.v === String(value);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-checked', on);
+    });
+  }
+  buildSeg('fixed-ds', FIXED_SLITS, v => v === MAX_DIVERGENCE ? 'Max' : FIXED_SLIT_FRACTIONS.get(v), 'fixedDS');
+  buildSeg('mask1', PRIMARY_MASKS, v => v, 'mask1');
+  buildSeg('mask2', SECONDARY_MASKS, v => v, 'mask2');
+  buildSeg('soller', ['None', '0.02', '0.04'], v => v, 'soller');
 
   function renderCandidates(input, result) {
     const list = $('candidate-list');
     list.replaceChildren();
-    if (result.error) {
-      $('candidate-count').textContent = '';
-      list.textContent = 'Enter valid sample and scan settings to see candidates.';
-      return;
-    }
-    const pairs = [];
+    if (result.error) { $('candidate-count').textContent = ''; return; }
+    let count = 0;
     for (const mask1 of PRIMARY_MASKS) for (const mask2 of SECONDARY_MASKS) {
       const footprint = footprintForMasks(mask1, mask2);
-      if (Math.hypot(footprint, result.length) <= input.diameter + 1e-9)
-        pairs.push({ mask1, mask2, footprint, width: widthForMasks(mask1, mask2) });
+      if (Math.hypot(footprint, result.length) > input.diameter + 1e-9) continue;
+      count++;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pill' + (mask1 === input.mask1 && mask2 === input.mask2 ? ' active' : '');
+      b.textContent = `${mask1} / ${mask2}`;
+      b.title = `Mask 1 ${mask1} mm · Mask 2 ${mask2} mm · F ${format(footprint)} mm · W ${format(widthForMasks(mask1, mask2))} mm`;
+      b.addEventListener('click', () => { state.mask1 = mask1; state.mask2 = mask2; render(); });
+      list.append(b);
     }
-    $('candidate-count').textContent = `(${pairs.length})`;
-    if (!pairs.length) {
-      list.textContent = 'No listed mask pair passes at these settings. Try a smaller fixed DS or target length, a higher start angle for fixed DS, or a larger sample.';
-      return;
-    }
-    for (const pair of pairs) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'candidate';
-      button.textContent = `Mask 1 ${pair.mask1} mm · Mask 2 ${pair.mask2} mm · F ${format(pair.footprint)} mm (W ${format(pair.width)} mm)`;
-      button.addEventListener('click', () => {
-        $('mask1').value = String(pair.mask1);
-        $('mask2').value = String(pair.mask2);
-        render();
-      });
-      list.append(button);
-    }
+    $('candidate-count').textContent = count ? `${count} of 24` : 'none';
+    if (!count) list.innerHTML = '<p class="field-hint">No listed pair fits at these settings. Try a smaller DS or target length, a higher start angle, or a larger sample.</p>';
+  }
+
+  function sync(id, digits) {
+    const v = Number($(id).value);
+    $(id + '-out').textContent = digits === undefined ? String(v) : v.toFixed(digits);
   }
 
   function render() {
     const mode = $('mode-automatic').checked ? 'automatic' : 'fixed';
     if (mode !== previousMode) {
-      masksByMode[previousMode] = [number('mask1'), number('mask2')];
-      $('mask1').value = String(masksByMode[mode][0]);
-      $('mask2').value = String(masksByMode[mode][1]);
+      masksByMode[previousMode] = [state.mask1, state.mask2];
+      [state.mask1, state.mask2] = masksByMode[mode];
       previousMode = mode;
     }
-    masksByMode[mode] = [number('mask1'), number('mask2')];
+    masksByMode[mode] = [state.mask1, state.mask2];
     $('fixed-ds-field').hidden = mode !== 'fixed';
     $('automatic-length-field').hidden = mode !== 'automatic';
-    $('automatic-results').hidden = mode !== 'automatic';
+
+    // keep stop ≥ start while dragging
+    if (Number($('stop-angle').value) < Number($('start-angle').value)) { $('stop-angle').value = Math.ceil(Number($('start-angle').value)); UI.paintRange($('stop-angle')); }
+    sync('diameter'); sync('start-angle'); sync('stop-angle'); sync('omega-offset', 1); sync('target-length', 1);
+    paintSeg('fixed-ds', state.fixedDS); paintSeg('mask1', state.mask1); paintSeg('mask2', state.mask2); paintSeg('soller', state.soller);
+    $('fixed-ds-out').textContent = state.fixedDS === MAX_DIVERGENCE ? 'Max · 0.61°' : `${FIXED_SLIT_FRACTIONS.get(state.fixedDS)}° · ${state.fixedDS}°`;
+    $('mask1-out').textContent = state.mask1; $('mask2-out').textContent = state.mask2;
+    $('soller-out').textContent = state.soller === 'None' ? 'none' : `${state.soller} rad`;
 
     const input = {
-      mode, diameter: number('diameter'), startAngle: number('start-angle'),
-      stopAngle: number('stop-angle'), omegaOffset: number('omega-offset'),
-      fixedDS: number('fixed-ds'), targetLength: number('target-length'),
-      mask1: number('mask1'), mask2: number('mask2')
+      mode, diameter: Number($('diameter').value), startAngle: Number($('start-angle').value),
+      stopAngle: Number($('stop-angle').value), omegaOffset: Number($('omega-offset').value),
+      fixedDS: state.fixedDS, targetLength: Number($('target-length').value),
+      mask1: state.mask1, mask2: state.mask2
     };
     const result = calculateSetup(input);
     renderCandidates(input, result);
     drawFit(input, result);
-    setInlineWarning('fixed-ds', 'fixed-ds-warning', '');
-    setInlineWarning('target-length', 'target-length-warning', '');
-    setInlineWarning('mask1', 'mask1-warning', '');
-    setInlineWarning('mask2', 'mask2-warning', '');
+    paintTables(input);
     $('pass-setting').textContent = mode === 'fixed'
-      ? `Fixed at ${FIXED_SLIT_FRACTIONS.get(number('fixed-ds')) || '—'}°`
-      : `Automatic at ${$('target-length').value || '—'} mm`;
-    const badge = $('status');
-    badge.className = 'badge';
-    $('message').className = 'message';
+      ? `Fixed at ${FIXED_SLIT_FRACTIONS.get(state.fixedDS)}°` : `Automatic at ${format(input.targetLength)} mm`;
+
+    const status = $('status'), text = $('status-text'), msg = $('message');
+    status.className = 'status';
+    const dash = ['fxl', 'width', 'max-length', 'max-length-fwhm', 'ds-start', 'ds-stop', 'actual-length-stop'];
     if (result.error) {
-      badge.textContent = 'Check input';
-      badge.classList.add('error');
-      $('message').textContent = result.error;
-      for (const id of ['width', 'footprint', 'length', 'max-length', 'max-length-fwhm', 'ds-start', 'ds-stop', 'actual-length-stop']) $(id).textContent = '—';
+      status.classList.add('warn'); text.textContent = 'Check input'; msg.textContent = result.error;
+      dash.forEach(id => { $(id).textContent = '—'; });
+      return;
+    }
+    $('fxl').innerHTML = `${fixed2(result.footprint)} × ${fixed2(result.length)}<small>mm</small>`;
+    $('width').innerHTML = `${fixed2(result.width)}<small>mm</small>`;
+    $('max-length').innerHTML = result.maxLength === null ? 'n/a' : `${fixed2(result.maxLength)}<small>mm</small>`;
+    $('max-length-fwhm').innerHTML = result.maxLengthFwhm === null ? 'n/a' : `${fixed2(result.maxLengthFwhm)}<small>mm</small>`;
+    $('max-length').className = result.lengthWarning || result.maskWarning ? 'over' : 'safe';
+    const omegaStop = input.stopAngle / 2 + input.omegaOffset;
+    if (mode === 'automatic') {
+      $('ds-start').innerHTML = `${format(result.dsStart, 4)}°`;
+      $('ds-stop').innerHTML = `${format(result.dsStop, 4)}°`;
+      $('l-stop-label').textContent = 'Est. L at stop';
+      $('actual-length-stop').innerHTML = `${fixed2(result.estimatedLengthStop)}<small>mm</small>`;
     } else {
-      $('width').textContent = `${format(result.width)} mm`;
-      $('footprint').textContent = `${format(result.footprint)} mm`;
-      $('length').textContent = `${format(result.length)} mm`;
-      $('max-length').textContent = result.maxLength === null ? 'N/A' : `${format(result.maxLength)} mm`;
-      $('max-length-fwhm').textContent = result.maxLengthFwhm === null ? 'N/A' : `${format(result.maxLengthFwhm)} mm`;
-      if (mode === 'automatic') {
-        $('ds-start').textContent = `${format(result.dsStart, 5)}°`;
-        $('ds-stop').textContent = `${format(result.dsStop, 5)}°`;
-        $('actual-length-stop').textContent = `${format(result.estimatedLengthStop)} mm`;
-      }
-      if (result.maskWarning) {
-        const warning = `Reduce Mask(s): footprint F ${format(result.footprint)} mm > D ${format(input.diameter)} mm.`;
-        setInlineWarning('mask1', 'mask1-warning', warning);
-        setInlineWarning('mask2', 'mask2-warning', warning);
-      }
-      if (result.lengthWarning) {
-        const warning = `Reduce: L ${format(result.length)} mm > maximum ${format(result.maxLength)} mm.`;
-        if (mode === 'fixed') setInlineWarning('fixed-ds', 'fixed-ds-warning', warning);
-        else setInlineWarning('target-length', 'target-length-warning', warning);
-      }
-      if (result.capWarning) {
-        const capMessage = `DS demand at stop ${format(result.nominalDsStop, 5)}° exceeds Max 0.61°; the estimated L at stop falls to ${format(result.estimatedLengthStop)} mm.`;
-        const existing = $('target-length-warning').textContent;
-        setInlineWarning('target-length', 'target-length-warning', existing ? `${existing} ${capMessage}` : capMessage);
-      }
-      const warnings = [];
-      if (result.capWarning) warnings.push(`Automatic DS reaches Max 0.61° by the scan stop. Estimated L at stop: ${format(result.estimatedLengthStop)} mm, below the ${format(input.targetLength)} mm target.`);
-      if (result.maskWarning) warnings.push('Reduce Mask(s): the full axial footprint F exceeds the usable sample diameter.');
-      else if (result.lengthWarning) warnings.push('Reduce: irradiated length exceeds the maximum for this diameter and footprint F.');
-      if (warnings.length) {
-        badge.textContent = result.capWarning ? 'DS at Max' : result.maskWarning ? 'Reduce Mask(s)' : 'Reduce';
-        badge.classList.add('warning');
-        $('message').classList.add('warning');
-        $('message').textContent = warnings.join(' ');
-      } else {
-        badge.textContent = 'Footprint fits';
-        $('message').textContent = 'The full axial footprint F and the irradiated length L fit inside a centred round sample of this diameter. Weak tails beyond the footprint are not included.';
-      }
+      $('ds-start').innerHTML = $('ds-stop').innerHTML = `${state.fixedDS}°`;
+      $('l-stop-label').textContent = 'L at stop';
+      $('actual-length-stop').innerHTML = `${fixed2(irradiatedLength(state.fixedDS, omegaStop))}<small>mm</small>`;
+    }
+
+    if (result.maskWarning) {
+      status.classList.add('bad');
+      text.textContent = `Overfills by ${(result.footprint - input.diameter).toFixed(1)} mm`;
+      msg.textContent = `Footprint F ${format(result.footprint)} mm is wider than D. Reduce the mask(s).`;
+    } else if (result.lengthWarning) {
+      status.classList.add('bad');
+      text.textContent = `Overfills by ${(result.length - result.maxLength).toFixed(1)} mm`;
+      msg.textContent = `L ${format(result.length)} mm exceeds √(D² − F²) = ${format(result.maxLength)} mm. ${mode === 'fixed' ? 'Use a smaller DS or a higher start angle.' : 'Lower the target length.'}`;
+    } else if (result.capWarning) {
+      status.classList.add('warn');
+      text.textContent = 'Fits · DS at max by stop';
+      msg.textContent = `DS demand reaches 0.61° before the stop; L falls to ${format(result.estimatedLengthStop)} mm there.`;
+    } else {
+      status.classList.add('ok');
+      text.textContent = 'Fits sample';
+      msg.textContent = `Diagonal √(L² + F²) = ${format(Math.hypot(result.length, result.footprint))} mm ≤ D`;
     }
   }
 
-  // Live top view, to scale: sample circle D, patch F × L (beam along L), FWHM band W. Display only.
+  // Top view at the scan start, to scale: sample circle D, patch F × L (beam along L), FWHM band W
   function drawFit(input, result) {
     const svg = $('fit-svg');
     svg.querySelectorAll(':scope > :not(title)').forEach(node => node.remove());
     if (result.error) return;
+    const E = UI.el, n = UI.n;
     const D = input.diameter, F = result.footprint, W = result.width, L = result.length;
-    const s = 220 / Math.max(D, Math.hypot(L, F));
-    const cx = 180, cy = 146, r = D * s / 2, hl = L * s / 2, hf = F * s / 2, hw = W * s / 2;
+    const s = 236 / Math.max(D, Math.hypot(L, F), 1);
+    const cx = 270, cy = 168, r = D * s / 2, hl = L * s / 2, hf = F * s / 2, hw = W * s / 2;
     const fits = !result.maskWarning && !result.lengthWarning;
-    const f = v => Number(v.toFixed(2));
-    const below = cy + Math.max(r, hf);
-    const left = cx - Math.max(r, hl);
-    svg.insertAdjacentHTML('beforeend', `
-      <defs><clipPath id="fit-clip"><circle cx="${cx}" cy="${cy}" r="${f(r)}"/></clipPath></defs>
-      <circle cx="${cx}" cy="${cy}" r="${f(r)}" class="fit-sample"/>
-      <rect x="${f(cx - hl)}" y="${f(cy - hf)}" width="${f(2 * hl)}" height="${f(2 * hf)}" class="fit-out"/>
-      <rect x="${f(cx - hl)}" y="${f(cy - hf)}" width="${f(2 * hl)}" height="${f(2 * hf)}" class="fit-in" clip-path="url(#fit-clip)"/>
-      <rect x="${f(cx - hl)}" y="${f(cy - hw)}" width="${f(2 * hl)}" height="${f(2 * hw)}" class="fit-fwhm"/>
-      <rect x="${f(cx - hl)}" y="${f(cy - hf)}" width="${f(2 * hl)}" height="${f(2 * hf)}" class="fit-edge ${fits ? '' : 'bad'}"/>
-      <path d="M${f(cx - hl)} ${f(cy + hf)}L${f(cx + hl)} ${f(cy - hf)}" class="fit-diag"/>
-      <text x="${cx}" y="${f(cy - r - 9)}" text-anchor="middle" class="fit-label">D ${format(D)} mm</text>
-      <text x="${cx}" y="${f(below + 20)}" text-anchor="middle" class="fit-label">L ${format(L)} mm</text>
-      <text x="${f(left - 10)}" y="${cy + 4}" text-anchor="end" class="fit-label">F ${format(F)}</text>
-      <text x="${cx}" y="${f(below + 36)}" text-anchor="middle" class="fit-note">diagonal √(L² + F²) = ${format(Math.hypot(L, F))} mm ${fits ? "≤" : ">"} D</text>`);
+    const below = Math.max(r, hf), left = Math.max(r, hl);
+    const box = (h, cls, extra) => E('rect', Object.assign({ x: cx - hl, y: cy - h, width: 2 * hl, height: 2 * h, class: cls }, extra || {}));
+    svg.insertAdjacentHTML('beforeend', [
+      `<defs><clipPath id="fit-in"><circle cx="${cx}" cy="${cy}" r="${n(r)}"/></clipPath><mask id="fit-out"><rect width="520" height="340" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${n(r)}" fill="#000"/></mask></defs>`,
+      E('circle', { cx, cy, r: r + 9, fill: '#1e2026', stroke: '#2c2f37' }),
+      E('circle', { cx, cy, r, fill: '#2a2d35', stroke: '#4a4e58', 'stroke-width': 1 }),
+      box(hf, 'f-beam', { opacity: .3, 'clip-path': 'url(#fit-in)' }),
+      box(hf, 'f-over', { opacity: .55, mask: 'url(#fit-out)' }),
+      box(hw, 'f-beam', { opacity: .42, 'clip-path': 'url(#fit-in)' }),
+      E('path', { d: `M${n(cx - hl)} ${n(cy - hw)}H${n(cx + hl)}M${n(cx - hl)} ${n(cy + hw)}H${n(cx + hl)}`, class: 's-beam', 'stroke-dasharray': '4 4', 'stroke-width': 1 }),
+      box(hf, fits ? 's-beam' : 's-over', { 'stroke-width': 1.4, fill: 'none' }),
+      E('path', { d: `M${n(cx - hl)} ${n(cy + hf)}L${n(cx + hl)} ${n(cy - hf)}`, class: fits ? 's-dim' : 's-over', 'stroke-dasharray': '2 4' }),
+      E('path', { d: `M28 ${cy}H62`, class: 's-beam', 'stroke-width': 1.2 }), E('path', { d: `M62 ${cy}l-6 -3.5v7z`, class: 'f-beam' }),
+      E('text', { x: 28, y: cy - 10, class: 't-dim' }, 'beam'),
+      UI.dim(cx - hl, n(cy + below + 18), cx + hl, n(cy + below + 18)),
+      E('text', { x: cx, y: n(cy + below + 36), 'text-anchor': 'middle' }, `<tspan class="t-sym" style="font-size:15px">L</tspan><tspan dx="6" class="t-num">${fixed2(L)}</tspan>`),
+      UI.dim(n(cx + left + 20), cy - hf, n(cx + left + 20), cy + hf),
+      E('text', { x: n(cx + left + 30), y: cy + 5 }, `<tspan class="t-sym" style="font-size:15px">F</tspan><tspan dx="6" class="t-num">${fixed2(F)}</tspan>`),
+      E('text', { x: n(cx + left + 30), y: cy + 24, class: 't-dim' }, `W ${fixed2(W)}`),
+      E('text', { x: cx, y: n(cy - r - 18), 'text-anchor': 'middle' }, `<tspan class="t-sym" style="font-size:15px">D</tspan><tspan dx="6" class="t-num">${fixed2(D)}</tspan>`)
+    ].join(''));
   }
 
   function renderReferenceTables() {
     const build = (id, caption, data) => {
-      const head = '<tr><th scope="col">Mask 1 ↓ · Mask 2 →</th>' + SECONDARY_MASKS.map(m => `<th scope="col">${m}</th>`).join('') + '</tr>';
-      const rows = PRIMARY_MASKS.map((m, i) => `<tr><th scope="row">${m}</th>` + data[i].map(v => `<td>${v}</td>`).join('') + '</tr>').join('');
+      const head = '<tr><th scope="col">Mask 1 ↓ · Mask 2 →</th>' + SECONDARY_MASKS.map(m => `<th scope="col" class="n">${m}</th>`).join('') + '</tr>';
+      const rows = PRIMARY_MASKS.map((m, i) => `<tr data-m1="${m}"><th scope="row">${m}</th>` + data[i].map((v, j) => `<td class="n" data-m2="${SECONDARY_MASKS[j]}">${v}</td>`).join('') + '</tr>').join('');
       $(id).innerHTML = `<caption>${caption}</caption><thead>${head}</thead><tbody>${rows}</tbody>`;
     };
-    build('ref-fwhm', 'Beam FWHM width W (mm)', FWHM_WIDTHS);
-    build('ref-footprint', 'Full axial footprint (mm)', AXIAL_FOOTPRINTS);
+    build('ref-fwhm', 'Beam width W (mm), listed as FWHM in the manual', FWHM_WIDTHS);
+    build('ref-footprint', 'Full axial footprint F (mm)', AXIAL_FOOTPRINTS);
+  }
+  function paintTables(input) {
+    document.querySelectorAll('#ref-fwhm td, #ref-footprint td').forEach(td => {
+      const on = Number(td.parentNode.dataset.m1) === input.mask1 && Number(td.dataset.m2) === input.mask2;
+      td.style.background = on ? 'var(--paper-2)' : '';
+      td.style.fontWeight = on ? '600' : '';
+    });
   }
   renderReferenceTables();
 
   for (const id of ['diameter', 'start-angle', 'stop-angle', 'omega-offset', 'target-length'])
     $(id).addEventListener('input', render);
-  for (const id of ['mode-fixed', 'mode-automatic', 'fixed-ds', 'mask1', 'mask2', 'soller'])
+  for (const id of ['mode-fixed', 'mode-automatic'])
     $(id).addEventListener('change', render);
   render();
 }

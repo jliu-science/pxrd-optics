@@ -4,136 +4,251 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beam masks · PXRD Optics</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=star-1">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="assets/look.css?v=13">
+  <style>
+    #mk-svg { aspect-ratio: 960 / 328; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; margin-top: 20px; }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  </style>
 </head>
-<body class="page">
-  <header class="site-nav">
-    <div class="site-nav-inner">
-      <nav aria-label="Main">
-        <a class="nav-home" href="index.html">Home</a>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html">PXRD Optics</a>
+      <nav class="topnav" aria-label="Main">
         <a href="index.html#learn" aria-current="page">Optics</a>
         <a href="index.html#calculators">Calculators</a>
-        <a href="index.html#beam-path">Beam path</a>
+        <a href="index.html#beam-path" class="opt">Beam path</a>
       </nav>
-      <a class="github-star" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer" title="Leave your star if you found it helpful" aria-label="Star this project on GitHub - leave your star if you found it helpful">&#9734; Found this useful? Star it on GitHub</a>
+      <a class="gh-pill" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
-  <main class="shell training">
-    <header class="header">
-      <p class="kicker">General XRD optics</p>
-      <h1>Beam masks</h1>
-      <p>An aperture that limits the beam width across the sample (the axial direction). The diagrams are schematic.</p>
-    </header>
+  <main class="wrap">
+    <h1 class="visually-hidden">Beam masks</h1>
 
-    <section class="panel diagram-section">
-      <h2>Incident path: masks and divergence slit</h2>
-      <svg class="mask-figure" viewBox="0 0 865 410" role="img" aria-labelledby="incident-title incident-desc">
-        <title id="incident-title">Axial view: two beam masks shape the beam width at the sample</title>
-        <desc id="incident-desc">Axial view of a line source of finite length, a wide first mask, a narrow second mask and the sample plane. Rays from the source that clear both mask openings reach the sample; rays aimed beyond an opening stop on a mask blade, marked with a cross. After the second mask the beam has a fully lit core and partly lit penumbra on each side. Beside the sample plane, the computed intensity across the sample shows a flat top over the core, the full width at half maximum W and the full footprint.</desc>
-        <defs>
-          <linearGradient id="mk-prof" x1="0" x2="1"><stop offset="0" stop-color="#138592" stop-opacity=".08"/><stop offset="1" stop-color="#138592" stop-opacity=".35"/></linearGradient>
-        </defs>
-        <path d="M380 181L402 175.3L424 169.5L446 163.8L468 158L490 152.3L512 146.5L534 140.8L540 139.3L540 286.8L534 285.3L512 279.5L490 273.8L468 268L446 262.3L424 256.5L402 250.8L380 245Z" class="mk-pen"/>
-        <path d="M380 181L402 182.3L424 183.5L446 184.5L468 185.8L490 186.8L512 188L534 189.3L540 189.5L540 236.5L534 236.8L512 238L490 239.3L468 240.3L446 241.5L424 242.5L402 243.8L380 245Z" class="mk-core"/>
-        <path d="M74 165L540 189.5M74 165L540 286.8M74 261L540 139.3M74 261L540 236.5" class="mk-ray"/>
-        <path d="M74 165L232 138.1M74 261L232 287.9M74 261L380 149M74 165L380 277M74 251.4L380 117M74 174.6L380 309" class="mk-blocked"/>
-        <path d="M226 132.1l12 12M226 144.1l12 -12M226 281.9l12 12M226 293.9l12 -12M374 143l12 12M374 155l12 -12M374 271l12 12M374 283l12 -12M374 111l12 12M374 123l12 -12M374 303l12 12M374 315l12 -12" class="mk-x"/>
-        <path d="M74 165V261" class="mk-source"/>
-        <path d="M232 104.19999999999999V173.26143790849673M232 252.73856209150327V321.8M380 104.19999999999999V181M380 245V321.8" class="mk-blade"/>
-        <path d="M540 94.6V331.4" class="mk-sample"/>
-        <text x="74" y="361.4" text-anchor="middle" class="mk-label">Source</text><text x="74" y="383.4" text-anchor="middle" class="mk-sub">line focus, long axis</text>
-        <text x="232" y="361.4" text-anchor="middle" class="mk-label">Mask 1</text>
-        <text x="380" y="361.4" text-anchor="middle" class="mk-label">Mask 2</text>
-        <text x="540" y="361.4" text-anchor="middle" class="mk-label">Sample</text>
-        <text x="480" y="219" text-anchor="middle" class="mk-tag">core</text>
-        <text x="478" y="177.9" text-anchor="middle" class="mk-tag mk-tag-pen">penumbra</text>
-        <g class="mk-legend">
-          <text x="66" y="30" class="mk-head">Axial view · across the sample</text>
-          <path d="M68 62h34" class="mk-ray"/><text x="112" y="67" class="mk-legtext">passes both masks</text>
-          <path d="M304 62h34" class="mk-blocked"/><path d="M346 56l12 12M346 68l12 -12" class="mk-x"/><text x="366" y="67" class="mk-legtext">stopped on a mask blade</text>
-        </g>
-        <path d="M562 131.3L562 131.3L562 131.8L562 132.3L562 132.8L562 133.3L562 133.8L562 134.3L562 134.8L562 135.3L562 135.8L562 136.3L562 136.8L562 137.3L562 137.8L562 138.3L562 138.8L562.2 139.3L563.4 139.8L564.5 140.3L565.6 140.8L566.8 141.3L567.9 141.8L569.1 142.3L570.2 142.8L571.4 143.3L572.5 143.8L573.7 144.3L574.8 144.8L576 145.3L577.1 145.8L578.3 146.3L579.4 146.8L580.5 147.3L581.7 147.8L582.8 148.3L584 148.8L585.1 149.3L586.3 149.8L587.4 150.3L588.6 150.8L589.7 151.3L590.9 151.8L592 152.3L593.1 152.8L594.3 153.3L595.4 153.8L596.5 154.3L597.7 154.8L598.8 155.3L600 155.8L601.1 156.3L602.3 156.8L603.4 157.3L604.6 157.8L605.7 158.3L606.9 158.8L608 159.3L609.1 159.8L610.3 160.3L611.4 160.8L612.6 161.3L613.7 161.8L614.9 162.3L616 162.8L617.2 163.3L618.3 163.8L619.5 164.3L620.6 164.8L621.8 165.3L622.9 165.8L624 166.3L625.2 166.8L626.3 167.3L627.5 167.8L628.6 168.3L629.8 168.8L630.9 169.3L632.1 169.8L633.2 170.3L634.4 170.8L635.5 171.3L636.7 171.8L637.8 172.3L638.9 172.8L640 173.3L641.2 173.8L642.3 174.3L643.5 174.8L644.6 175.3L645.8 175.8L646.9 176.3L648.1 176.8L649.2 177.3L650.4 177.8L651.5 178.3L652.7 178.8L653.8 179.3L654.9 179.8L656.1 180.3L657.2 180.8L658.4 181.3L659.5 181.8L660.7 182.3L661.8 182.8L663 183.3L664.1 183.8L665.3 184.3L666.4 184.8L667.6 185.3L668.7 185.8L669.8 186.3L671 186.8L672.1 187.3L673.3 187.8L674.4 188.3L675.6 188.8L676.7 189.3L677 189.8L677 190.3L677 190.8L677 191.3L677 191.8L677 192.3L677 192.8L677 193.3L677 193.8L677 194.3L677 194.8L677 195.3L677 195.8L677 196.3L677 196.8L677 197.3L677 197.8L677 198.3L677 198.8L677 199.3L677 199.8L677 200.3L677 200.8L677 201.3L677 201.8L677 202.3L677 202.8L677 203.3L677 203.8L677 204.3L677 204.8L677 205.3L677 205.8L677 206.3L677 206.8L677 207.3L677 207.8L677 208.3L677 208.8L677 209.3L677 209.8L677 210.3L677 210.8L677 211.3L677 211.8L677 212.3L677 212.8L677 213.3L677 213.8L677 214.3L677 214.8L677 215.3L677 215.8L677 216.3L677 216.8L677 217.3L677 217.8L677 218.3L677 218.8L677 219.3L677 219.8L677 220.3L677 220.8L677 221.3L677 221.8L677 222.3L677 222.8L677 223.3L677 223.8L677 224.3L677 224.8L677 225.3L677 225.8L677 226.3L677 226.8L677 227.3L677 227.8L677 228.3L677 228.8L677 229.3L677 229.8L677 230.3L677 230.8L677 231.3L677 231.8L677 232.3L677 232.8L677 233.3L677 233.8L677 234.3L677 234.8L677 235.3L677 235.8L677 236.3L676.7 236.8L675.6 237.3L674.4 237.8L673.3 238.3L672.1 238.8L671 239.3L669.8 239.8L668.7 240.3L667.6 240.8L666.4 241.3L665.3 241.8L664.1 242.3L663 242.8L661.8 243.3L660.7 243.8L659.5 244.3L658.4 244.8L657.2 245.3L656.1 245.8L654.9 246.3L653.8 246.8L652.7 247.3L651.5 247.8L650.4 248.3L649.2 248.8L648.1 249.3L646.9 249.8L645.8 250.3L644.6 250.8L643.5 251.3L642.3 251.8L641.2 252.3L640 252.8L638.9 253.3L637.8 253.8L636.7 254.3L635.5 254.8L634.4 255.3L633.2 255.8L632.1 256.3L630.9 256.8L629.8 257.3L628.6 257.8L627.5 258.3L626.3 258.8L625.2 259.3L624 259.8L622.9 260.3L621.8 260.8L620.6 261.3L619.5 261.8L618.3 262.3L617.2 262.8L616 263.3L614.9 263.8L613.7 264.3L612.6 264.8L611.4 265.3L610.3 265.8L609.1 266.3L608 266.8L606.9 267.3L605.7 267.8L604.6 268.3L603.4 268.8L602.3 269.3L601.1 269.8L600 270.3L598.8 270.8L597.7 271.3L596.5 271.8L595.4 272.3L594.3 272.8L593.1 273.3L592 273.8L590.9 274.3L589.7 274.8L588.6 275.3L587.4 275.8L586.3 276.3L585.1 276.8L584 277.3L582.8 277.8L581.7 278.3L580.5 278.8L579.4 279.3L578.3 279.8L577.1 280.3L576 280.8L574.8 281.3L573.7 281.8L572.5 282.3L571.4 282.8L570.2 283.3L569.1 283.8L567.9 284.3L566.8 284.8L565.6 285.3L564.5 285.8L563.4 286.3L562.2 286.8L562 287.3L562 287.8L562 288.3L562 288.8L562 289.3L562 289.8L562 290.3L562 290.8L562 291.3L562 291.8L562 292.3L562 292.8L562 293.3L562 293.8L562 294.3L562 294.8L562 294.8Z" fill="url(#mk-prof)"/>
-        <path d="M562 131.3L562 131.8L562 132.3L562 132.8L562 133.3L562 133.8L562 134.3L562 134.8L562 135.3L562 135.8L562 136.3L562 136.8L562 137.3L562 137.8L562 138.3L562 138.8L562.2 139.3L563.4 139.8L564.5 140.3L565.6 140.8L566.8 141.3L567.9 141.8L569.1 142.3L570.2 142.8L571.4 143.3L572.5 143.8L573.7 144.3L574.8 144.8L576 145.3L577.1 145.8L578.3 146.3L579.4 146.8L580.5 147.3L581.7 147.8L582.8 148.3L584 148.8L585.1 149.3L586.3 149.8L587.4 150.3L588.6 150.8L589.7 151.3L590.9 151.8L592 152.3L593.1 152.8L594.3 153.3L595.4 153.8L596.5 154.3L597.7 154.8L598.8 155.3L600 155.8L601.1 156.3L602.3 156.8L603.4 157.3L604.6 157.8L605.7 158.3L606.9 158.8L608 159.3L609.1 159.8L610.3 160.3L611.4 160.8L612.6 161.3L613.7 161.8L614.9 162.3L616 162.8L617.2 163.3L618.3 163.8L619.5 164.3L620.6 164.8L621.8 165.3L622.9 165.8L624 166.3L625.2 166.8L626.3 167.3L627.5 167.8L628.6 168.3L629.8 168.8L630.9 169.3L632.1 169.8L633.2 170.3L634.4 170.8L635.5 171.3L636.7 171.8L637.8 172.3L638.9 172.8L640 173.3L641.2 173.8L642.3 174.3L643.5 174.8L644.6 175.3L645.8 175.8L646.9 176.3L648.1 176.8L649.2 177.3L650.4 177.8L651.5 178.3L652.7 178.8L653.8 179.3L654.9 179.8L656.1 180.3L657.2 180.8L658.4 181.3L659.5 181.8L660.7 182.3L661.8 182.8L663 183.3L664.1 183.8L665.3 184.3L666.4 184.8L667.6 185.3L668.7 185.8L669.8 186.3L671 186.8L672.1 187.3L673.3 187.8L674.4 188.3L675.6 188.8L676.7 189.3L677 189.8L677 190.3L677 190.8L677 191.3L677 191.8L677 192.3L677 192.8L677 193.3L677 193.8L677 194.3L677 194.8L677 195.3L677 195.8L677 196.3L677 196.8L677 197.3L677 197.8L677 198.3L677 198.8L677 199.3L677 199.8L677 200.3L677 200.8L677 201.3L677 201.8L677 202.3L677 202.8L677 203.3L677 203.8L677 204.3L677 204.8L677 205.3L677 205.8L677 206.3L677 206.8L677 207.3L677 207.8L677 208.3L677 208.8L677 209.3L677 209.8L677 210.3L677 210.8L677 211.3L677 211.8L677 212.3L677 212.8L677 213.3L677 213.8L677 214.3L677 214.8L677 215.3L677 215.8L677 216.3L677 216.8L677 217.3L677 217.8L677 218.3L677 218.8L677 219.3L677 219.8L677 220.3L677 220.8L677 221.3L677 221.8L677 222.3L677 222.8L677 223.3L677 223.8L677 224.3L677 224.8L677 225.3L677 225.8L677 226.3L677 226.8L677 227.3L677 227.8L677 228.3L677 228.8L677 229.3L677 229.8L677 230.3L677 230.8L677 231.3L677 231.8L677 232.3L677 232.8L677 233.3L677 233.8L677 234.3L677 234.8L677 235.3L677 235.8L677 236.3L676.7 236.8L675.6 237.3L674.4 237.8L673.3 238.3L672.1 238.8L671 239.3L669.8 239.8L668.7 240.3L667.6 240.8L666.4 241.3L665.3 241.8L664.1 242.3L663 242.8L661.8 243.3L660.7 243.8L659.5 244.3L658.4 244.8L657.2 245.3L656.1 245.8L654.9 246.3L653.8 246.8L652.7 247.3L651.5 247.8L650.4 248.3L649.2 248.8L648.1 249.3L646.9 249.8L645.8 250.3L644.6 250.8L643.5 251.3L642.3 251.8L641.2 252.3L640 252.8L638.9 253.3L637.8 253.8L636.7 254.3L635.5 254.8L634.4 255.3L633.2 255.8L632.1 256.3L630.9 256.8L629.8 257.3L628.6 257.8L627.5 258.3L626.3 258.8L625.2 259.3L624 259.8L622.9 260.3L621.8 260.8L620.6 261.3L619.5 261.8L618.3 262.3L617.2 262.8L616 263.3L614.9 263.8L613.7 264.3L612.6 264.8L611.4 265.3L610.3 265.8L609.1 266.3L608 266.8L606.9 267.3L605.7 267.8L604.6 268.3L603.4 268.8L602.3 269.3L601.1 269.8L600 270.3L598.8 270.8L597.7 271.3L596.5 271.8L595.4 272.3L594.3 272.8L593.1 273.3L592 273.8L590.9 274.3L589.7 274.8L588.6 275.3L587.4 275.8L586.3 276.3L585.1 276.8L584 277.3L582.8 277.8L581.7 278.3L580.5 278.8L579.4 279.3L578.3 279.8L577.1 280.3L576 280.8L574.8 281.3L573.7 281.8L572.5 282.3L571.4 282.8L570.2 283.3L569.1 283.8L567.9 284.3L566.8 284.8L565.6 285.3L564.5 285.8L563.4 286.3L562.2 286.8L562 287.3L562 287.8L562 288.3L562 288.8L562 289.3L562 289.8L562 290.3L562 290.8L562 291.3L562 291.8L562 292.3L562 292.8L562 293.3L562 293.8L562 294.3L562 294.8" class="mk-prof"/>
-        <path d="M562 94.6V331.4" class="mk-axis"/><path d="M677 94.6V331.4" class="mk-guide"/><path d="M619.5 94.6V331.4" class="mk-guide"/>
-        <text x="619.5" y="86.6" text-anchor="middle" class="mk-sub">0.5</text><text x="677" y="86.6" text-anchor="middle" class="mk-sub">1</text>
-        <text x="619.5" y="361.4" text-anchor="middle" class="mk-sub">I / I<tspan dy="4" font-size="11">max</tspan></text>
-        <path d="M683 189.5H711M683 236.5H711" class="mk-ext mk-c-core"/><path d="M711 189.5V236.5" class="mk-dim mk-c-core"/><path d="M704 189.5h14M704 236.5h14" class="mk-dimcap mk-c-core"/><text x="731" y="213" transform="rotate(-90 731 213)" dy="6" text-anchor="middle" class="mk-dimlabel mk-c-core">core</text>
-        <path d="M625.5 164.5H765M625.5 261.5H765" class="mk-ext mk-c-fwhm"/><path d="M765 164.5V261.5" class="mk-dim mk-c-fwhm"/><path d="M758 164.5h14M758 261.5h14" class="mk-dimcap mk-c-fwhm"/><text x="785" y="213" transform="rotate(-90 785 213)" dy="6" text-anchor="middle" class="mk-dimlabel mk-c-fwhm">FWHM (W)</text>
-        <path d="M568 139.3H819M568 286.8H819" class="mk-ext mk-c-foot"/><path d="M819 139.3V286.8" class="mk-dim mk-c-foot"/><path d="M812 139.3h14M812 286.8h14" class="mk-dimcap mk-c-foot"/><text x="839" y="213" transform="rotate(-90 839 213)" dy="6" text-anchor="middle" class="mk-dimlabel mk-c-foot">footprint</text>
-        <circle cx="677" cy="189.5" r="4.5" class="mk-pt mk-c-core"/><circle cx="677" cy="236.5" r="4.5" class="mk-pt mk-c-core"/><circle cx="619.5" cy="164.5" r="4.5" class="mk-pt mk-c-fwhm"/><circle cx="619.5" cy="261.5" r="4.5" class="mk-pt mk-c-fwhm"/><circle cx="562" cy="139.3" r="4.5" class="mk-pt mk-c-foot"/><circle cx="562" cy="286.8" r="4.5" class="mk-pt mk-c-foot"/>
-      </svg>
-      <p>A finite source and the admitted divergence give each beam edge a partly lit penumbra; two masks in series are shown, and a single mask behaves alike. Three widths describe the profile: the <strong>core</strong> (flat top), the <strong>FWHM (W)</strong> and the <strong>footprint</strong> (full width to zero). The DS sets L in the perpendicular direction (the scattering plane), so it does not appear in this axial view.</p>
-      <p class="diagram-note">Manuals quote core, FWHM and footprint for specific mask combinations; see the <a href="calculator.html">Malvern Panalytical Empyrean calculator</a>, which uses the manufacturer’s tables.</p>
+    <section class="section" aria-labelledby="s1">
+      <h2 id="s1">Beam masks: two masks, one profile</h2>
+      <p>A finite source and the admitted divergence give each beam edge a partly lit penumbra. Open and close the masks: the core, the beam width <i class="v">W</i> and the full footprint <i class="v">F</i> change, and the weak tails can reach the holder even when <i class="v">W</i> fits the sample.</p>
+      <figure class="vp" style="margin:20px 0 0">
+        <div class="status" id="status"><span id="status-text">—</span><span class="msg" id="message"></span></div>
+        <svg id="mk-svg" viewBox="0 0 960 328" role="img" aria-labelledby="mk-title mk-desc">
+          <title id="mk-title">Axial view: two beam masks shape the beam width at the sample</title>
+          <desc id="mk-desc">Axial view of a line source of finite length, a Soller stack of acceptance 0.03 rad, Mask 1, Mask 2 and the sample plane. After the masks the beam has a fully lit core and partly lit penumbra on each side. Beside the sample plane, the computed intensity across the sample shows the core, the width W (as quoted in the Empyrean tables) and the full footprint F, with weak tails beyond; parts of the beam outside the sample fall on the holder.</desc>
+        </svg>
+        <div class="vp-ctl">
+          <div class="field">
+            <label class="field-label" for="m1"><span>Mask 1 opening</span><span class="num"><span id="m1-out">10.0</span> mm</span></label>
+            <input class="range" id="m1" type="range" min="1" max="20" step="0.5" value="10">
+          </div>
+          <div class="field">
+            <label class="field-label" for="m2"><span>Mask 2 opening</span><span class="num"><span id="m2-out">6.0</span> mm</span></label>
+            <input class="range" id="m2" type="range" min="1" max="20" step="0.5" value="6">
+          </div>
+          <div class="field">
+            <span class="field-label"><span>Mask openings<span class="tip" tabindex="0" data-tip="iCore steps limits both sliders to the masks the Malvern Panalytical Empyrean iCore offers.">?</span></span></span>
+            <div class="seg" role="radiogroup" aria-label="Mask openings">
+              <label><input type="radio" name="mstep" value="free" checked>Continuous</label>
+              <label><input type="radio" name="mstep" value="icore">iCore steps</label>
+            </div>
+          </div>
+        </div>
+        <dl class="readout fine inline">
+          <div><dt>Core</dt><dd id="r-core">—</dd></div>
+          <div><dt>Width <i>W</i></dt><dd id="r-w">—</dd></div>
+          <div><dt>Footprint <i>F</i></dt><dd id="r-f">—</dd></div>
+          <div><dt>Sample width</dt><dd id="r-s">13.00<small>mm</small></dd></div>
+        </dl>
+        <p class="vp-foot">Schematic geometry: 12 mm line source, Mask 1 and Mask 2 171.5 and 111 mm before the sample, fixed incident Soller α = 0.03 rad (full angle), sample at 240 mm, as in the Empyrean iCore; widths to scale, distances compressed. Weak tails are illustrative. W ≈ m + L_mask · tan(α/2) and F ≈ m + 2 · L_mask · tan(α/2) for the limiting mask, the one giving the smaller F. The core is the part at full intensity: it stops growing at ≈ 12 − 2 · 240 · 0.015 = 4.8 mm once neither mask cuts into it, and a limiting mask narrower than ≈ 2 · L_mask · 0.015 (3.3 mm for Mask 2) leaves none. <em>iCore steps</em> limits the sliders to the masks the iCore offers (14 mm is fully open). For instrument values, see the <a href="calculator.html" style="color:inherit">Empyrean calculator</a>.</p>
+      </figure>
     </section>
 
-    <section class="panel diagram-section">
-      <h2>Why the beam is wider than the mask opening</h2>
-      <p>Behind the incident Soller slit, rays still travel at up to about α/2 out of plane. After a mask of opening <em>m</em> they spread further over the mask-to-sample distance <em>d</em>, giving a geometric envelope of</p>
-      <p class="formula-line"><strong>W<sub>full</sub> ≈ m + 2 d tan(α/2)</strong></p>
-      <p>Assumes an incident Soller slit of full acceptance α, straight rays and no source-size or intensity model. The result is an envelope, not a FWHM; weak tails can extend beyond it. Without a Soller slit the expression does not apply, and that is <strong>not</strong> α = 0.</p>
-      <div class="related-links"><a href="anton-paar/index.html">Instrument example: Anton Paar XRDynamic 500 →</a><a href="soller.html">Soller slits →</a></div>
+    <section class="section" aria-labelledby="s2">
+      <h2 id="s2">Why the beam is wider than the mask opening</h2>
+      <div class="split prose">
+        <div>
+          <p>Behind the incident Soller slit, rays still travel at up to about α/2 out of plane. After a mask of opening <i class="v">m</i> they spread further over the mask-to-sample distance <i class="v">L</i><sub>mask</sub>, giving the full footprint, the weak-light envelope:</p>
+          <p class="formula">F ≈ m + 2 · L_mask · tan(α/2)</p>
+          <p>The beam width used on these pages is the value the Empyrean tables quote as FWHM, W ≈ m + L_mask · tan(α/2); the half-maximum width of the geometric profile, W<sub>FWHM</sub>, is close to m. The fully lit core is narrower than both. The Anton Paar calculator reports this envelope F; the Empyrean footprint table follows the same relation.</p>
+        </div>
+        <p>This assumes an incident Soller slit of full acceptance α, straight rays and no source-size or intensity model. F is an envelope, not a FWHM and not the core; weak tails can extend beyond it. Without a Soller slit the expression does not apply, and that is <strong>not</strong> α = 0. Holder reflections in a scan suggest that part of the beam, often the tails, reaches the holder.</p>
+      </div>
+      <div class="links"><a href="anton-paar/index.html">Instrument example: Anton Paar XRDynamic 500 →</a><a href="soller.html">Soller slits</a><a href="beam-geometry.html">Beam geometry and sample illumination</a></div>
+      <p class="small" style="margin-top:18px">See the <a href="https://nrf.aux.eng.ufl.edu/_files/documents/16868.pdf" target="_blank" rel="noopener noreferrer">XRD alignment guide</a> for sample-height alignment.</p>
     </section>
 
-    <section class="panel diagram-section">
-      <h2>Sample position and holder edge</h2>
-      <svg class="holder-figure" viewBox="0 0 760 352" role="img" aria-labelledby="sample-title sample-desc">
-        <title id="sample-title">Beam FWHM and weak tails relative to the sample and holder</title>
-        <desc id="sample-desc">Top view of a round sample in a metal holder. The beam patch is centred on the sample: a stronger central band of width W (FWHM) lies well inside the sample, while weak axial tails extend further and, near the corners of the patch, fall outside the sample onto the holder.</desc>
-        <defs>
-          <linearGradient id="sf-holder" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fa"/><stop offset="1" stop-color="#e2e7ed"/></linearGradient>
-          <linearGradient id="sf-beam" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f59e4b" stop-opacity="0"/><stop offset=".3" stop-color="#f59e4b" stop-opacity=".16"/>
-            <stop offset=".5" stop-color="#f59e4b" stop-opacity=".36"/><stop offset=".7" stop-color="#f59e4b" stop-opacity=".16"/><stop offset="1" stop-color="#f59e4b" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="sf-spill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ef5f3c" stop-opacity=".05"/><stop offset=".15" stop-color="#ef5f3c" stop-opacity=".34"/><stop offset=".35" stop-color="#ef5f3c" stop-opacity=".5"/>
-            <stop offset=".5" stop-color="#ef5f3c" stop-opacity=".58"/><stop offset=".65" stop-color="#ef5f3c" stop-opacity=".5"/><stop offset=".85" stop-color="#ef5f3c" stop-opacity=".34"/><stop offset="1" stop-color="#ef5f3c" stop-opacity=".05"/>
-          </linearGradient>
-          <clipPath id="sf-out"><path clip-rule="evenodd" d="M0 0H760V352H0Z M268 150a92 92 0 1 0 184 0a92 92 0 1 0 -184 0Z"/></clipPath>
-        </defs>
-        <rect x="110" y="28" width="500" height="244" rx="22" fill="url(#sf-holder)" stroke="#c3cbd3" stroke-width="1.5"/>
-        <circle cx="134" cy="52" r="5" fill="#eef1f5" stroke="#c3cbd3" stroke-width="1"/><path d="M131 52H137" stroke="#b3bcc6" stroke-width="1.2"/><circle cx="586" cy="52" r="5" fill="#eef1f5" stroke="#c3cbd3" stroke-width="1"/><path d="M583 52H589" stroke="#b3bcc6" stroke-width="1.2"/><circle cx="134" cy="248" r="5" fill="#eef1f5" stroke="#c3cbd3" stroke-width="1"/><path d="M131 248H137" stroke="#b3bcc6" stroke-width="1.2"/><circle cx="586" cy="248" r="5" fill="#eef1f5" stroke="#c3cbd3" stroke-width="1"/><path d="M583 248H589" stroke="#b3bcc6" stroke-width="1.2"/>
-        <circle cx="360" cy="150" r="98" fill="#d3d9e0"/>
-        <circle cx="360" cy="150" r="92" fill="#ffffff" stroke="#a9b3bf" stroke-width="1.5"/>
-        <rect x="285" y="68" width="150" height="164" fill="url(#sf-beam)"/>
-        <rect x="285" y="68" width="150" height="164" fill="url(#sf-spill)" clip-path="url(#sf-out)"/>
-        <rect x="285" y="124" width="150" height="52" fill="#fbbf85" opacity=".7"/>
-        <rect x="285" y="124" width="150" height="52" fill="none" stroke="#e8893a" stroke-width="1.6" stroke-dasharray="5 4"/>
-        <path d="M435 124H520M435 176H520M435 68H580M435 232H580" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="2 4" fill="none"/>
-        <path d="M520 124V176M514 124h12M514 176h12" stroke="#475569" stroke-width="1.8" fill="none"/>
-        <path d="M580 68V232M574 68h12M574 232h12" stroke="#475569" stroke-width="1.8" fill="none"/>
-        <text x="540" y="150" dy="5.5" transform="rotate(-90 540 150)" text-anchor="middle" font-size="16" font-weight="600" fill="#334155">W (FWHM)</text>
-        <text x="600" y="150" dy="5.5" transform="rotate(-90 600 150)" text-anchor="middle" font-size="16" font-weight="600" fill="#334155">weak tails</text>
-        <path d="M194 94L289.2 91.1" stroke="#64748b" stroke-width="1.2" fill="none"/>
-        <circle cx="289.2" cy="91.1" r="2.8" fill="#475569"/>
-        <text x="150" y="90" font-size="17" font-weight="600" fill="#334155">sample</text>
-        <text x="150" y="230" font-size="17" font-weight="600" fill="#334155">metal holder</text>
-        <text x="360" y="19" text-anchor="middle" font-size="14" fill="#64748b">beam → · patch length L along the beam</text>
-        <rect x="110" y="304" width="16" height="16" rx="3" fill="#ef5f3c" opacity=".6"/>
-        <text x="136" y="317" font-size="15" fill="#64748b">weak tails falling on the holder</text>
-        <text x="110" y="340" font-size="15" fill="#64748b">Weak tails may reach the holder even when W fits the sample.</text>
-      </svg>
-      <p>Holder reflections in a scan suggest that part of the beam, often the tails, reaches the holder.</p>
-    </section>
-
-    <section class="panel">
-      <h2>Related pages</h2>
-      <div class="related-links"><a href="beam-geometry.html">Beam geometry and sample illumination</a><a href="divergent-slit.html">Divergence slit</a><a href="calculator.html">Malvern Panalytical Empyrean iCore/MultiCore calculator</a><a href="anton-paar/index.html">Anton Paar XRDynamic 500 calculator</a></div>
-      <p class="source">Sources: general diffraction geometry; instrument-specific mask values are described on the calculator pages. See the <a href="https://nrf.aux.eng.ufl.edu/_files/documents/16868.pdf" target="_blank" rel="noopener noreferrer">XRD alignment guide</a> for sample-height alignment.</p>
-    </section>
-    <nav class="page-steps" aria-label="General XRD optics pages">
-      <a class="page-prev" href="slits.html"><span>← Previous</span><strong>Fixed, programmable and automatic DS</strong></a>
-      <span class="page-count">4 / 5</span>
-      <a class="page-next" href="beam-geometry.html"><span>Next →</span><strong>Beam geometry and sample illumination</strong></a>
+    <nav class="pager" aria-label="General XRD optics pages">
+      <a class="prev" href="slits.html"><span>← Previous</span><strong>Fixed, programmable and automatic DS</strong></a>
+      <span class="count">4 / 5</span>
+      <a class="next" href="beam-geometry.html"><span>Next →</span><strong>Beam geometry and sample illumination</strong></a>
     </nav>
   </main>
-<footer class="landing-footer">
-    <div class="landing-inner">
-      <p class="footer-brand">PXRD Optics</p>
-      <p>An independently developed educational resource. It is not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.</p>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="colophon">
+        <p class="mark">© 2026 J. Liu · PXRD Optics</p>
+        <p class="note">An independently developed educational resource, not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.</p>
+      </div>
     </div>
   </footer>
+
+  <script src="assets/ui.js?v=12"></script>
+  <script>
+  (function () {
+    'use strict';
+    var E = UI.el, P = UI.path, n = UI.n, $ = function (id) { return document.getElementById(id); };
+    var S = 6, X1 = 68.5, X2 = 129, XS = 240, T = 0.015, HALF_SAMPLE = 6.5;   // mm; T = tan(α/2), α = 0.03 rad fixed incident Soller of the iCore; masks 171.5 and 111 mm before the sample, F ≈ m + 2·L_mask·T
+    var TAIL_A = 0.05, TAIL_L = 2.2;
+    // iCore mask options
+    var STEPS = { m1: [0.2, 0.3, 2, 14], m2: [0.1, 0.3, 0.5, 2, 6, 14] };
+    var stepped = false;
+    function maskValue(id) { var v = parseFloat($(id).value); return stepped ? STEPS[id][Math.round(v)] : v; }
+    function setStepped(on) {
+      var m = { m1: maskValue('m1'), m2: maskValue('m2') };
+      stepped = on;
+      ['m1', 'm2'].forEach(function (id) {
+        var el = $(id);
+        if (on) {
+          var best = 0;
+          STEPS[id].forEach(function (v, i) { if (Math.abs(Math.log(v / m[id])) < Math.abs(Math.log(STEPS[id][best] / m[id]))) best = i; });
+          el.min = 0; el.max = STEPS[id].length - 1; el.step = 1; el.value = best;
+        } else {
+          el.min = 1; el.max = 20; el.step = 0.5; el.value = Math.max(1, Math.min(20, Math.round(m[id] * 2) / 2));
+        }
+      });
+      ['m1', 'm2'].forEach(function (id) { $(id).dispatchEvent(new Event('input')); });   // repaint fills once both sliders are in the new mode
+    }
+
+    // fraction of the line source [−S, S] that reaches height y on the plane at distance X
+    // through every mask before X and within the Soller acceptance
+    function inten(y, X, a1, a2) {
+      var lo = Math.max(-S, y - X * T), hi = Math.min(S, y + X * T);
+      [[X1, a1], [X2, a2]].forEach(function (m) {
+        if (m[0] > X) return;
+        if (m[0] === X) { if (Math.abs(y) > m[1]) hi = lo; return; }   // in the mask plane: blocked outside the opening
+        var f = m[0] / X;  // height at the mask = z(1 − f) + y f, must lie within ±a
+        var zA = (-m[1] - y * f) / (1 - f), zB = (m[1] - y * f) / (1 - f);
+        lo = Math.max(lo, Math.min(zA, zB)); hi = Math.min(hi, Math.max(zA, zB));
+      });
+      return Math.max(0, hi - lo) / (2 * S);
+    }
+    function edges(X, a1, a2) {
+      var ys = [], I = [], max = 0;
+      for (var y = -26; y <= 26.0001; y += 0.02) { var v = inten(y, X, a1, a2); ys.push(y); I.push(v); if (v > max) max = v; }
+      // the core is the part at full, unmasked intensity; a mask narrower than the Soller window leaves none
+      var full = inten(0, X, 1e3, 1e3), foot = 0, core = 0, half = 0;
+      for (var i = 0; i < ys.length; i++) {
+        if (ys[i] < 0) continue;
+        if (I[i] > 1e-6) foot = ys[i];
+        if (I[i] >= full * (1 - 1e-6)) core = ys[i];
+        if (I[i] >= max * 0.5) half = ys[i];
+      }
+      return { foot: foot, core: core, half: half, max: max, ys: ys, I: I };
+    }
+
+    function render() {
+      var a1 = maskValue('m1') / 2, a2 = maskValue('m2') / 2;
+      $('m1-out').textContent = (a1 * 2).toFixed(1); $('m2-out').textContent = (a2 * 2).toFixed(1);
+      var hx = 2.2, vy = 7.4, cy = 156, x0 = 72;                // px per mm along / across the beam
+      var X = function (x) { return x0 + x * hx; }, Y = function (y) { return cy + y * vy; };
+      var planes = [0.5, X1, X2, XS].map(function (x) { return { x: x, e: edges(x, a1, a2) }; });
+      var at = planes[3].e;
+      // W follows the Empyrean table convention: W ≈ m + L_mask·tan(α/2) for the limiting mask, never beyond F
+      var halfW = Math.min(at.foot, a1 + (XS - X1) * T / 2, a2 + (XS - X2) * T / 2);
+      var halfCore = Math.min(at.core, halfW);   // the fully lit core can never be wider than W
+      var o = [];
+
+      // penumbra (to the footprint) and core polygons, piecewise linear between planes
+      var outer = planes.map(function (p) { return [X(p.x), Y(-p.e.foot)]; }).concat(planes.slice().reverse().map(function (p) { return [X(p.x), Y(p.e.foot)]; }));
+      var inner = planes.map(function (p) { return [X(p.x), Y(-p.e.core)]; }).concat(planes.slice().reverse().map(function (p) { return [X(p.x), Y(p.e.core)]; }));
+      o.push(E('path', { d: P(outer, true), class: 'f-beam', opacity: .13 }));
+      o.push(E('path', { d: P(inner, true), class: 'f-beam', opacity: .26 }));
+      o.push(E('path', { d: P(planes.map(function (p) { return [X(p.x), Y(-p.e.foot)]; })) + P(planes.map(function (p) { return [X(p.x), Y(p.e.foot)]; })), class: 's-beam', 'stroke-width': 1, opacity: .55 }));
+      // source
+      o.push(E('rect', { x: X(0) - 4, y: Y(-S), width: 8, height: Y(S) - Y(-S), rx: 2, class: 'f-beam' }));
+      o.push(E('text', { x: X(0), y: 300, 'text-anchor': 'middle' }, 'source'));
+      o.push(E('text', { x: X(0), y: 315, 'text-anchor': 'middle', class: 't-dim' }, 'line focus'));
+      // Soller stack: plates parallel to the scattering plane, seen edge-on (schematic spacing)
+      var sa = X(14), sb = X(54);
+      for (var k = -6; k <= 6; k++) o.push(E('path', { d: 'M' + n(sa) + ' ' + n(Y(k * 2.6)) + 'H' + n(sb), class: 's-metal', 'stroke-width': 1.6 }));
+      o.push(E('text', { x: n((sa + sb) / 2), y: 300, 'text-anchor': 'middle' }, 'Soller'));
+      o.push(E('text', { x: n((sa + sb) / 2), y: 315, 'text-anchor': 'middle', class: 't-num', style: 'fill:var(--o-muted)' }, '0.03 rad'));
+      // masks
+      [[X1, a1, 'Mask 1'], [X2, a2, 'Mask 2']].forEach(function (m) {
+        var top = Y(-16), bot = Y(16);
+        o.push(E('rect', { x: X(m[0]) - 3.5, y: top, width: 7, height: Math.max(Y(-m[1]) - top, 0), rx: 1.5, class: 'f-metal' }));
+        o.push(E('rect', { x: X(m[0]) - 3.5, y: Y(m[1]), width: 7, height: Math.max(bot - Y(m[1]), 0), rx: 1.5, class: 'f-metal' }));
+        o.push(E('text', { x: X(m[0]), y: 300, 'text-anchor': 'middle' }, m[2]));
+        o.push(E('text', { x: X(m[0]), y: 315, 'text-anchor': 'middle', class: 't-num', style: 'fill:var(--o-muted)' }, (m[1] * 2).toFixed(1) + ' mm'));
+      });
+      // sample plane: sample in jade, holder beyond
+      var sx = X(XS);
+      o.push(E('path', { d: 'M' + sx + ' ' + Y(-16) + 'V' + Y(16), class: 's-metal', 'stroke-width': 3 }));
+      o.push(E('path', { d: 'M' + sx + ' ' + Y(-HALF_SAMPLE) + 'V' + Y(HALF_SAMPLE), class: 's-safe', 'stroke-width': 3 }));
+      o.push(E('text', { x: sx, y: 300, 'text-anchor': 'middle' }, 'sample'));
+      o.push(E('text', { x: sx, y: 315, 'text-anchor': 'middle', class: 't-dim' }, 'holder beyond'));
+      o.push(E('text', { x: X((X2 + XS) / 2), y: cy + 4, 'text-anchor': 'middle', class: 't-beam', style: 'font-size:11px' }, halfCore > 0 ? 'core' : 'no full-intensity core'));
+      o.push(E('text', { x: 24, y: 22, class: 't-dim' }, 'Axial view · across the sample'));
+
+      // intensity profile at the sample, rotated: intensity to the right
+      var px0 = 650, pw = 160, max = at.max || 1;
+      var PX = function (v) { return px0 + v / max * pw; };
+      // weak tail: blended in from the half-maximum point so the curve stays continuous at F/2, then decays beyond it
+      var tail = function (y) { var u = Math.abs(y), d = u - at.foot; if (d > 0) return TAIL_A * max * Math.exp(-d / TAIL_L); return u > at.half && at.foot > at.half ? TAIL_A * max * (u - at.half) / (at.foot - at.half) : 0; };
+      var pts = [], over = [];
+      var ysV = [];
+      at.ys.forEach(function (y, i) { var v = at.I[i] + tail(y); if (Math.abs(y) <= 16 && v > max * 0.004) { pts.push([PX(v), Y(y)]); ysV.push(y); } });
+      o.push(E('path', { d: 'M' + px0 + ' ' + Y(-16) + 'V' + Y(16), class: 's-dim' }));
+      o.push(E('path', { d: 'M' + (px0 - 8) + ' ' + Y(-HALF_SAMPLE) + 'H' + (px0 + pw + 4) + 'M' + (px0 - 8) + ' ' + Y(HALF_SAMPLE) + 'H' + (px0 + pw + 4), class: 's-safe', 'stroke-dasharray': '2 4', opacity: .7 }));
+      o.push(E('text', { x: px0 + pw - 60, y: Y(HALF_SAMPLE) + 16, class: 't-safe', style: 'font-size:11px' }, 'sample edge'));
+      o.push(E('path', { d: P(pts.concat([[px0, pts[pts.length - 1][1]], [px0, pts[0][1]]]), true), class: 'f-beam', opacity: .14 }));
+      // tail and beam beyond the sample edge in vermilion
+      o.push(E('path', { d: P(pts), class: 's-beam', 'stroke-width': 1.8 }));
+      [-1, 1].forEach(function (sg) {
+        var seg = pts.filter(function (p, i) { return sg * ysV[i] > HALF_SAMPLE; });
+        if (seg.length) {
+          var poly = seg.concat([[px0, seg[seg.length - 1][1]], [px0, seg[0][1]]]);
+          o.push(E('path', { d: P(poly, true), class: 'f-over', opacity: .45 }));
+          o.push(E('path', { d: P(seg), class: 's-over', 'stroke-width': 2.6 }));
+        }
+      });
+      o.push(E('path', { d: 'M' + n(PX(max * 0.5)) + ' ' + Y(-16) + 'V' + Y(16), class: 's-hair', 'stroke-dasharray': '2 4' }));
+      o.push(E('text', { x: px0, y: 22, class: 't-dim' }, 'Intensity at the sample'));
+      o.push(E('text', { x: n(PX(max * 0.5)), y: 40, 'text-anchor': 'middle', class: 't-num', style: 'fill:var(--o-muted)' }, '½'));
+      o.push(E('text', { x: n(PX(max)), y: 40, 'text-anchor': 'middle', class: 't-num', style: 'fill:var(--o-muted)' }, '1'));
+      // brackets: core, FWHM, footprint
+      (halfCore > 0 ? [[halfCore, 'core', 's-beam', 't-beam', 852]] : []).concat([[halfW, 'W', 's-safe', 't-safe', 892], [at.foot, 'F', 's-ink', 't-ink', 930]]).forEach(function (b) {
+        var cls = b[2] === 's-ink' ? 's-dim' : b[2];
+        o.push(UI.dim(b[4], Y(-b[0]), b[4], Y(b[0]), cls));
+        o.push(E('text', { x: b[4], y: Y(-b[0]) - 8, 'text-anchor': 'middle', class: b[3] === 't-ink' ? 't-ink' : b[3], style: 'font-size:12px' }, b[1]));
+      });
+      o.push(E('text', { x: px0 + 4, y: 300, class: 't-over', style: 'font-size:11px' }, '■ on the holder'));
+      o.push(E('text', { x: px0 + 4, y: 315, class: 't-dim' }, 'weak tails are illustrative'));
+
+      var svg = $('mk-svg');
+      svg.querySelectorAll(':scope > :not(title):not(desc)').forEach(function (x) { x.remove(); });
+      svg.insertAdjacentHTML('beforeend', o.join(''));
+
+      var core = 2 * halfCore, W = 2 * halfW, F = 2 * at.foot;
+      $('r-core').innerHTML = core.toFixed(2) + '<small>mm</small>';
+      $('r-w').innerHTML = W.toFixed(2) + '<small>mm</small>';
+      $('r-f').innerHTML = F.toFixed(2) + '<small>mm</small>';
+      $('r-f').className = F > 2 * HALF_SAMPLE ? 'over' : '';
+      $('r-w').className = W > 2 * HALF_SAMPLE ? 'over' : '';
+      var tailReach = at.foot + TAIL_L * Math.log(TAIL_A / 0.005);
+      var st = $('status');
+      if (W > 2 * HALF_SAMPLE) { st.className = 'status bad'; $('status-text').textContent = 'W wider than the sample'; $('message').textContent = 'most of the beam edge falls on the holder'; }
+      else if (F > 2 * HALF_SAMPLE) { st.className = 'status bad'; $('status-text').textContent = 'Footprint reaches the holder'; $('message').textContent = 'W fits, but the penumbra spills past the sample edge'; }
+      else if (tailReach > HALF_SAMPLE) { st.className = 'status warn'; $('status-text').textContent = 'Only weak tails reach the holder'; $('message').textContent = 'F fits; tails beyond the footprint may still give holder peaks'; }
+      else { st.className = 'status ok'; $('status-text').textContent = 'Beam stays on the sample'; $('message').textContent = 'F and its tails fit within 13 mm'; }
+    }
+    ['m1', 'm2'].forEach(function (id) { $(id).addEventListener('input', render); });
+    document.querySelectorAll('input[name=mstep]').forEach(function (r) { r.addEventListener('change', function () { setStepped(r.value === 'icore' && r.checked); }); });
+    render();
+  })();
+  </script>
 </body>
 </html>

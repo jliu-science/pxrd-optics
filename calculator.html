@@ -3,121 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Empyrean iCore/MultiCore calculator · PXRD Optics</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=star-1">
-  <script defer src="app.js?v=layers-10"></script>
+  <title>Malvern Panalytical Empyrean iCore/MultiCore calculator · PXRD Optics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="assets/look.css?v=13">
+  <style>
+    .spec { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .seg.tight button { font: 500 12px/1.2 var(--mono); padding: 7px 0; }
+    .pairs-head { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 8px; font-size: 12.5px; color: var(--ink-2); }
+    .pairs-head .num { color: var(--muted); font-size: 12px; }
+    .pairs .pill { font-size: 11.5px; }
+    .guidance { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .pass-out { font: 500 13px/1 var(--mono); color: var(--ink); }
+    #fit-svg { aspect-ratio: 520 / 340; }
+    .after { margin-top: 56px; }
+    .after .data-table caption { caption-side: top; text-align: left; padding: 14px 0 6px; font-size: 12.5px; color: var(--ink-2); }
+  </style>
 </head>
-<body class="page">
-  <header class="site-nav">
-    <div class="site-nav-inner">
-      <nav aria-label="Main">
-        <a class="nav-home" href="index.html">Home</a>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html">PXRD Optics</a>
+      <nav class="topnav" aria-label="Main">
         <a href="index.html#learn">Optics</a>
         <a href="index.html#calculators" aria-current="page">Calculators</a>
-        <a href="index.html#beam-path">Beam path</a>
+        <a href="index.html#beam-path" class="opt">Beam path</a>
       </nav>
-      <a class="github-star" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer" title="Leave your star if you found it helpful" aria-label="Star this project on GitHub - leave your star if you found it helpful">&#9734; Found this useful? Star it on GitHub</a>
+      <a class="gh-pill" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
-  <main class="shell">
-    <header class="header">
-      <p class="kicker">Instrument-specific configuration</p>
-      <h1>Malvern Panalytical Empyrean iCore/MultiCore</h1>
-      <p>Choose the divergence slit and the two beam masks of the iCore incident optics, then check whether the illuminated patch fits the sample at the scan start.</p>
-      <ul class="spec-chips" aria-label="Applies to"><li>Empyrean · iCore + dCore</li><li>Bragg–Brentano, flat sample</li><li>R = 240 mm</li><li>Dual beam masks</li></ul>
+  <main class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Instrument calculator · Malvern Panalytical</p>
+      <h1>Empyrean iCore/MultiCore</h1>
+      <p class="lede">Choose the divergence slit and the two iCore beam masks, then check whether the illuminated patch fits the sample at the scan start.</p>
+      <div class="spec"><span>iCore + dCore · Bragg–Brentano, flat sample · R = 240 mm · dual beam masks</span><button type="button" class="btn-line" data-drawer="model">Model &amp; limits</button></div>
     </header>
 
-    <details class="model-card">
-      <summary><span class="mc-title" id="model-title">Model applicability</span><span class="mc-hint">Configuration, reference sources and limitations</span></summary>
-      <dl>
-        <dt>Applicable configuration</dt>
-        <dd>Malvern Panalytical Empyrean with iCore incident optics and dCore diffracted optics (MultiCore), Bragg–Brentano reflection geometry, flat sample. Goniometer radius 240 mm.</dd>
-        <dt>Optical components required</dt>
-        <dd>iCore with a primary mask (Mask 1) and a secondary mask (Mask 2) from the listed sizes; fixed or programmable divergence slit with a largest opening of 0.61°.</dd>
-        <dt>Source of reference parameters</dt>
-        <dd>Beam FWHM widths and full axial footprints for each mask pair, divergence slit settings and the automatic-mode relation are taken from the manufacturer's instrument/software Help. Irradiated length uses elementary diffraction geometry.</dd>
-        <dt>Assumptions and limitations</dt>
-        <dd><ul>
-          <li>The mask tables apply to the documented dual-mask optical configuration only. Instruments with other incident optics, or without the corresponding two masks, cannot use these values without verification.</li>
-          <li>The sample-fit check treats the illuminated patch as a rectangle centred on a round sample, using the full axial footprint F so that the whole beam stays on the sample. The FWHM width W is shown for reference.</li>
-          <li>Results are geometric estimates, not measured beam profiles. Weak tails beyond the footprint are not included; verify holder clearance on the instrument.</li>
-        </ul></dd>
-      </dl>
-    </details>
+    <div class="bench">
+      <form class="controls" aria-label="Instrument settings" onsubmit="return false">
+        <section class="group" aria-labelledby="g1">
+          <h2 class="group-title" id="g1"><span class="num">1</span>Sample &amp; scan</h2>
+          <div class="field">
+            <label class="field-label" for="diameter"><span>Sample diameter <i class="v">D</i><span class="tip" tabindex="0" data-tip="Use the sample itself, not the holder: if the sample is smaller than the holder cavity, enter the sample diameter.">?</span></span><span class="num"><span id="diameter-out">13</span> mm</span></label>
+            <input class="range" id="diameter" type="range" min="1" max="40" step="0.5" value="13">
+          </div>
+          <div class="two">
+            <div class="field">
+              <label class="field-label" for="start-angle"><span>Start 2<i class="v">θ</i></span><span class="num"><span id="start-angle-out">5</span>°</span></label>
+              <input class="range" id="start-angle" type="range" min="1" max="60" step="0.5" value="5">
+            </div>
+            <div class="field">
+              <label class="field-label" for="stop-angle"><span>Stop 2<i class="v">θ</i></span><span class="num"><span id="stop-angle-out">90</span>°</span></label>
+              <input class="range" id="stop-angle" type="range" min="5" max="160" step="1" value="90">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="omega-offset"><span><i class="v">ω</i> offset</span><span class="num"><span id="omega-offset-out">0.0</span>°</span></label>
+            <input class="range" id="omega-offset" type="range" min="-3" max="3" step="0.1" value="0">
+          </div>
+        </section>
 
-    <div class="calc-layout">
-      <form class="calc-inputs" aria-label="Instrument settings" onsubmit="return false">
-        <fieldset class="calc-group">
-          <legend><span class="step">1</span>Sample and scan</legend>
-          <div class="form-grid">
-            <div class="field"><label for="diameter">Sample diameter D <span>mm</span></label><input id="diameter" type="number" min="0.01" step="any" value="13"><p class="input-hint">Use the sample itself, not the holder: if the sample is smaller than the holder cavity, enter the sample diameter.</p></div>
-            <div class="field"><label for="omega-offset">ω offset <span>°</span></label><input id="omega-offset" type="number" step="any" value="0"></div>
-            <div class="field"><label for="start-angle">Start 2θ <span>°</span></label><input id="start-angle" type="number" min="0.01" max="179.99" step="any" value="5"></div>
-            <div class="field"><label for="stop-angle">Stop 2θ <span>°</span></label><input id="stop-angle" type="number" min="0.01" max="179.99" step="any" value="90"></div>
+        <section class="group" aria-labelledby="g2">
+          <h2 class="group-title" id="g2"><span class="num">2</span>Divergence slit</h2>
+          <div class="field">
+            <div class="seg" role="radiogroup" aria-label="Divergence slit mode">
+              <label><input type="radio" name="slit-mode" id="mode-fixed" value="fixed" checked>Fixed DS</label>
+              <label><input type="radio" name="slit-mode" id="mode-automatic" value="automatic">Automatic DS</label>
+            </div>
           </div>
-        </fieldset>
-        <fieldset class="calc-group">
-          <legend><span class="step">2</span>Divergence slit</legend>
-          <fieldset class="mode-choice segmented"><legend class="visually-hidden">Divergence slit mode</legend>
-            <label><input type="radio" name="slit-mode" id="mode-fixed" value="fixed" checked> Fixed DS</label>
-            <label><input type="radio" name="slit-mode" id="mode-automatic" value="automatic"> Automatic DS</label>
-          </fieldset>
-          <div class="form-grid one">
-            <div class="field" id="fixed-ds-field"><label for="fixed-ds">Fixed divergence slit <span>°</span></label><select id="fixed-ds" aria-describedby="fixed-ds-warning"><option value="0.02">1/50</option><option value="0.03125">1/32</option><option value="0.0625">1/16</option><option value="0.125" selected>1/8</option><option value="0.25">1/4</option><option value="0.5">1/2</option><option value="0.61">Max (0.61°)</option></select><p id="fixed-ds-warning" class="inline-warning" hidden></p></div>
-            <div class="field" id="automatic-length-field" hidden><label for="target-length">Target irradiated length <span>mm</span></label><input id="target-length" type="number" min="0.5" max="20" step="0.5" value="5" aria-describedby="target-length-warning"><p id="target-length-warning" class="inline-warning" hidden></p></div>
+          <div class="field" id="fixed-ds-field">
+            <div class="field-label"><span>Fixed opening</span><span class="num" id="fixed-ds-out">1/8°</span></div>
+            <div class="seg tight" id="fixed-ds" role="radiogroup" aria-label="Fixed divergence slit"></div>
           </div>
-        </fieldset>
-        <fieldset class="calc-group">
-          <legend><span class="step">3</span>Beam masks (iCore)</legend>
-          <div class="form-grid">
-            <div class="field"><label for="mask1">Mask 1 · primary <span>mm</span></label><select id="mask1" aria-describedby="mask1-warning"><option value="0.2">0.2</option><option value="0.3">0.3</option><option value="2">2</option><option value="14" selected>14</option></select><p id="mask1-warning" class="inline-warning" hidden></p></div>
-            <div class="field"><label for="mask2">Mask 2 · secondary <span>mm</span></label><select id="mask2" aria-describedby="mask2-warning"><option value="0.1">0.1</option><option value="0.3">0.3</option><option value="0.5">0.5</option><option value="2">2</option><option value="6" selected>6</option><option value="14">14</option></select><p id="mask2-warning" class="inline-warning" hidden></p></div>
+          <div class="field" id="automatic-length-field" hidden>
+            <label class="field-label" for="target-length"><span>Target irradiated length <i class="v">L</i></span><span class="num"><span id="target-length-out">5.0</span> mm</span></label>
+            <input class="range" id="target-length" type="range" min="0.5" max="20" step="0.5" value="5">
+            <div class="field-ends"><span>0.5</span><span>20 mm</span></div>
           </div>
-        </fieldset>
+        </section>
+
+        <section class="group" aria-labelledby="g3">
+          <h2 class="group-title" id="g3"><span class="num">3</span>Beam masks · iCore</h2>
+          <div class="field">
+            <div class="field-label"><span>Mask 1 · primary</span><span class="num"><span id="mask1-out">14</span> mm</span></div>
+            <div class="seg tight" id="mask1" role="radiogroup" aria-label="Mask 1"></div>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Mask 2 · secondary</span><span class="num"><span id="mask2-out">6</span> mm</span></div>
+            <div class="seg tight" id="mask2" role="radiogroup" aria-label="Mask 2"></div>
+          </div>
+          <div class="field">
+            <div class="pairs-head"><span>Compatible pairs <span class="tip" tabindex="0" data-tip="Mask 1 / Mask 2 pairs whose full footprint F still fits with the current L (L² + F² ≤ D²). Click one to fill the masks in.">?</span></span><span class="num" id="candidate-count"></span></div>
+            <div class="pills pairs" id="candidate-list"></div>
+          </div>
+        </section>
+
+        <details class="group" aria-labelledby="g4">
+          <summary><h2 class="group-title" id="g4"><span class="num">4</span>Diffracted optics · dCore</h2></summary>
+          <div class="field">
+            <div class="field-label"><span>PASS, matched to the DS</span><output class="pass-out" id="pass-setting">Fixed at 1/8°</output></div>
+          </div>
+          <div class="field">
+            <div class="field-label"><span>Large Soller slits</span><span class="num" id="soller-out">0.04 rad</span></div>
+            <div class="seg tight" id="soller" role="radiogroup" aria-label="Large Soller slits"></div>
+            <p class="guidance"><strong>0.04 rad</strong> is the usual choice; <strong>0.02 rad</strong> for organics or high-resolution work; no Soller slits gain intensity at the cost of resolution. A recommendation only: this setting does not enter the fit check. The incident Soller inside the iCore is fixed at 0.03 rad.</p>
+          </div>
+        </details>
       </form>
 
-      <section class="calc-results" aria-live="polite" aria-labelledby="result-title">
-        <div class="result-head"><h2 id="result-title">Sample fit at the scan start</h2><span class="badge" id="status">Calculating</span></div>
-        <p id="message" class="message"></p>
-        <figure class="fit-figure">
-          <svg id="fit-svg" viewBox="0 0 360 300" role="img" aria-labelledby="fit-title"><title id="fit-title">To-scale top view of the illuminated patch on the sample</title></svg>
-          <figcaption>Top view, to scale. Solid patch: full axial footprint F × irradiated length L; dashed band: FWHM width W. Red shows beam outside the sample.</figcaption>
-        </figure>
-        <dl class="fit-numbers">
-          <div><dt>Footprint F</dt><dd id="footprint">—</dd><small>FWHM W <span id="width">—</span> · reference</small></div>
-          <div><dt>Irradiated length L</dt><dd id="length">—</dd><small>at scan start</small></div>
-          <div><dt>Maximum L</dt><dd id="max-length">—</dd><small>√(D² − F²) · from W <span id="max-length-fwhm">—</span></small></div>
-        </dl>
-        <div id="automatic-results" class="auto-results" hidden><span>DS at start <strong id="ds-start">—</strong></span><span>DS at stop <strong id="ds-stop">—</strong></span><span>Estimated L at stop <strong id="actual-length-stop">—</strong></span></div>
-        <p class="fit-rule"><strong>L² + F² ≤ D²</strong> The whole beam stays on a centred round sample while the diagonal of the patch is no longer than D. Weak tails beyond F are not included; check holder clearance on the instrument.</p>
+      <section class="stage" aria-live="polite" aria-label="Sample fit at the scan start">
+        <div class="vp">
+          <div class="status" id="status"><span id="status-text">Calculating</span><span class="msg" id="message"></span></div>
+          <svg id="fit-svg" viewBox="0 0 520 340" role="img" aria-labelledby="fit-title"><title id="fit-title">To-scale top view of the illuminated patch on the sample at the scan start</title></svg>
+          <dl class="readout big">
+            <div><dt>Footprint × length · F × L</dt><dd id="fxl">—</dd></div>
+            <div><dt>Max L for this D and F</dt><dd id="max-length">—</dd></div>
+          </dl>
+          <dl class="readout fine">
+            <div><dt>Beam width W</dt><dd id="width">—</dd></div>
+            <div><dt>Max L from W</dt><dd id="max-length-fwhm">—</dd></div>
+            <div><dt>DS at start</dt><dd id="ds-start">—</dd></div>
+            <div><dt>DS at stop</dt><dd id="ds-stop">—</dd></div>
+            <div><dt id="l-stop-label">L at stop</dt><dd id="actual-length-stop">—</dd></div>
+          </dl>
+          <p class="vp-foot">Geometric estimate at the scan start, to scale; weak tails beyond F are not included.</p>
+        </div>
       </section>
     </div>
 
-    <section class="panel dcore-row" aria-labelledby="dcore-title">
-      <h2 id="dcore-title"><span class="step">4</span>Diffracted optics (dCore)</h2>
-      <div class="form-grid">
-        <div class="field"><span class="field-label">Programmable anti-scatter slit (PASS), matched to the DS</span><output id="pass-setting">Fixed at 1/8°</output></div>
-        <div class="field"><label for="soller">Large Soller slits <span>rad</span></label><select id="soller" aria-describedby="soller-guidance"><option value="None">None</option><option value="0.02">0.02</option><option value="0.04" selected>0.04</option></select><p id="soller-guidance"><strong>0.04 rad</strong> is the usual choice. <strong>0.02 rad</strong> is recommended for organics or high-resolution work. <strong>No Soller slits</strong> can improve intensity at the cost of resolution.</p></div>
-      </div>
-    </section>
-
-    <section class="panel notes" aria-label="Explanations">
-      <h2>Explanations</h2>
-      <details><summary>Mask pairs whose footprint fits <span id="candidate-count"></span></summary><div class="detail-body"><p>Pairs below pass the F × L check at the current DS or target length. Select a pair to fill the iCore masks. Weak tails beyond the footprint are not included.</p><div id="candidate-list" class="candidate-list"></div></div></details>
-      <details><summary>How these checks are calculated</summary><div class="detail-body"><p>Mask 1 and Mask 2 select F and W from the manufacturer's tables. For a fixed DS, L at the scan start is <code>L = 240/(sin ω / tan(α/2) + cos ω) + 240/(sin ω / tan(α/2) − cos ω)</code>, with α the DS opening and ω = 2θ/2 + offset.</p><p>Automatic mode takes a target L of 0.5–20 mm in 0.5 mm steps and sets the DS by the manufacturer's relation <code>α = 1.75 × atan(sin ω / (480/L + cos ω))</code> (degrees). Settings are capped at 0.61°; beyond that angle L falls below the target, and the estimated L at the stop uses the same relation at 0.61°.</p><p>The fit check compares L with √(D² − F²), so the whole beam stays on the sample; √(D² − W²) is shown for reference. A required opening above 0.61° at the stop is flagged.</p></div></details>
-      <details><summary>Reference values: beam FWHM and full axial footprint (mm)</summary><div class="detail-body"><p>Manufacturer's reference values for the documented iCore dual-mask configuration. Rows: Mask 1; columns: Mask 2.</p><div class="table-scroll"><table class="ref-table" id="ref-fwhm"></table></div><div class="table-scroll"><table class="ref-table" id="ref-footprint"></table></div></div></details>
-      
-      <details><summary>Why the anti-scatter slit cannot remove every holder peak</summary><div class="detail-body"><p>The anti-scatter slit limits what the detector sees, not where the beam lands, so a holder reflection on an accepted path can remain. Control the incident illumination and check with a blank holder. <a href="https://www.malvernpanalytical.com/en/assets/empyrean%20multicore%20brochure%20with%20extended%20example%20data_tcm50-99472.pdf" target="_blank" rel="noopener noreferrer">MultiCore brochure</a>.</p></div></details>
-      <div class="related-links"><a href="divergent-slit.html">Principle: divergence slit</a><a href="training.html">Principle: beam masks</a><a href="slits.html">Principle: fixed, programmable and automatic DS</a><a href="beam-geometry.html">Principle: beam geometry and sample illumination</a></div>
+    <section class="after" aria-label="Explanations">
+      <details class="fold">
+        <summary>Reference values <span class="sub">beam width W (listed as FWHM in the manual) and full axial footprint F, mm</span></summary>
+        <div class="body">
+          <p class="small">Manufacturer's reference values for the documented iCore dual-mask configuration. Rows: Mask 1; columns: Mask 2. The current pair is shaded.</p>
+          <div class="table-scroll"><table class="data-table" id="ref-fwhm"></table></div>
+          <div class="table-scroll"><table class="data-table" id="ref-footprint"></table></div>
+        </div>
+      </details>
+      <details class="fold">
+        <summary>Why the anti-scatter slit cannot remove every holder peak</summary>
+        <div class="body">
+          <p>The anti-scatter slit limits what the detector sees, not where the beam lands, so a holder reflection on an accepted path can remain. Control the incident illumination and check with a blank holder. <a href="https://www.malvernpanalytical.com/en/assets/empyrean%20multicore%20brochure%20with%20extended%20example%20data_tcm50-99472.pdf" target="_blank" rel="noopener noreferrer">MultiCore brochure</a>.</p>
+        </div>
+      </details>
+      <div class="links"><a href="divergent-slit.html">Divergence slit</a><a href="training.html">Beam masks</a><a href="slits.html">Fixed, programmable and automatic DS</a><a href="beam-geometry.html">Beam geometry and sample illumination</a></div>
     </section>
   </main>
-<footer class="landing-footer">
-    <div class="landing-inner">
-      <p class="footer-brand">PXRD Optics</p>
-      <p>An independently developed educational resource. It is not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.</p>
+
+  <dialog class="drawer" id="model" aria-labelledby="model-title">
+    <div class="drawer-head"><h2 id="model-title">Model &amp; limits</h2><button type="button" class="drawer-close" aria-label="Close">×</button></div>
+    <dl class="drawer-body">
+      <dt>Applicable configuration</dt>
+      <dd>Malvern Panalytical Empyrean with iCore incident optics and dCore diffracted optics (MultiCore), Bragg–Brentano reflection geometry, flat sample. Goniometer radius 240 mm.</dd>
+      <dt>Optical components required</dt>
+      <dd>iCore with a primary mask (Mask 1) and a secondary mask (Mask 2) from the listed sizes; fixed or programmable divergence slit with a largest opening of 0.61°.</dd>
+      <dt>Source of reference parameters</dt>
+      <dd>Beam widths W (listed as FWHM) and full axial footprints F for each mask pair, divergence slit settings and the automatic-mode relation are taken from the manufacturer's instrument/software Help. Irradiated length uses elementary diffraction geometry.</dd>
+      <dt>Calculation</dt>
+      <dd>
+        <p>Mask 1 and Mask 2 select F and W from the manufacturer's tables. For a fixed DS, L at the scan start is</p>
+        <p class="formula">L = 240/(sin ω / tan(α/2) + cos ω) + 240/(sin ω / tan(α/2) − cos ω)</p>
+        <p>with α the DS opening and ω = 2θ/2 + offset. Automatic mode takes a target L of 0.5–20 mm in 0.5 mm steps and sets the DS by the manufacturer's relation</p>
+        <p class="formula">α = 1.75 × atan(sin ω / (480/L + cos ω))</p>
+        <p>Settings are capped at 0.61°; beyond that angle L falls below the target, and the estimated L at the stop uses the same relation at 0.61°. The fit check compares L with √(D² − F²), so the whole beam stays on a centred round sample (L² + F² ≤ D²); √(D² − W²) is shown for reference.</p>
+      </dd>
+      <dt>Assumptions and limitations</dt>
+      <dd><ul>
+        <li>The mask tables apply to the documented dual-mask optical configuration only. Instruments with other incident optics, or without the corresponding two masks, cannot use these values without verification.</li>
+        <li>The sample-fit check treats the illuminated patch as a rectangle centred on a round sample, using the full axial footprint F so that the whole beam stays on the sample. The beam width W is shown for reference.</li>
+        <li>The automatic-mode relation is implemented exactly as in the manufacturer's optimisation workbook (PDSCalc). It does not coincide with the geometric fixed-DS formula: for small angles it sets an opening about 0.875 times the geometric one for the same target L, so fixed and automatic results are not interchangeable.</li>
+        <li>Results are geometric estimates, not measured beam profiles; weak tails beyond F are not included, so check holder clearance on the instrument.</li>
+      </ul></dd>
+    </dl>
+  </dialog>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="colophon">
+        <p class="mark">© 2026 J. Liu · PXRD Optics</p>
+        <p class="note">An independently developed educational resource, not an official product of, or endorsed by, Malvern Panalytical or Anton Paar. Instrument-specific results apply only within the stated configuration and should be checked against the actual instrument.</p>
+      </div>
     </div>
   </footer>
+
+  <script src="assets/ui.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
