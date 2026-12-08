@@ -5,15 +5,17 @@
 (() => {
   const CURRENT_VOLUME = 3;
 
+  // comingSoon: true greys a card out and disables its link. Set it to false when that site goes live.
+  // GitHub Pages URLs are case-sensitive.
   const VOLUMES = [
-    { n: 'I', title: 'Crystallography Simulators', sub: 'Real-to-reciprocal space & 3D Ewald sphere',
-      url: 'https://jliu-science.github.io/crystallography-simulators/', live: true, art: 'ewald' },
-    { n: 'II', title: 'Crystallographic Groups', sub: '7 crystal systems, 32 point & 230 space groups',
-      url: 'https://jliu-science.github.io/crystallographic-groups/', live: false, art: 'groups' },
-    { n: 'III', title: 'PXRD Optics', sub: 'Bragg–Brentano optics & sample-fit calculator',
-      url: 'https://jliu-science.github.io/pxrd-optics/', live: true, art: 'optics' },
-    { n: 'IV', title: 'XRD Data Bridge', sub: 'Self-driving lab conversion & autonomous QC',
-      url: 'https://jliu-science.github.io/XRD-data-bridge/', live: true, art: 'peaks' },
+    { comingSoon: false, n: 'I',   title: 'Crystallography Simulators', sub: 'Real-to-reciprocal space & 3D Ewald sphere',
+      url: 'https://jliu-science.github.io/crystallography-simulators/', art: 'ewald' },
+    { comingSoon: true,  n: 'II',  title: 'Crystallographic Groups', sub: '7 crystal systems, 32 point & 230 space groups',
+      url: 'https://jliu-science.github.io/crystallographic-groups/', art: 'groups' },
+    { comingSoon: false, n: 'III', title: 'PXRD Optics', sub: 'Bragg–Brentano optics & sample-fit calculator',
+      url: 'https://jliu-science.github.io/pxrd-optics/', art: 'optics' },
+    { comingSoon: false, n: 'IV',  title: 'XRD Data Bridge', sub: 'Self-driving lab conversion & autonomous QC',
+      url: 'https://jliu-science.github.io/XRD-data-bridge/', art: 'peaks' },
   ];
   const SUITE = 'J. Liu · Crystallography & Diffraction Suite';
 
@@ -32,9 +34,21 @@
       <circle cx="112" cy="39" r="28" fill="#1d2027" stroke="#3a3f4a"/>
       <rect x="92" y="31" width="40" height="16" fill="rgba(229,181,103,.22)" stroke="#e5b567"/>
       <path d="M92 35H132M92 43H132" stroke="#e5b567" stroke-opacity=".4" stroke-dasharray="2 2"/>`,
-    peaks: `<path d="M18 62H182" stroke="#5b5f66"/><path d="M18 14V62" stroke="#5b5f66" stroke-opacity=".6"/>
-      <path d="M18 60L50 59L58 46L64 59L92 58L100 18L108 58L134 59L142 40L150 59L182 60" fill="none" stroke="#6cb8a6"/>
-      <path d="M100 11l3 3-3 3-3-3z" fill="#e06a4f"/>`,
+    peaks: `<path d="M16 10h8l4 4v11h-12z M24 10v4h4" fill="none" stroke="#ebe8e0" stroke-opacity=".55"/>
+      <text x="32" y="21" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="8" fill="#ebe8e0" fill-opacity=".7">.raw</text>
+      <path d="M66 17.5C88 17.5 92 39 110 39" fill="none" stroke="#e5b567" stroke-opacity=".45"/>
+      <path d="M16 31h8l4 4v11h-12z M24 31v4h4" fill="none" stroke="#ebe8e0" stroke-opacity=".55"/>
+      <text x="32" y="42" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="8" fill="#ebe8e0" fill-opacity=".7">.xrdml</text>
+      <path d="M66 38.5C88 38.5 92 39 110 39" fill="none" stroke="#e5b567" stroke-opacity=".45"/>
+      <path d="M16 52h8l4 4v11h-12z M24 52v4h4" fill="none" stroke="#ebe8e0" stroke-opacity=".55"/>
+      <text x="32" y="63" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="8" fill="#ebe8e0" fill-opacity=".7">.brml</text>
+      <path d="M66 59.5C88 59.5 92 39 110 39" fill="none" stroke="#e5b567" stroke-opacity=".45"/>
+      <circle cx="112" cy="39" r="3" fill="none" stroke="#e5b567"/><circle cx="112" cy="39" r="1" fill="#e5b567"/>
+      <path d="M115 39H130" stroke="#e5b567" stroke-opacity=".8"/><path d="M127 36l4 3-4 3" fill="none" stroke="#e5b567" stroke-opacity=".8"/>
+      <path d="M136 14h30l4 4v38h-34z M166 14v4h4" fill="none" stroke="#6cb8a6" stroke-opacity=".9"/>
+      <path d="M140.0 45.6 L140.7 45.6 L141.3 45.6 L141.9 45.6 L142.6 45.6 L143.2 45.6 L143.9 45.6 L144.6 45.6 L145.2 45.4 L145.8 44.7 L146.5 42.3 L147.2 38.6 L147.8 36.6 L148.4 38.6 L149.1 42.3 L149.8 44.7 L150.4 45.4 L151.1 45.5 L151.7 45.2 L152.3 43.5 L153.0 38.2 L153.7 30.0 L154.3 25.6 L154.9 30.0 L155.6 38.2 L156.2 43.5 L156.9 45.2 L157.6 45.5 L158.2 45.4 L158.8 44.3 L159.5 41.2 L160.2 36.3 L160.8 33.6 L161.4 36.3 L162.1 41.2 L162.8 44.3 L163.4 45.4 L164.1 45.6 L164.7 45.6 L165.3 45.6 L166.0 45.6" fill="none" stroke="#6cb8a6" stroke-width="1"/>
+      <path d="M140 49H166" stroke="#6cb8a6" stroke-opacity=".35"/>
+      <text x="153.0" y="68" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="8" fill="#6cb8a6">.xy</text>`,
   };
 
   const CSS = `
@@ -47,11 +61,12 @@
 .sd-trigger svg { width: 10px; height: 10px; flex: none; }
 .sd-trigger .sd-caret { display: inline-block; font-size: 9px; transition: transform .2s; }
 .sd-trigger[aria-expanded="true"] .sd-caret { transform: rotate(180deg); }
-.sd-drawer { position: absolute; left: 0; right: 0; top: 100%; z-index: 30; background: #fff;
-  border-bottom: 1px solid rgba(20,21,24,.12); box-shadow: 0 10px 28px rgba(20,21,24,.06);
-  opacity: 0; transform: translateY(-6px); visibility: hidden; max-height: calc(100vh - 56px); overflow-y: auto; overscroll-behavior: contain;
-  transition: opacity .18s, transform .18s, visibility 0s linear .18s; }
-.sd-drawer.open { opacity: 1; transform: none; visibility: visible; transition: opacity .18s, transform .18s; }
+.sd-drawer { display: grid; grid-template-rows: 0fr; background: #fff; visibility: hidden;
+  transition: grid-template-rows .22s ease, box-shadow .22s ease, visibility 0s linear .22s; }
+.sd-drawer.open { grid-template-rows: 1fr; visibility: visible; border-bottom: 1px solid rgba(20,21,24,.1); box-shadow: 0 4px 12px rgba(20,21,24,.04);
+  transition: grid-template-rows .22s ease, box-shadow .22s ease; }
+.sd-clip { min-height: 0; overflow: hidden; }
+.sd-clip > .sd-scroll { max-height: calc(100vh - 56px); overflow-y: auto; overscroll-behavior: contain; }
 .sd-inner { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 18px 32px 24px; box-sizing: border-box; }
 .sd-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
 .sd-suite { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: #6b7078; }
@@ -87,7 +102,8 @@ a.sd-card:hover, a.sd-card:focus-visible { border-color: rgba(20,21,24,.35); tra
     const style = document.createElement('style');
     style.textContent = CSS;
     document.head.append(style);
-    if (getComputedStyle(header).position === 'static') header.style.position = 'relative';
+    // The drawer opens in the document flow, pushing the page down; keep the header (and drawer) sticky
+    if (!['sticky', 'fixed'].includes(getComputedStyle(header).position)) Object.assign(header.style, { position: 'sticky', top: '0', zIndex: '20' });
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -101,14 +117,14 @@ a.sd-card:hover, a.sd-card:focus-visible { border-color: rgba(20,21,24,.35); tra
 
     const grid = VOLUMES.map((v, i) => {
       const current = i === CURRENT_VOLUME - 1;
-      const tag = current ? '<span class="sd-tag">Current</span>' : v.live ? '' : '<span class="sd-tag">Coming soon</span>';
+      const tag = current ? '<span class="sd-tag">Current</span>' : !v.comingSoon ? '' : '<span class="sd-tag">Coming soon</span>';
       const inner = `<span class="sd-view" aria-hidden="true"><svg viewBox="0 0 200 78" preserveAspectRatio="xMidYMid meet">
           <defs><pattern id="sd-grid-${i}" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#fff" stroke-opacity=".035"/></pattern></defs>
           <rect x="-100" width="400" height="78" fill="url(#sd-grid-${i})"/>${ART[v.art]}</svg></span>
         <span class="sd-text"><span class="sd-no"><span>${v.n} / ${VOLUMES[total - 1].n}</span>${tag}</span>
           <span class="sd-title">${v.title}</span><span class="sd-sub">${v.sub.replace(/&/g, '&amp;')}</span></span>`;
       if (current) return `<li><a class="sd-card current" href="${v.url}" aria-current="page" data-sd-current>${inner}</a></li>`;
-      if (!v.live) return `<li><div class="sd-card soon" aria-disabled="true">${inner}</div></li>`;
+      if (v.comingSoon) return `<li><div class="sd-card soon" aria-disabled="true">${inner}</div></li>`;
       return `<li><a class="sd-card" href="${v.url}">${inner}</a></li>`;
     }).join('');
 
@@ -117,14 +133,16 @@ a.sd-card:hover, a.sd-card:focus-visible { border-color: rgba(20,21,24,.35); tra
     drawer.id = 'suite-drawer';
     drawer.setAttribute('role', 'dialog');
     drawer.setAttribute('aria-label', SUITE);
-    drawer.innerHTML = `<div class="sd-inner"><div class="sd-head"><span class="sd-suite">${SUITE.replace(/&/g, '&amp;')}</span>
-      <button type="button" class="sd-close">Esc to close</button></div><ul class="sd-grid">${grid}</ul></div>`;
+    drawer.innerHTML = `<div class="sd-clip"><div class="sd-scroll"><div class="sd-inner"><div class="sd-head"><span class="sd-suite">${SUITE.replace(/&/g, '&amp;')}</span>
+      <button type="button" class="sd-close">Esc to close</button></div><ul class="sd-grid">${grid}</ul></div></div></div>`;
     header.append(drawer);
     drawer.inert = true;
 
     const focusables = () => [...drawer.querySelectorAll('a, button')];
     const open = () => {
       drawer.inert = false;
+      // let the page move down with the drawer instead of scroll anchoring hiding content under it
+      document.documentElement.style.overflowAnchor = 'none';
       drawer.classList.add('open');
       btn.setAttribute('aria-expanded', 'true');
       (drawer.querySelector('[data-sd-current]') || focusables()[0]).focus({ preventScroll: true });

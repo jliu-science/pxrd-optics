@@ -63,20 +63,20 @@
         var T = parseFloat($('target').value), r = reverseL(Lm, a, T, cap);
         if (r.status === 'impossible') {
           status.classList.add('bad');
-          text.textContent = 'Width not reachable';
+          text.textContent = 'Axial beam mask · Width not reachable';
           msg.textContent = 'The Soller spread alone gives ' + f2(r.Wmin) + ' mm at this mask distance.';
           formula.innerHTML = 'F − 2x = ' + f2(T) + ' − 2 × ' + f2(base.x) + ' = ' + f2(r.raw) + ' mm: no positive mask opening.';
           m = 0; W = r.Wmin;
         } else if (r.status === 'capped') {
           m = r.mMax; W = m + 2 * base.x;
           status.classList.add('warn');
-          text.textContent = 'Capped at ' + cap + ' mm';
+          text.textContent = 'Axial beam mask · Capped at ' + cap + ' mm';
           msg.textContent = 'F − 2x = ' + f2(r.raw) + ' mm exceeds the mask range; the full mask gives F = ' + f2(W) + ' mm.';
           formula.innerHTML = 'm<sub>max</sub> = ' + f2(T) + ' − 2 × ' + f2(base.x) + ' = ' + f2(r.raw) + ' mm → capped at ' + cap + ' mm';
         } else {
           m = r.mMax; W = m + 2 * base.x;
           status.classList.add('ok');
-          text.textContent = 'Mask ≤ ' + f2(m) + ' mm';
+          text.textContent = 'Axial beam mask · Mask ≤ ' + f2(m) + ' mm';
           msg.textContent = 'keeps the full width at or below ' + f2(T) + ' mm';
           formula.innerHTML = 'm<sub>max</sub> = F − 2·L<sub>mask</sub>·tan(α/2) = ' + f2(T) + ' − 2 × ' + f2(base.x) + ' = ' + f2(m) + ' mm';
         }
@@ -84,12 +84,12 @@
       } else {
         m = parseFloat($('mask').value); W = m + 2 * base.x;
         status.classList.add('ok');
-        text.textContent = 'F = ' + f2(W) + ' mm';
+        text.textContent = 'Axial beam mask · F = ' + f2(W) + ' mm';
         msg.textContent = 'full illuminated width on the sample';
         formula.innerHTML = 'F = m + 2·L<sub>mask</sub>·tan(α/2) = ' + f2(m) + ' + 2 × ' + f2(base.L) + ' × tan(' + a + '/2) = ' + f2(W) + ' mm';
         $('answer').innerHTML = mm(m);
       }
-      $('out-m').innerHTML = mm(m);
+      if ($('out-m')) $('out-m').innerHTML = mm(m);
       $('out-w').innerHTML = mm(W);
       draw(m, W, base.L, a);
     }
