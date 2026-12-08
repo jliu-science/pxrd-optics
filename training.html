@@ -6,9 +6,19 @@
   <title>Beam masks · PXRD Optics</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
-  <link rel="stylesheet" href="assets/look.css?v=13">
+  <link rel="stylesheet" href="assets/look.css?v=14">
   <style>
     #mk-svg { aspect-ratio: 960 / 328; }
+    .readout.inline dt { font-size: 13px; white-space: nowrap; }
+    .readout.inline dd { font-size: 18px; }
+    .readout.inline dd small { font-size: 12.5px; }
+    .readout dd .tag { display: inline-block; min-width: 46px; margin: 0 4px 0 0; font: 400 12px/1 var(--sans); color: var(--o-muted); }
+    .readout dd .man { display: block; margin-top: 5px; color: var(--o-ink-2); }
+    @media (max-width: 600px) {
+      .readout.inline { grid-template-columns: 1fr; }
+      .readout.inline > div { border-left: 0; border-top: 1px solid var(--vp-line); }
+      .readout.inline > div:first-child { border-top: 0; }
+    }
     .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; margin-top: 20px; }
     @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
   </style>
@@ -48,7 +58,7 @@
             <input class="range" id="m2" type="range" min="1" max="20" step="0.5" value="6">
           </div>
           <div class="field">
-            <span class="field-label"><span>Mask openings<span class="tip" tabindex="0" data-tip="iCore steps limits both sliders to the masks the Malvern Panalytical Empyrean iCore offers.">?</span></span></span>
+            <span class="field-label"><span>Mask openings<span class="tip" tabindex="0" data-tip="iCore steps limits both sliders to the masks the Malvern Panalytical Empyrean iCore offers and shows the calculated values (cal.) with the values from the instrument manual (Data Collector Help) below them.">?</span></span></span>
             <div class="seg" role="radiogroup" aria-label="Mask openings">
               <label><input type="radio" name="mstep" value="free" checked>Continuous</label>
               <label><input type="radio" name="mstep" value="icore">iCore steps</label>
@@ -61,7 +71,7 @@
           <div><dt>Footprint <i>F</i></dt><dd id="r-f">—</dd></div>
           <div><dt>Sample width</dt><dd id="r-s">13.00<small>mm</small></dd></div>
         </dl>
-        <p class="vp-foot">Schematic geometry: 12 mm line source, Mask 1 and Mask 2 171.5 and 111 mm before the sample, fixed incident Soller α = 0.03 rad (full angle), sample at 240 mm, as in the Empyrean iCore; widths to scale, distances compressed. Weak tails are illustrative. W ≈ m + L_mask · tan(α/2) and F ≈ m + 2 · L_mask · tan(α/2) for the limiting mask, the one giving the smaller F. The core is the part at full intensity: it stops growing at ≈ 12 − 2 · 240 · 0.015 = 4.8 mm once neither mask cuts into it, and a limiting mask narrower than ≈ 2 · L_mask · 0.015 (3.3 mm for Mask 2) leaves none. <em>iCore steps</em> limits the sliders to the masks the iCore offers (14 mm is fully open). For instrument values, see the <a href="calculator.html" style="color:inherit">Empyrean calculator</a>.</p>
+        <p class="vp-foot">Schematic geometry: 12 mm line source, Mask 1 and Mask 2 171.5 and 111 mm before the sample, fixed incident Soller α = 0.03 rad (full angle), sample at 240 mm, as in the Empyrean iCore; widths to scale, distances compressed. Weak tails are illustrative. W ≈ m + L_mask · tan(α/2) and F ≈ m + 2 · L_mask · tan(α/2) for the limiting mask, the one giving the smaller F. The core is the part at full intensity: it stops growing at ≈ 12 − 2 · 240 · 0.015 = 4.8 mm once neither mask cuts into it, and a limiting mask narrower than ≈ 2 · L_mask · 0.015 (3.3 mm for Mask 2) leaves none. <em>iCore steps</em> limits the sliders to the masks the iCore offers (14 mm is fully open) and shows these calculated values (cal.) with the manual values (Data Collector Help) below them; the manual uses a simplified trapezoid with core = m. For instrument values, see the <a href="calculator.html" style="color:inherit">Empyrean calculator</a>.</p>
       </figure>
     </section>
 
@@ -104,6 +114,15 @@
     var TAIL_A = 0.05, TAIL_L = 2.2;
     // iCore mask options
     var STEPS = { m1: [0.2, 0.3, 2, 14], m2: [0.1, 0.3, 0.5, 2, 6, 14] };
+    // Malvern Panalytical Data Collector Help table: MANUAL[m2][m1] = [core, FWHM, footprint] in mm
+    var MANUAL = {
+      0.1: { 0.2: [0.1, 0.4, 0.7], 0.3: [0.3, 0.6, 0.8], 2: [0.1, 1.8, 3.5], 14: [0.1, 1.8, 3.5] },
+      0.3: { 0.2: [0.5, 0.9, 1.2], 0.3: [0.3, 0.9, 1.4], 2: [0.3, 2.0, 3.7], 14: [0.3, 2.0, 3.7] },
+      0.5: { 0.2: [1.1, 1.4, 1.8], 0.3: [0.9, 1.4, 2.0], 2: [0.5, 2.2, 3.9], 14: [0.5, 2.2, 3.9] },
+      2:   { 0.2: [0.2, 2.5, 4.9], 0.3: [0.3, 2.6, 5.0], 2: [2.0, 3.7, 5.4], 14: [2.0, 3.7, 5.4] },
+      6:   { 0.2: [0.2, 2.5, 4.9], 0.3: [0.3, 2.6, 5.0], 2: [2.0, 4.3, 6.7], 14: [6.0, 7.7, 9.4] },
+      14:  { 0.2: [0.2, 2.5, 4.9], 0.3: [0.3, 2.6, 5.0], 2: [2.0, 4.3, 6.7], 14: [14.0, 15.7, 17.4] }
+    };
     var stepped = false;
     function maskValue(id) { var v = parseFloat($(id).value); return stepped ? STEPS[id][Math.round(v)] : v; }
     function setStepped(on) {
@@ -233,9 +252,12 @@
       svg.insertAdjacentHTML('beforeend', o.join(''));
 
       var core = 2 * halfCore, W = 2 * halfW, F = 2 * at.foot;
-      $('r-core').innerHTML = core.toFixed(2) + '<small>mm</small>';
-      $('r-w').innerHTML = W.toFixed(2) + '<small>mm</small>';
-      $('r-f').innerHTML = F.toFixed(2) + '<small>mm</small>';
+      // in iCore steps, label the model value cal. and add the manual value beside it
+      var man = stepped && MANUAL[a2 * 2] ? MANUAL[a2 * 2][a1 * 2] : null;
+      var show = function (v, i) { return man ? '<small class="tag">cal.</small>' + v.toFixed(2) + '<small>mm</small><span class="man"><small class="tag">manual</small>' + man[i].toFixed(1) + '<small>mm</small></span>' : v.toFixed(2) + '<small>mm</small>'; };
+      $('r-core').innerHTML = show(core, 0);
+      $('r-w').innerHTML = show(W, 1);
+      $('r-f').innerHTML = show(F, 2);
       $('r-f').className = F > 2 * HALF_SAMPLE ? 'over' : '';
       $('r-w').className = W > 2 * HALF_SAMPLE ? 'over' : '';
       var tailReach = at.foot + TAIL_L * Math.log(TAIL_A / 0.005);

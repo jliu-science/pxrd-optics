@@ -202,7 +202,7 @@ details.group:not([open]) > summary .group-title { margin-bottom: 14px; }
 .readout .v small, .readout dd small { font-size: 11.5px; font-weight: 400; color: var(--o-muted); margin-left: 3px; }
 .readout.big dd { font-size: 26px; }
 .readout.fine dd { font-size: 14px; }
-.readout.inline > div { padding: 8px 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.readout.inline > div { padding: 8px 16px; display: flex; align-items: baseline; justify-content: flex-start; gap: 12px; }
 .readout.inline dt { margin: 0; }
 .readout .safe { color: var(--o-safe); } .readout .over { color: var(--o-over); }
 
