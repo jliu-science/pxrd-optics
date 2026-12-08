@@ -148,7 +148,7 @@ if (typeof document !== 'undefined') {
   };
   const state = {
     preset: presetFromUrl() || 'generic', fixedStep: 0.125, mask1: 14, mask2: 6,
-    genSoller: 0.04, diffSoller: '0.04'
+    genSoller: 0.04, diffSoller: '0.04', pairsAll: false
   };
   const masksByMode = { fixed: [14, 6], automatic: [14, 2] };
   let previousMode = 'fixed';
@@ -204,21 +204,50 @@ if (typeof document !== 'undefined') {
       $('largest-mask').innerHTML = m === null || m <= 0 ? 'none fits' : `${fixed2(Math.min(m, g.maskMax))}<small>mm</small>${m > g.maskMax ? ' (full range)' : ''}`;
       return;
     }
+    // Group the fitting pairs by footprint: in series the narrower mask limits F, so many pairs are equivalent
+    const groups = new Map();
     let count = 0;
     for (const mask1 of E.mask1Steps) for (const mask2 of E.mask2Steps) {
       const beam = dualMaskBeam(mask1, mask2, g);
       if (Math.hypot(beam.footprint, result.length) > input.diameter + 1e-9) continue;
       count++;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pill' + (mask1 === input.mask1 && mask2 === input.mask2 ? ' active' : '');
-      b.textContent = `${mask1} / ${mask2}`;
-      b.title = `Mask 1 ${mask1} mm · Mask 2 ${mask2} mm · F ${fixed2(beam.footprint)} mm · W ${fixed2(beam.width)} mm`;
-      b.addEventListener('click', () => { state.mask1 = mask1; state.mask2 = mask2; render(); });
-      list.append(b);
+      const key = fixed2(beam.footprint);
+      if (!groups.has(key)) groups.set(key, { footprint: beam.footprint, pairs: [] });
+      groups.get(key).pairs.push({ mask1, mask2, width: beam.width });
     }
-    $('candidate-count').textContent = count ? `${count} of 24` : 'none';
-    if (!count) list.innerHTML = '<p class="field-hint">No mask pair fits at these settings. Try a smaller DS or target length, a higher start angle, or a larger sample.</p>';
+    const rows = [...groups.values()].sort((p, q) => q.footprint - p.footprint);
+    $('candidate-count').textContent = count ? `${count} of 24 pairs · ${rows.length} F` : 'none';
+    if (!count) { list.innerHTML = '<p class="field-hint">No mask pair fits at these settings. Try a smaller DS or target length, a higher start angle, or a larger sample.</p>'; return; }
+    const SHOWN = 4;   // the recommended footprint and the next three
+    rows.forEach((row, i) => {
+      const r = document.createElement('div');
+      r.className = 'pair-row' + (i === 0 ? ' best' : '') + (i >= SHOWN ? ' extra' : '');
+      if (i >= SHOWN && !state.pairsAll) r.hidden = true;
+      const f = document.createElement('span');
+      f.className = 'pair-f';
+      f.innerHTML = `F ${fixed2(row.footprint)}<small> mm</small>` + (i === 0 ? '<span class="pair-tag">Recommended</span>' : '');
+      const pills = document.createElement('span');
+      pills.className = 'pills';
+      for (const p of row.pairs) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill' + (p.mask1 === input.mask1 && p.mask2 === input.mask2 ? ' active' : '');
+        btn.textContent = `${p.mask1} / ${p.mask2}`;
+        btn.title = `Mask 1 ${p.mask1} mm · Mask 2 ${p.mask2} mm · F ${fixed2(row.footprint)} mm · W ${fixed2(p.width)} mm`;
+        btn.addEventListener('click', () => { state.mask1 = p.mask1; state.mask2 = p.mask2; render(); });
+        pills.append(btn);
+      }
+      r.append(f, pills);
+      list.append(r);
+    });
+    if (rows.length > SHOWN) {
+      const more = document.createElement('button');
+      more.type = 'button';
+      more.className = 'pair-more';
+      more.textContent = state.pairsAll ? 'Show fewer' : `Show all (${rows.length - SHOWN} more)`;
+      more.addEventListener('click', () => { state.pairsAll = !state.pairsAll; render(); });
+      list.append(more);
+    }
   }
 
   function render() {

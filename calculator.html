@@ -14,7 +14,16 @@
     .seg.tight button { font: 500 12px/1.2 var(--mono); padding: 7px 0; }
     .pairs-head { display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 8px; font-size: 12.5px; color: var(--ink-2); }
     .pairs-head .num { color: var(--muted); font-size: 12px; }
-    .pairs .pill { font-size: 11.5px; }
+    .pairs { display: block; border-top: 1px solid var(--line); }
+    .pair-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 4px 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .pair-row[hidden] { display: none; }
+    .pair-f { font: 500 12px/26px var(--mono); color: var(--ink); white-space: nowrap; }
+    .pair-f small { color: var(--muted); font-size: 11px; }
+    .pair-tag { display: block; font: 500 10px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--jade); }
+    .pair-row.best { background: linear-gradient(90deg, rgba(31,94,86,.06), transparent 70%); margin: 0 -8px; padding: 8px; border-radius: 4px; }
+    .pairs .pill { font-size: 11.5px; height: 24px; padding: 0 9px; }
+    .pair-more { margin-top: 8px; padding: 0; border: 0; background: none; cursor: pointer; font: 500 12px/1.4 var(--sans); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+    .pair-more:hover { color: var(--ink); text-decoration-color: var(--ink); }
     .guidance { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
     .pass-out { font: 500 13px/1 var(--mono); color: var(--ink); }
     #fit-svg { aspect-ratio: 520 / 340; }
@@ -144,7 +153,7 @@
               <div class="seg tight" id="mask2" role="radiogroup" aria-label="Mask 2"></div>
             </div>
             <div class="field">
-              <div class="pairs-head"><span>Compatible pairs <span class="tip" tabindex="0" data-tip="Mask 1 / Mask 2 pairs whose calculated full footprint F still fits with the current L (L² + F² ≤ D²). Click one to fill the masks in.">?</span></span><span class="num" id="candidate-count"></span></div>
+              <div class="pairs-head"><span>Compatible pairs <span class="tip" tabindex="0" data-tip="Mask 1 / Mask 2 pairs whose calculated full footprint F still fits with the current L (L² + F² ≤ D²), grouped by F from largest to smallest. Pairs in one row give the same F because the narrower mask limits the beam. The largest F that fits gives the most intensity. Click a pair to fill the masks in.">?</span></span><span class="num" id="candidate-count"></span></div>
               <div class="pills pairs" id="candidate-list"></div>
             </div>
           </div>
@@ -326,7 +335,8 @@
   </footer>
 
   <script src="assets/ui.js?v=12"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
   <script src="assets/mask-calc.js?v=3"></script>
+  <script src="assets/suite-drawer.js?v=1" defer></script>
 </body>
 </html>
