@@ -65,6 +65,8 @@
   transition: grid-template-rows .22s ease, box-shadow .22s ease, visibility 0s linear .22s; }
 .sd-drawer.open { grid-template-rows: 1fr; visibility: visible; border-bottom: 1px solid rgba(20,21,24,.1); box-shadow: 0 4px 12px rgba(20,21,24,.04);
   transition: grid-template-rows .22s ease, box-shadow .22s ease; }
+.sd-drawer.sd-float { position: absolute; left: 0; right: 0; top: 100%; box-shadow: 0 10px 24px rgba(20,21,24,.10); }
+.sd-drawer.sd-float.open { box-shadow: 0 10px 24px rgba(20,21,24,.10); }
 .sd-clip { min-height: 0; overflow: hidden; }
 .sd-clip > .sd-scroll { max-height: calc(100vh - 56px); overflow-y: auto; overscroll-behavior: contain; }
 .sd-inner { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 18px 32px 24px; box-sizing: border-box; }
@@ -139,7 +141,18 @@ a.sd-card:hover, a.sd-card:focus-visible { border-color: rgba(20,21,24,.35); tra
     drawer.inert = true;
 
     const focusables = () => [...drawer.querySelectorAll('a, button')];
+    // Scrolling the page closes the drawer. Opened at the very top it pushes the page down;
+    // opened further down it floats under the sticky bar, so neither opening nor closing moves the text.
+    let openScrollY = 0, openedAt = 0, floatTimer = 0;
+    const onScroll = () => {
+      if (performance.now() - openedAt < 120) return;   // ignore layout shifts from the opening animation itself
+      if (Math.abs(window.scrollY - openScrollY) > 16) close(false);
+    };
     const open = () => {
+      clearTimeout(floatTimer);
+      drawer.classList.toggle('sd-float', window.scrollY > 0);
+      openScrollY = window.scrollY; openedAt = performance.now();
+      window.addEventListener('scroll', onScroll, { passive: true });
       drawer.inert = false;
       // let the page move down with the drawer instead of scroll anchoring hiding content under it
       document.documentElement.style.overflowAnchor = 'none';
@@ -149,8 +162,10 @@ a.sd-card:hover, a.sd-card:focus-visible { border-color: rgba(20,21,24,.35); tra
     };
     const close = (refocus = true) => {
       if (!drawer.classList.contains('open')) return;
+      window.removeEventListener('scroll', onScroll);
       drawer.classList.remove('open');
       drawer.inert = true;
+      floatTimer = setTimeout(() => drawer.classList.remove('sd-float'), 240);   // after the .22s collapse
       btn.setAttribute('aria-expanded', 'false');
       if (refocus) btn.focus({ preventScroll: true });
     };
