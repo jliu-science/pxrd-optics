@@ -10,7 +10,7 @@
   const VOLUMES = [
     { comingSoon: false, n: 'I',   title: 'Crystallography Simulators', sub: 'Real-to-reciprocal space & 3D Ewald sphere',
       url: 'https://jliu-science.github.io/crystallography-simulators/', art: 'ewald' },
-    { comingSoon: true,  n: 'II',  title: 'Crystallographic Groups', sub: '7 crystal systems, 32 point & 230 space groups',
+    { comingSoon: false, n: 'II',  title: 'Crystallographic Groups', sub: '7 crystal systems, 32 point & 230 space groups',
       url: 'https://jliu-science.github.io/crystallographic-groups/', art: 'groups' },
     { comingSoon: false, n: 'III', title: 'PXRD Optics', sub: 'Bragg–Brentano optics & sample-fit calculator',
       url: 'https://jliu-science.github.io/pxrd-optics/', art: 'optics' },
