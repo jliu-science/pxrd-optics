@@ -84,13 +84,13 @@ A standalone preview with only the general pages and the generic calculator can 
 py tools/build_generic.py
 ```
 
-It writes `_generic/` (not tracked), leaves out `calculator.html`, `app.js` and `assets/mask-calc.js`, removes every `<!--model-->…<!--/model-->` block from the general pages, and stops with an error if any instrument name or instrument parameter is still present. Open `_generic/index.html` in a browser to view it.
+It writes `_generic/` (not tracked), adds the README and all-rights-reserved LICENSE from `tools/generic/`, leaves out `calculator.html`, `app.js` and `assets/mask-calc.js`, removes every `<!--model-->…<!--/model-->` block from the general pages, and stops with an error if any instrument name or instrument parameter is still present. Open `_generic/index.html` in a browser to view it. With `--into <folder>` it also replaces the contents of a separate git repository for the Generic site (everything except `.git`).
 
 ## Attribution
 
 Manufacturer names and trademarks remain the property of their respective owners.
 
-Third-party documentation, images and technical data remain subject to their applicable rights and are not automatically covered by any licence applied to the original project code.
+This repository has no open-source licence: no permission is granted to copy, modify or redistribute its code or content. Third-party documentation, images and technical data remain subject to their own rights.
 
 The software is intended for educational use and does not replace appropriate instrument training or experimental verification.
 
