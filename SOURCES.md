@@ -66,10 +66,7 @@ longer used at `d854dbc`: automatic mode solves the geometric relation instead.
 
 ## After the split
 
-- The general pages and `generic.html` contain only category 1. Geometry on the beam-mask and DS pages that came
-  from the Empyrean-class module (12 mm source, 171.5 / 111 mm, 0.03 rad, R = 240 mm) is replaced by fictional teaching
-  values (10 mm source, 160 / 100 mm, 0.02 rad, R = 250 mm), labelled as such.
-- The Generic preset of `calculator.html` moved to `generic.html`, which also handles two masks. `calculator.html`
-  keeps only the two instrument presets and lists their sources in its "Model & limits" panel.
-- Instrument mentions inside general pages are wrapped in `<!--model-->…<!--/model-->`; `tools/build_generic.py`
-  removes them, leaves the instrument calculator out and fails if any instrument name or parameter remains.
+- The general optics pages, the generic calculator (`generic.html`) and the generic build were removed from this
+  repository. The site now holds only the instrument reference calculator (`calculator.html`), with the two
+  instrument presets; their sources are listed in its "Model & limits" panel and above.
+- File:line references above are to commit `d854dbc` and point to pages that no longer exist here.

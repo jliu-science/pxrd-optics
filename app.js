@@ -1,5 +1,4 @@
-// PXRD Optics: instrument reference calculator (flat sample, line focus). Not part of the generic site:
-// the generic calculator is generic.html / generic.js. Everything is computed from first-principles geometry;
+// PXRD Optics Calculator: instrument reference calculator (flat sample, line focus). Everything is computed from first-principles geometry;
 // the presets fill in the dimensions and setting steps of two specific instruments, each listed with its source
 // in SOURCES.md and in the page's "Model & limits" panel.
 //   Empyrean-class: mask steps, mask distances 171.5 / 111 mm, fixed DS steps and the 0.61° maximum from the
@@ -151,8 +150,6 @@ if (typeof document !== 'undefined') {
     const h = location.hash.slice(1);
     return [q, h].find(v => ['empyrean', 'xrdynamic'].includes(v));
   };
-  // the generic calculator moved to its own page
-  if (new URLSearchParams(location.search).get('preset') === 'generic' || location.hash === '#generic') location.replace('generic.html');
   const state = {
     preset: presetFromUrl() || 'empyrean', fixedStep: 0.125, mask1: 14, mask2: 6,
     diffSoller: '0.04', pairsAll: false

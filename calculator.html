@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bragg–Brentano sample-fit calculator · PXRD Optics</title>
+  <title>PXRD Optics Calculator · Instrument reference</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="assets/look.css?v=14">
@@ -52,12 +52,7 @@
   </svg>
   <header class="topbar">
     <div class="inner">
-      <a class="brand" href="index.html">PXRD Optics</a>
-      <nav class="topnav" aria-label="Main">
-        <a href="index.html#learn">Optics</a>
-        <a href="index.html#calculators" aria-current="page">Calculator</a>
-        <a href="index.html#beam-path" class="opt">Beam path</a>
-      </nav>
+      <a class="brand" href="calculator.html">PXRD Optics Calculator</a>
       <a class="gh-pill" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
@@ -66,7 +61,7 @@
     <header class="page-head">
       <p class="eyebrow">Instrument reference · Bragg–Brentano, flat sample</p>
       <h1>Instrument reference calculator</h1>
-      <p class="lede">The same sample-fit geometry with the dimensions and setting steps of two specific lab instruments, each listed with its source under Model &amp; limits. Where the measurement software sets the divergence slit itself, only the beam mask is calculated. For any other instrument, enter your own geometry in the <a href="generic.html">sample illumination calculator</a>.</p>
+      <p class="lede">The same sample-fit geometry with the dimensions and setting steps of two specific lab instruments, each listed with its source under Model &amp; limits. Where the measurement software sets the divergence slit itself, only the beam mask is calculated.</p>
       <div class="spec"><span id="spec-text">—</span><button type="button" class="btn-line" data-drawer="model">Model &amp; limits</button></div>
       <div class="field preset-bar">
         <div class="field-label"><span>Instrument preset<span class="tip" tabindex="0" data-tip="Empyrean-class checks the full sample fit, including the divergence slit. XRDynamic-class calculates the beam mask only, because its measurement software sets the divergence slit itself. Links with ?preset=empyrean or ?preset=xrdynamic (or ending in #empyrean / #xrdynamic) open that preset.">?</span></span></div>
@@ -259,7 +254,7 @@
       <details class="fold">
         <summary>How W and F are calculated</summary>
         <div class="body">
-          <p>Behind an incident Soller slit of full acceptance α, rays still leave each point at up to α/2 out of plane. A single mask of opening m at distance L<sub>mask</sub> before the sample gives the full footprint F = m + 2 · L<sub>mask</sub> · tan(α/2) and the beam width W = m + L<sub>mask</sub> · tan(α/2). With two masks, the calculator traces the rays from a finite line source through both openings and the Soller acceptance, and takes the outermost lit point as F/2; W is taken for the limiting mask as above and never exceeds F. See <a href="training.html">Beam masks</a> for the full profile.</p>
+          <p>Behind an incident Soller slit of full acceptance α, rays still leave each point at up to α/2 out of plane. A single mask of opening m at distance L<sub>mask</sub> before the sample gives the full footprint F = m + 2 · L<sub>mask</sub> · tan(α/2) and the beam width W = m + L<sub>mask</sub> · tan(α/2). With two masks, the calculator traces the rays from a finite line source through both openings and the Soller acceptance, and takes the outermost lit point as F/2; W is taken for the limiting mask as above and never exceeds F.</p>
         </div>
       </details>
       <details class="fold">
@@ -268,7 +263,6 @@
           <p>The anti-scatter slit limits what the detector sees, not where the beam lands, so a holder reflection on an accepted path can remain. Control the incident illumination and check with a blank holder.</p>
         </div>
       </details>
-      <div class="links"><a href="generic.html">Sample illumination calculator</a><a href="divergent-slit.html">Divergence slit</a><a href="training.html">Beam masks</a><a href="slits.html">Fixed, programmable and automatic DS</a><a href="beam-geometry.html">Beam geometry and sample illumination</a></div>
     </section>
   </main>
 
@@ -276,7 +270,7 @@
     <div class="drawer-head"><h2 id="model-title">Model &amp; limits</h2><button type="button" class="drawer-close" aria-label="Close">×</button></div>
     <dl class="drawer-body">
       <dt>Geometry</dt>
-      <dd>Bragg–Brentano reflection, flat sample on the goniometer axis, line focus, ω = 2θ/2 + offset. A preset fills in the dimensions and setting steps of one instrument; the geometry is the same as in the <a href="generic.html">sample illumination calculator</a>.</dd>
+      <dd>Bragg–Brentano reflection, flat sample on the goniometer axis, line focus, ω = 2θ/2 + offset. A preset fills in the dimensions and setting steps of one instrument.</dd>
       <dt>Presets</dt>
       <dd><ul>
         <li><strong>Empyrean-class:</strong> R = 240 mm, 12 mm line source, fixed incident Soller 0.03 rad, two beam masks 171.5 and 111 mm before the sample with the opening steps of that instrument, and fixed DS steps up to 0.61°.</li>
@@ -288,7 +282,7 @@
         <li><strong>Empyrean-class</strong>, from the MultiCore Optics Optimization Guide workbook supplied by Malvern Panalytical: R = 240 mm and the diffracted Soller options none, 0.02 and 0.04 rad.</li>
         <li><strong>Empyrean-class</strong>: incident Soller fixed at 0.03 rad inside the dual-mask module; 12 mm line source.</li>
         <li><strong>XRDynamic-class</strong>, from the Anton Paar calculation workbook for line focus: F = m + 2 (R − 242.4 mm) tan(α/2), R = 360 or 400 mm, incident Soller 0.05, 0.025 or 0.0125 rad. Mask range up to 13.7 mm and the condition of a mask below 14 mm: Anton Paar's limits (the XRDynamic 500 Reference Guide gives 0 mm to about 13 mm).</li>
-        <li>Irradiated length, the opening for a target length and the two-mask footprint: elementary geometry, the same as on the general pages. The full list is in SOURCES.md in the repository.</li>
+        <li>Irradiated length, the opening for a target length and the two-mask footprint: elementary geometry. The full list is in SOURCES.md in the repository.</li>
       </ul></dd>
       <dt>Calculation</dt>
       <dd>
@@ -311,14 +305,14 @@
   <footer class="site">
     <div class="wrap">
       <div class="colophon">
-        <p class="mark">© 2026 J. Liu · PXRD Optics</p>
+        <p class="mark">© 2026 J. Liu · PXRD Optics Calculator</p>
         <p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p>
       </div>
     </div>
   </footer>
 
   <script src="assets/ui.js?v=12"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
   <script src="assets/mask-calc.js?v=4"></script>
 </body>
 </html>

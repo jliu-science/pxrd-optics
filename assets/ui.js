@@ -1,4 +1,4 @@
-/* PXRD Optics — small shared UI helpers (no dependencies) */
+/* PXRD Optics Calculator — small shared UI helpers (no dependencies) */
 (function () {
   'use strict';
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
