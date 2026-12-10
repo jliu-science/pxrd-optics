@@ -12,8 +12,8 @@
       url: 'https://jliu-science.github.io/crystallography-simulators/', art: 'ewald' },
     { comingSoon: false, n: 'II',  title: 'Crystallographic Groups', sub: '7 crystal systems, 32 point & 230 space groups',
       url: 'https://jliu-science.github.io/crystallographic-groups/', art: 'groups' },
-    { comingSoon: false, n: 'III', title: 'PXRD Optics', sub: 'Bragg–Brentano optics & sample-fit calculator',
-      url: 'https://jliu-science.github.io/pxrd-optics/', art: 'optics' },
+    { comingSoon: false, n: 'III', title: 'Beam Geometry Lab', sub: 'Bragg–Brentano optics & sample illumination calculator',
+      url: 'https://jliu-science.github.io/beam-geometry-lab/', art: 'optics' },
     { comingSoon: false, n: 'IV',  title: 'XRD Data Bridge', sub: 'Self-driving lab conversion & autonomous QC',
       url: 'https://jliu-science.github.io/XRD-data-bridge/', art: 'peaks' },
   ];

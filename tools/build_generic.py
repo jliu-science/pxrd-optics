@@ -33,10 +33,8 @@ DENY = ["Empyrean", "iCore", "dCore", "MultiCore", "Panalytical", "Malvern", "An
 MODEL = re.compile(r"<!--model-->.*?<!--/model-->", re.S)
 GENERIC_ONLY = re.compile(r"<!--generic-only\s(.*?)\s?-->", re.S)
 # The Generic site has its own name, so it is not confused with the full PXRD Optics site;
-# in its suite drawer, volume III is Beam Geometry Lab itself.
+# the suite drawer (assets/suite-drawer.js, volume III = Beam Geometry Lab) is loaded only in this build.
 NAME = ("PXRD Optics", "Beam Geometry Lab")
-SUITE_CARD = [("Bragg–Brentano optics & sample-fit calculator", "Bragg–Brentano optics & sample illumination calculator"),
-              ("https://jliu-science.github.io/pxrd-optics/", "https://jliu-science.github.io/beam-geometry-lab/")]
 # Page views are counted in a separate GoatCounter site of the same account
 COUNTER = ("https://jliu-science.goatcounter.com/count", "https://beam-geometry-lab.goatcounter.com/count")
 
@@ -53,9 +51,6 @@ def main(into: str | None = None) -> int:
     for rel in FILES:
         (OUT / rel).parent.mkdir(parents=True, exist_ok=True)
         text = (ROOT / rel).read_text(encoding="utf-8")
-        for pair in SUITE_CARD if rel.endswith("suite-drawer.js") else []:
-            assert pair[0] in text, f"suite drawer card text changed: {pair[0]}"
-            text = text.replace(*pair)
         (OUT / rel).write_text(text.replace(*NAME), encoding="utf-8", newline="")
     for name in ("README.md", "LICENSE"):
         shutil.copyfile(ROOT / "tools" / "generic" / name, OUT / name)
