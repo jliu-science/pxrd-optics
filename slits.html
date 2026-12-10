@@ -55,7 +55,7 @@
             <div class="seg" id="p-fixed" role="radiogroup" aria-label="Fixed divergence slit"></div>
           </div>
           <div class="field">
-            <label class="field-label" for="p-max"><span>Largest programmable opening<span class="tip" tabindex="0" data-tip="A demonstration value, not tied to any instrument. Real limits differ: an Empyrean-class programmable DS opens to at most 0.61° (see the calculator).">?</span></span><span class="num"><span id="p-max-out">2.00</span>°</span></label>
+            <label class="field-label" for="p-max"><span>Largest programmable opening<span class="tip" tabindex="0" data-tip="A demonstration value, not tied to any instrument. Real limits depend on the instrument.">?</span></span><span class="num"><span id="p-max-out">2.00</span>°</span></label>
             <input class="range" id="p-max" type="range" min="0.2" max="4" step="0.01" value="2">
           </div>
         </div>
@@ -66,14 +66,14 @@
           <div><dt>Programmable · L</dt><dd id="r-prog-l">—</dd></div>
           <div><dt>Opening rises</dt><dd id="r-range">—</dd></div>
         </dl>
-        <p class="vp-foot">R = 240 mm, point source, flat sample, ω = 2θ/2; lengths to scale, angles exaggerated. The largest opening is a demonstration setting, not an instrument limit (an Empyrean-class programmable DS stops at 0.61°). Instrument software uses its own calibrated relation; see the <a href="calculator.html" style="color:inherit">calculator</a>. Variable-opening data need an intensity correction before comparison with fixed-slit data, which instrument software normally applies.</p>
+        <p class="vp-foot">R = 250 mm (teaching value), point source, flat sample, ω = 2θ/2; lengths to scale, angles exaggerated. The largest opening is a demonstration setting, not an instrument limit. Instrument software uses its own calibrated relation<!--model-->; see the <a href="calculator.html" style="color:inherit">instrument reference calculator</a><!--/model-->. Variable-opening data need an intensity correction before comparison with fixed-slit data, which instrument software normally applies.</p>
       </figure>
       <details class="fold" style="margin-top:20px">
         <summary>Geometric model</summary>
         <div class="body">
           <p>Point source at radius R, flat sample on the axis, straight rays, ω = 2θ/2:</p>
           <p class="formula">L(α) = R/(sin ω / tan(α/2) + cos ω) + R/(sin ω / tan(α/2) − cos ω)</p>
-          <p>L rises monotonically with α, so the opening for a target L is solved numerically. Instrument software may use its own calibrated relation. Measured fixed and programmable DS scans are compared in Figures 4–6 of the <a href="https://www.malvernpanalytical.com/en/assets/Empyrean%20MultiCore%20Brochure%20with%20extended%20example%20data_tcm50-99472.pdf" target="_blank" rel="noopener noreferrer">Empyrean MultiCore brochure</a>.</p>
+          <p>L rises monotonically with α, so the opening for a target L is solved numerically. Manufacturers may use their own relation<!--model-->; see the instrument reference calculator. Measured fixed and programmable DS scans are compared in Figures 4–6 of the <a href="https://www.malvernpanalytical.com/en/assets/Empyrean%20MultiCore%20Brochure%20with%20extended%20example%20data_tcm50-99472.pdf" target="_blank" rel="noopener noreferrer">Empyrean MultiCore brochure</a><!--/model-->.</p>
         </div>
       </details>
     </section>
@@ -98,9 +98,9 @@
           <div><dt>Observed L (anti-scatter)</dt><dd id="as-l-obs">—</dd></div>
           <div><dt>Irradiated and measured</dt><dd id="as-frac">—</dd></div>
         </dl>
-        <p class="vp-foot">2θ = 30°, R = 240 mm; schematic widths. The anti-scatter slit cuts air scatter and scatter from outside the measured area, but it cannot remove a reflection from an irradiated holder. Malvern Panalytical calls the programmable version PASS.</p>
+        <p class="vp-foot">2θ = 30°, R = 250 mm (teaching value); schematic widths. The anti-scatter slit cuts air scatter and scatter from outside the measured area, but it cannot remove a reflection from an irradiated holder.<!--model--> Malvern Panalytical calls the programmable version PASS.<!--/model--></p>
       </figure>
-      <div class="links"><a href="divergent-slit.html">Divergence slit</a><a href="beam-geometry.html">Beam geometry and sample illumination</a><a href="calculator.html">Sample-fit calculator</a></div>
+      <div class="links"><a href="divergent-slit.html">Divergence slit</a><a href="beam-geometry.html">Beam geometry and sample illumination</a><a href="generic.html">Sample illumination calculator</a><!--model--><a href="calculator.html">Instrument reference calculator →</a><!--/model--></div>
     </section>
 
     <nav class="pager" aria-label="General XRD optics pages">
@@ -114,7 +114,8 @@
     <div class="wrap">
       <div class="colophon">
         <p class="mark">© 2026 J. Liu · PXRD Optics</p>
-        <p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p>
+        <!--model--><p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p><!--/model-->
+        <!--generic-only <p class="note">An independently developed educational resource. Results are geometric estimates and should be checked on the actual instrument.</p> -->
       </div>
     </div>
   </footer>

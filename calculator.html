@@ -64,12 +64,12 @@
 
   <main class="wrap">
     <header class="page-head">
-      <p class="eyebrow">Calculator · Bragg–Brentano, flat sample</p>
-      <h1>Sample-fit calculator</h1>
-      <p class="lede">Choose the divergence slit and the beam mask, then check whether the illuminated patch fits the sample at the scan start. Start from a generic goniometer, or load the geometry of a lab instrument; where the measurement software sets the divergence slit itself, only the beam mask is calculated.</p>
+      <p class="eyebrow">Instrument reference · Bragg–Brentano, flat sample</p>
+      <h1>Instrument reference calculator</h1>
+      <p class="lede">The same sample-fit geometry with the dimensions and setting steps of two specific lab instruments, each listed with its source under Model &amp; limits. Where the measurement software sets the divergence slit itself, only the beam mask is calculated. For any other instrument, enter your own geometry in the <a href="generic.html">sample illumination calculator</a>.</p>
       <div class="spec"><span id="spec-text">—</span><button type="button" class="btn-line" data-drawer="model">Model &amp; limits</button></div>
       <div class="field preset-bar">
-        <div class="field-label"><span>Instrument preset<span class="tip" tabindex="0" data-tip="Generic and Empyrean-class check the full sample fit, including the divergence slit. XRDynamic-class calculates the beam mask only, because its measurement software sets the divergence slit itself. Links with ?preset=empyrean or ?preset=xrdynamic (or ending in #empyrean / #xrdynamic) open that preset.">?</span></span></div>
+        <div class="field-label"><span>Instrument preset<span class="tip" tabindex="0" data-tip="Empyrean-class checks the full sample fit, including the divergence slit. XRDynamic-class calculates the beam mask only, because its measurement software sets the divergence slit itself. Links with ?preset=empyrean or ?preset=xrdynamic (or ending in #empyrean / #xrdynamic) open that preset.">?</span></span></div>
         <div class="seg tight" id="preset" role="radiogroup" aria-label="Instrument preset"></div>
       </div>
     </header>
@@ -78,21 +78,7 @@
       <form class="controls" aria-label="Instrument settings" onsubmit="return false">
         <section class="group" aria-labelledby="g0">
           <h2 class="group-title" id="g0"><span class="num">0</span>Instrument geometry</h2>
-          <div id="gen-geometry" hidden>
-            <div class="field">
-              <label class="field-label" for="gen-radius"><span>Goniometer radius <i class="v">R</i></span><span class="num"><span id="gen-radius-out">240</span> mm</span></label>
-              <input class="range" id="gen-radius" type="range" min="150" max="450" step="5" value="240">
-            </div>
-            <div class="field">
-              <div class="field-label"><span>Incident Soller acceptance <i class="v">α</i></span><span class="num" id="gen-soller-out">0.04 rad</span></div>
-              <div class="seg tight" id="gen-soller" role="radiogroup" aria-label="Incident Soller acceptance"></div>
-            </div>
-            <div class="field">
-              <label class="field-label" for="gen-mask-distance"><span>Mask-to-sample distance <i class="v">L</i><sub>mask</sub></span><span class="num"><span id="gen-mask-distance-out">110</span> mm</span></label>
-              <input class="range" id="gen-mask-distance" type="range" min="20" max="300" step="1" value="110">
-            </div>
-          </div>
-          <p class="guidance" id="emp-geometry" hidden>R = 240 mm, 12 mm line source, fixed incident Soller 0.03 rad, Mask 1 and Mask 2 at 171.5 and 111 mm before the sample.</p>
+          <p class="guidance" id="emp-geometry">R = 240 mm, 12 mm line source, fixed incident Soller 0.03 rad, Mask 1 and Mask 2 at 171.5 and 111 mm before the sample.</p>
         </section>
 
         <section class="group" aria-labelledby="g1">
@@ -129,18 +115,10 @@
             <div class="field-label"><span>Fixed opening</span><span class="num" id="fixed-ds-out">1/8°</span></div>
             <div class="seg tight" id="fixed-ds" role="radiogroup" aria-label="Fixed divergence slit"></div>
           </div>
-          <div class="field" id="fixed-ds-free" hidden>
-            <label class="field-label" for="ds-free"><span>Fixed opening</span><span class="num"><span id="ds-free-out">0.250</span>°</span></label>
-            <input class="range" id="ds-free" type="range" min="0.01" max="2" step="0.005" value="0.125">
-          </div>
           <div class="field" id="automatic-length-field" hidden>
             <label class="field-label" for="target-length"><span>Target irradiated length <i class="v">L</i></span><span class="num"><span id="target-length-out">5.0</span> mm</span></label>
             <input class="range" id="target-length" type="range" min="0.5" max="20" step="0.5" value="5">
             <div class="field-ends"><span>0.5</span><span>20 mm</span></div>
-          </div>
-          <div class="field" id="ds-max-field" hidden>
-            <label class="field-label" for="ds-max"><span>Largest opening<span class="tip" tabindex="0" data-tip="The widest setting your programmable slit can reach; check the instrument.">?</span></span><span class="num"><span id="ds-max-out">2.00</span>°</span></label>
-            <input class="range" id="ds-max" type="range" min="0.25" max="4" step="0.05" value="2">
           </div>
         </section>
 
@@ -160,13 +138,6 @@
               <div class="pills pairs" id="candidate-list"></div>
             </div>
           </div>
-          <div id="single-mask" hidden>
-            <div class="field">
-              <label class="field-label" for="mask"><span>Mask opening <i class="v">m</i></span><span class="num"><span id="mask-out">5.0</span> mm</span></label>
-              <input class="range" id="mask" type="range" min="0.1" max="20" step="0.1" value="5">
-            </div>
-            <div class="pairs-head"><span>Largest opening that fits <span class="tip" tabindex="0" data-tip="mₘₐₓ = √(D² − L²) − 2 · Lₘₐₛₖ · tan(α/2) at the current L.">?</span></span><span class="num" id="largest-mask">—</span></div>
-          </div>
         </section>
 
         <details class="group" aria-labelledby="g4">
@@ -177,7 +148,7 @@
           <div class="field">
             <div class="field-label"><span>Diffracted Soller slits</span><span class="num" id="soller-out">0.04 rad</span></div>
             <div class="seg tight" id="soller" role="radiogroup" aria-label="Diffracted Soller slits"></div>
-            <p class="guidance"><strong>0.04 rad</strong> is the usual choice; <strong>0.02 rad</strong> for organics or high-resolution work; no Soller slits gain intensity at the cost of resolution. A recommendation only: this setting does not enter the fit check.</p>
+            <p class="guidance">This setting does not enter the fit check. The incident Soller inside the dual-mask module is fixed at 0.03 rad.</p>
           </div>
         </details>
       </form>
@@ -297,7 +268,7 @@
           <p>The anti-scatter slit limits what the detector sees, not where the beam lands, so a holder reflection on an accepted path can remain. Control the incident illumination and check with a blank holder.</p>
         </div>
       </details>
-      <div class="links"><a href="divergent-slit.html">Divergence slit</a><a href="training.html">Beam masks</a><a href="slits.html">Fixed, programmable and automatic DS</a><a href="beam-geometry.html">Beam geometry and sample illumination</a></div>
+      <div class="links"><a href="generic.html">Sample illumination calculator</a><a href="divergent-slit.html">Divergence slit</a><a href="training.html">Beam masks</a><a href="slits.html">Fixed, programmable and automatic DS</a><a href="beam-geometry.html">Beam geometry and sample illumination</a></div>
     </section>
   </main>
 
@@ -305,12 +276,19 @@
     <div class="drawer-head"><h2 id="model-title">Model &amp; limits</h2><button type="button" class="drawer-close" aria-label="Close">×</button></div>
     <dl class="drawer-body">
       <dt>Geometry</dt>
-      <dd>Bragg–Brentano reflection, flat sample on the goniometer axis, line focus, ω = 2θ/2 + offset. A preset fills in only geometric dimensions; the calculation is the same for every preset.</dd>
+      <dd>Bragg–Brentano reflection, flat sample on the goniometer axis, line focus, ω = 2θ/2 + offset. A preset fills in the dimensions and setting steps of one instrument; the geometry is the same as in the <a href="generic.html">sample illumination calculator</a>.</dd>
       <dt>Presets</dt>
       <dd><ul>
-        <li><strong>Generic:</strong> set R, the incident Soller acceptance and the mask position yourself.</li>
         <li><strong>Empyrean-class:</strong> R = 240 mm, 12 mm line source, fixed incident Soller 0.03 rad, two beam masks 171.5 and 111 mm before the sample with the opening steps of that instrument, and fixed DS steps up to 0.61°.</li>
-        <li><strong>XRDynamic-class:</strong> beam mask only, because the measurement software sets the divergence slit itself. R = 360 or 400 mm, incident Soller 0.05, 0.025 or 0.0125 rad, one continuous beam mask (0 to 13.7 mm) at R − 242.4 mm before the sample; F = m + 2 · L<sub>mask</sub> · tan(α/2).</li>
+        <li><strong>XRDynamic-class:</strong> beam mask only, because the measurement software sets the divergence slit itself. R = 360 or 400 mm, incident Soller 0.05, 0.025 or 0.0125 rad, one continuous beam mask (0 to 13.7 mm, Anton Paar's limit for this calculation, which applies to line focus and a mask below 14 mm) at R − 242.4 mm before the sample; F = m + 2 · L<sub>mask</sub> · tan(α/2).</li>
+      </ul></dd>
+      <dt>Sources</dt>
+      <dd><ul>
+        <li><strong>Empyrean-class</strong>, from the Malvern Panalytical Data Collector Help ("Use the iCore"): Mask 1 steps 0.2, 0.3, 2, 14 mm; Mask 2 steps 0.1, 0.3, 0.5, 2, 6, 14 mm; mask distances 171.5 and 111 mm before the sample; fixed DS 1/50° to 1/2° and Max; largest opening 0.61°; automatic target length 0.5 to 20 mm; default masks 14 / 6 mm, the Help's recommendation for a 16 mm holder.</li>
+        <li><strong>Empyrean-class</strong>, from the MultiCore Optics Optimization Guide workbook supplied by Malvern Panalytical: R = 240 mm and the diffracted Soller options none, 0.02 and 0.04 rad.</li>
+        <li><strong>Empyrean-class</strong>: incident Soller fixed at 0.03 rad inside the dual-mask module; 12 mm line source.</li>
+        <li><strong>XRDynamic-class</strong>, from the Anton Paar calculation workbook for line focus: F = m + 2 (R − 242.4 mm) tan(α/2), R = 360 or 400 mm, incident Soller 0.05, 0.025 or 0.0125 rad. Mask range up to 13.7 mm and the condition of a mask below 14 mm: Anton Paar's limits (the XRDynamic 500 Reference Guide gives 0 mm to about 13 mm).</li>
+        <li>Irradiated length, the opening for a target length and the two-mask footprint: elementary geometry, the same as on the general pages. The full list is in SOURCES.md in the repository.</li>
       </ul></dd>
       <dt>Calculation</dt>
       <dd>
@@ -325,7 +303,7 @@
         <li>The sample-fit check treats the illuminated patch as a rectangle centred on a round sample, using the full footprint F so that the whole beam stays on the sample.</li>
         <li>Results are geometric estimates, not measured beam profiles; weak tails beyond F are not included, so check holder clearance on the instrument.</li>
         <li><strong>Finite focus and small angles:</strong> the axial envelope x = L<sub>mask</sub> · tan(α/2) ≈ L<sub>mask</sub> · α/2 assumes small angles and a line focus long enough to fill the mask. When the mask opening approaches or exceeds the actual line-focus length of the tube (typically about 12 mm), the edges are no longer set by the Soller divergence alone.</li>
-        <li><strong>Teaching presets:</strong> the Empyrean-class and XRDynamic-class values are representative laboratory goniometer dimensions for teaching estimates only. For real measurements, follow the configuration of your own instrument and your laboratory SOP.</li>
+        <li><strong>Instrument presets:</strong> the Empyrean-class and XRDynamic-class values come from the sources above and apply only to those configurations. For real measurements, follow the configuration of your own instrument and your laboratory SOP.</li>
       </ul></dd>
     </dl>
   </dialog>
@@ -340,7 +318,7 @@
   </footer>
 
   <script src="assets/ui.js?v=12"></script>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
   <script src="assets/mask-calc.js?v=4"></script>
   <script src="assets/suite-drawer.js?v=5" defer></script>
 </body>

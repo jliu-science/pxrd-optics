@@ -47,7 +47,7 @@
         <div class="status" id="status"><span id="status-text">—</span><span class="msg" id="message"></span></div>
         <svg id="mk-svg" viewBox="0 0 960 328" role="img" aria-labelledby="mk-title mk-desc">
           <title id="mk-title">Axial view: two beam masks shape the beam width at the sample</title>
-          <desc id="mk-desc">Axial view of a line source of finite length, a Soller stack of acceptance 0.03 rad, Mask 1, Mask 2 and the sample plane. After the masks the beam has a fully lit core and partly lit penumbra on each side. Beside the sample plane, the computed intensity across the sample shows the core, the width W and the full footprint F, with weak tails beyond; parts of the beam outside the sample fall on the holder.</desc>
+          <desc id="mk-desc">Axial view of a line source of finite length, a Soller stack of acceptance 0.02 rad, Mask 1, Mask 2 and the sample plane. After the masks the beam has a fully lit core and partly lit penumbra on each side. Beside the sample plane, the computed intensity across the sample shows the core, the width W and the full footprint F, with weak tails beyond; parts of the beam outside the sample fall on the holder.</desc>
         </svg>
         <div class="vp-ctl">
           <div class="field">
@@ -58,13 +58,6 @@
             <label class="field-label" for="m2"><span>Mask 2 opening</span><span class="num"><span id="m2-out">6.0</span> mm</span></label>
             <input class="range" id="m2" type="range" min="1" max="20" step="0.5" value="6">
           </div>
-          <div class="field">
-            <span class="field-label"><span>Mask openings<span class="tip" tabindex="0" data-tip="Instrument steps limits both sliders to the mask openings of an Empyrean-class dual-mask module (Mask 1: 0.2, 0.3, 2, 14 mm; Mask 2: 0.1, 0.3, 0.5, 2, 6, 14 mm).">?</span></span></span>
-            <div class="seg" role="radiogroup" aria-label="Mask openings">
-              <label><input type="radio" name="mstep" value="free" checked>Continuous</label>
-              <label><input type="radio" name="mstep" value="icore">Instrument steps</label>
-            </div>
-          </div>
         </div>
         <dl class="readout fine inline">
           <div><dt>Core</dt><dd id="r-core">—</dd></div>
@@ -72,7 +65,7 @@
           <div><dt>Footprint <i>F</i></dt><dd id="r-f">—</dd></div>
           <div><dt>Sample width</dt><dd id="r-s">13.00<small>mm</small></dd></div>
         </dl>
-        <p class="vp-foot">Schematic geometry: 12 mm line source, Mask 1 and Mask 2 171.5 and 111 mm before the sample, fixed incident Soller α = 0.03 rad (full angle), sample at 240 mm, as in an Empyrean-class dual-mask module; widths to scale, distances compressed. Weak tails are illustrative. W ≈ m + L<sub>mask</sub> · tan(α/2) and F ≈ m + 2 · L<sub>mask</sub> · tan(α/2) for the limiting mask, the one giving the smaller F. The core is the part at full intensity: it stops growing at ≈ 12 − 2 · 240 · 0.015 = 4.8 mm once neither mask cuts into it, and a limiting mask narrower than ≈ 2 · L<sub>mask</sub> · 0.015 (3.3 mm for Mask 2) leaves none. <em>Instrument steps</em> limits the sliders to the mask openings of an Empyrean-class dual-mask module (14 mm is fully open). To check a full setup, use the <a href="calculator.html#empyrean" style="color:inherit">sample-fit calculator</a>.</p>
+        <p class="vp-foot">Teaching geometry, fictional and not taken from any instrument: 10 mm line source, Mask 1 and Mask 2 160 and 100 mm before the sample, incident Soller α = 0.02 rad (full angle), sample at 250 mm; widths to scale, distances compressed. Weak tails are illustrative. W ≈ m + L<sub>mask</sub> · tan(α/2) and F ≈ m + 2 · L<sub>mask</sub> · tan(α/2) for the limiting mask, the one giving the smaller F. The core is the part at full intensity: it stops growing at ≈ 10 − 2 · 250 · 0.01 = 5 mm once neither mask cuts into it, and a limiting mask narrower than ≈ 2 · L<sub>mask</sub> · 0.01 (2 mm for Mask 2) leaves none. To try your own geometry, use the <a href="generic.html" style="color:inherit">sample illumination calculator</a>.<!--model--> Instrument values are in the <a href="calculator.html" style="color:inherit">instrument reference calculator</a>.<!--/model--></p>
       </figure>
     </section>
 
@@ -82,11 +75,11 @@
         <div>
           <p>Behind the incident Soller slit, rays still travel at up to about α/2 out of plane. After a mask of opening <i class="v">m</i> they spread further over the mask-to-sample distance <i class="v">L</i><sub>mask</sub>, giving the full footprint, the weak-light envelope:</p>
           <p class="formula">F ≈ m + 2 · L<sub>mask</sub> · tan(α/2)</p>
-          <p>The beam width used on these pages is W ≈ m + L<sub>mask</sub> · tan(α/2), the width instrument documentation often quotes as FWHM; the half-maximum width of the geometric profile, W<sub>FWHM</sub>, is close to m. The fully lit core is narrower than both. The <a href="calculator.html">sample-fit calculator</a> uses this envelope F for its fit check.</p>
+          <p>The beam width used on these pages is W ≈ m + L<sub>mask</sub> · tan(α/2)<!--model-->, the value the Empyrean-class tables quote as FWHM<!--/model-->; the half-maximum width of the geometric profile, W<sub>FWHM</sub>, is close to m. The fully lit core is narrower than both. The <a href="generic.html">sample illumination calculator</a> uses this envelope F for its fit check<!--model-->, and so does the <a href="calculator.html">instrument reference calculator</a><!--/model-->.</p>
         </div>
         <p>This assumes an incident Soller slit of full acceptance α, straight rays and no source-size or intensity model. F is an envelope, not a FWHM and not the core; weak tails can extend beyond it. Without a Soller slit the expression does not apply, and that is <strong>not</strong> α = 0. Holder reflections in a scan suggest that part of the beam, often the tails, reaches the holder.</p>
       </div>
-      <div class="links"><a href="calculator.html">Sample-fit calculator →</a><a href="soller.html">Soller slits</a><a href="beam-geometry.html">Beam geometry and sample illumination</a></div>
+      <div class="links"><a href="generic.html">Sample illumination calculator →</a><!--model--><a href="calculator.html">Instrument reference calculator →</a><!--/model--><a href="soller.html">Soller slits</a><a href="beam-geometry.html">Beam geometry and sample illumination</a></div>
       <p class="small" style="margin-top:18px">See the <a href="https://nrf.aux.eng.ufl.edu/_files/documents/16868.pdf" target="_blank" rel="noopener noreferrer">XRD alignment guide</a> for sample-height alignment.</p>
     </section>
 
@@ -101,7 +94,8 @@
     <div class="wrap">
       <div class="colophon">
         <p class="mark">© 2026 J. Liu · PXRD Optics</p>
-        <p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p>
+        <!--model--><p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p><!--/model-->
+        <!--generic-only <p class="note">An independently developed educational resource. Results are geometric estimates and should be checked on the actual instrument.</p> -->
       </div>
     </div>
   </footer>
@@ -111,27 +105,11 @@
   (function () {
     'use strict';
     var E = UI.el, P = UI.path, n = UI.n, $ = function (id) { return document.getElementById(id); };
-    var S = 6, X1 = 68.5, X2 = 129, XS = 240, T = 0.015, HALF_SAMPLE = 6.5;   // mm; T = tan(α/2), α = 0.03 rad fixed incident Soller of the dual-mask module; masks 171.5 and 111 mm before the sample, F ≈ m + 2·L_mask·T
+    // Fictional teaching geometry (not any instrument): 10 mm line source, sample at 250 mm, Mask 1 and Mask 2
+    // 160 and 100 mm before the sample, incident Soller α = 0.02 rad (full angle); T = tan(α/2), F ≈ m + 2·L_mask·T
+    var S = 5, X1 = 90, X2 = 150, XS = 250, T = Math.tan(0.01), HALF_SAMPLE = 6.5;   // mm
     var TAIL_A = 0.05, TAIL_L = 2.2;
-    // mask opening steps of an Empyrean-class dual-mask module
-    var STEPS = { m1: [0.2, 0.3, 2, 14], m2: [0.1, 0.3, 0.5, 2, 6, 14] };
-    var stepped = false;
-    function maskValue(id) { var v = parseFloat($(id).value); return stepped ? STEPS[id][Math.round(v)] : v; }
-    function setStepped(on) {
-      var m = { m1: maskValue('m1'), m2: maskValue('m2') };
-      stepped = on;
-      ['m1', 'm2'].forEach(function (id) {
-        var el = $(id);
-        if (on) {
-          var best = 0;
-          STEPS[id].forEach(function (v, i) { if (Math.abs(Math.log(v / m[id])) < Math.abs(Math.log(STEPS[id][best] / m[id]))) best = i; });
-          el.min = 0; el.max = STEPS[id].length - 1; el.step = 1; el.value = best;
-        } else {
-          el.min = 1; el.max = 20; el.step = 0.5; el.value = Math.max(1, Math.min(20, Math.round(m[id] * 2) / 2));
-        }
-      });
-      ['m1', 'm2'].forEach(function (id) { $(id).dispatchEvent(new Event('input')); });   // repaint fills once both sliders are in the new mode
-    }
+    function maskValue(id) { return parseFloat($(id).value); }
 
     // fraction of the line source [−S, S] that reaches height y on the plane at distance X
     // through every mask before X and within the Soller acceptance
@@ -163,11 +141,11 @@
     function render() {
       var a1 = maskValue('m1') / 2, a2 = maskValue('m2') / 2;
       $('m1-out').textContent = (a1 * 2).toFixed(1); $('m2-out').textContent = (a2 * 2).toFixed(1);
-      var hx = 2.2, vy = 7.4, cy = 156, x0 = 72;                // px per mm along / across the beam
+      var hx = 2.1, vy = 7.4, cy = 156, x0 = 72;                // px per mm along / across the beam
       var X = function (x) { return x0 + x * hx; }, Y = function (y) { return cy + y * vy; };
       var planes = [0.5, X1, X2, XS].map(function (x) { return { x: x, e: edges(x, a1, a2) }; });
       var at = planes[3].e;
-      // W convention used throughout: W ≈ m + L_mask·tan(α/2) for the limiting mask, never beyond F
+      // W convention: W ≈ m + L_mask·tan(α/2) for the limiting mask, never beyond F
       var halfW = Math.min(at.foot, a1 + (XS - X1) * T / 2, a2 + (XS - X2) * T / 2);
       var halfCore = Math.min(at.core, halfW);   // the fully lit core can never be wider than W
       var o = [];
@@ -186,7 +164,7 @@
       var sa = X(14), sb = X(54);
       for (var k = -6; k <= 6; k++) o.push(E('path', { d: 'M' + n(sa) + ' ' + n(Y(k * 2.6)) + 'H' + n(sb), class: 's-metal', 'stroke-width': 1.6 }));
       o.push(E('text', { x: n((sa + sb) / 2), y: 300, 'text-anchor': 'middle' }, 'Soller'));
-      o.push(E('text', { x: n((sa + sb) / 2), y: 315, 'text-anchor': 'middle', class: 't-num', style: 'fill:var(--o-muted)' }, '0.03 rad'));
+      o.push(E('text', { x: n((sa + sb) / 2), y: 315, 'text-anchor': 'middle', class: 't-num', style: 'fill:var(--o-muted)' }, '0.02 rad'));
       // masks
       [[X1, a1, 'Mask 1'], [X2, a2, 'Mask 2']].forEach(function (m) {
         var top = Y(-16), bot = Y(16);
@@ -258,7 +236,6 @@
       else { st.className = 'status ok'; $('status-text').textContent = 'Beam stays on the sample'; $('message').textContent = 'F and its tails fit within 13 mm'; }
     }
     ['m1', 'm2'].forEach(function (id) { $(id).addEventListener('input', render); });
-    document.querySelectorAll('input[name=mstep]').forEach(function (r) { r.addEventListener('change', function () { setStepped(r.value === 'icore' && r.checked); }); });
     render();
   })();
   </script>

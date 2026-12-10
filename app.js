@@ -1,6 +1,11 @@
-// PXRD Optics: Bragg–Brentano sample-fit calculator (flat sample, line focus).
-// Everything is computed from first-principles geometry. Presets only fill in a few
-// geometric dimensions of a lab instrument (radius, Soller acceptance, mask positions, slit steps).
+// PXRD Optics: instrument reference calculator (flat sample, line focus). Not part of the generic site:
+// the generic calculator is generic.html / generic.js. Everything is computed from first-principles geometry;
+// the presets fill in the dimensions and setting steps of two specific instruments, each listed with its source
+// in SOURCES.md and in the page's "Model & limits" panel.
+//   Empyrean-class: mask steps, mask distances 171.5 / 111 mm, fixed DS steps and the 0.61° maximum from the
+//   Malvern Panalytical Data Collector Help ("Use the iCore"); R = 240 mm from the MultiCore Optics Optimization
+//   Guide workbook supplied by Malvern Panalytical; incident Soller 0.03 rad fixed inside the module.
+//   XRDynamic-class: see assets/mask-calc.js (Anton Paar calculation workbook).
 
 const radians = value => value * Math.PI / 180;
 const degrees = value => value * 180 / Math.PI;
@@ -140,17 +145,20 @@ if (typeof document !== 'undefined') {
   const format = (value, digits = 2) => Number(value.toFixed(digits)).toString();
   const fixed2 = v => v.toFixed(2);
   const dsLabel = v => DS_FRACTIONS.has(v) ? `${DS_FRACTIONS.get(v)}°` : `${format(v, 3)}°`;
-  // A preset can be opened with ?preset=empyrean|xrdynamic|generic or with #empyrean / #xrdynamic
+  // A preset can be opened with ?preset=empyrean|xrdynamic or with #empyrean / #xrdynamic
   const presetFromUrl = () => {
     const q = new URLSearchParams(location.search).get('preset');
     const h = location.hash.slice(1);
-    return [q, h].find(v => ['generic', 'empyrean', 'xrdynamic'].includes(v));
+    return [q, h].find(v => ['empyrean', 'xrdynamic'].includes(v));
   };
+  // the generic calculator moved to its own page
+  if (new URLSearchParams(location.search).get('preset') === 'generic' || location.hash === '#generic') location.replace('generic.html');
   const state = {
-    preset: presetFromUrl() || 'generic', fixedStep: 0.125, mask1: 14, mask2: 6,
-    genSoller: 0.04, diffSoller: '0.04', pairsAll: false
+    preset: presetFromUrl() || 'empyrean', fixedStep: 0.125, mask1: 14, mask2: 6,
+    diffSoller: '0.04', pairsAll: false
   };
-  const masksByMode = { fixed: [14, 6], automatic: [14, 2] };
+  // 14 / 6 mm in both modes: the Help's recommendation for a 16 mm holder
+  const masksByMode = { fixed: [14, 6], automatic: [14, 6] };
   let previousMode = 'fixed';
 
   function buildSeg(id, values, label, onPick) {
@@ -171,11 +179,10 @@ if (typeof document !== 'undefined') {
     });
   }
   const E = PRESETS.empyrean;
-  buildSeg('preset', ['generic', 'empyrean', 'xrdynamic'], v => ({ generic: 'Generic', empyrean: 'Empyrean-class', xrdynamic: 'XRDynamic-class' })[v], v => {
+  buildSeg('preset', ['empyrean', 'xrdynamic'], v => ({ empyrean: 'Empyrean-class', xrdynamic: 'XRDynamic-class' })[v], v => {
     state.preset = v;
-    try { history.replaceState(null, '', location.pathname + (v === 'generic' ? '' : '#' + v)); } catch (e) { /* sandboxed frame */ }   // shareable link to a preset
+    try { history.replaceState(null, '', location.pathname + '#' + v); } catch (e) { /* sandboxed frame */ }   // shareable link to a preset
   });
-  buildSeg('gen-soller', [0.0125, 0.02, 0.025, 0.03, 0.04, 0.05], v => v, v => { state.genSoller = Number(v); });
   buildSeg('fixed-ds', E.dsSteps, v => v === E.maxDivergence ? 'Max' : DS_FRACTIONS.get(v), v => { state.fixedStep = Number(v); });
   buildSeg('mask1', E.mask1Steps, v => v, v => { state.mask1 = Number(v); });
   buildSeg('mask2', E.mask2Steps, v => v, v => { state.mask2 = Number(v); });
@@ -186,24 +193,12 @@ if (typeof document !== 'undefined') {
     $(id + '-out').textContent = digits === undefined ? String(v) : v.toFixed(digits);
   }
 
-  function currentGeometry() {
-    return geometryFor(state.preset, {
-      radius: Number($('gen-radius').value),
-      soller: state.genSoller,
-      maskDistance: Number($('gen-mask-distance').value),
-      maxDivergence: Number($('ds-max').value)
-    });
-  }
+  const currentGeometry = () => geometryFor('empyrean');
 
   function renderCandidates(g, input, result) {
     const list = $('candidate-list');
     list.replaceChildren();
-    if (result.error) { $('candidate-count').textContent = ''; $('largest-mask').textContent = '—'; return; }
-    if (g.masks !== 'dual') {
-      const m = largestSingleMask(g, input.diameter, result.length);
-      $('largest-mask').innerHTML = m === null || m <= 0 ? 'none fits' : `${fixed2(Math.min(m, g.maskMax))}<small>mm</small>${m > g.maskMax ? ' (full range)' : ''}`;
-      return;
-    }
+    if (result.error) { $('candidate-count').textContent = ''; return; }
     // Group the fitting pairs by footprint: in series the narrower mask limits F, so many pairs are equivalent
     const groups = new Map();
     let count = 0;
@@ -251,7 +246,7 @@ if (typeof document !== 'undefined') {
   }
 
   function render() {
-    const preset = state.preset, dual = preset === 'empyrean', stepped = dual;
+    const preset = state.preset;
     // XRDynamic-class: the measurement software sets the DS, so only the beam mask is calculated (assets/mask-calc.js)
     const xrd = preset === 'xrdynamic';
     $('fit-bench').hidden = xrd; $('fit-after').hidden = xrd; $('xrd-bench').hidden = !xrd;
@@ -261,48 +256,32 @@ if (typeof document !== 'undefined') {
       return;
     }
     const mode = $('mode-automatic').checked ? 'automatic' : 'fixed';
-    if (dual) {
-      if (mode !== previousMode) {
-        masksByMode[previousMode] = [state.mask1, state.mask2];
-        [state.mask1, state.mask2] = masksByMode[mode];
-      }
-      masksByMode[mode] = [state.mask1, state.mask2];
+    if (mode !== previousMode) {
+      masksByMode[previousMode] = [state.mask1, state.mask2];
+      [state.mask1, state.mask2] = masksByMode[mode];
     }
+    masksByMode[mode] = [state.mask1, state.mask2];
     previousMode = mode;
 
-    // show the controls that belong to this preset
-    $('gen-geometry').hidden = preset !== 'generic';
-    $('emp-geometry').hidden = preset !== 'empyrean';
-    $('dual-masks').hidden = !dual;
-    $('single-mask').hidden = dual;
-    $('fixed-ds-steps').hidden = !(mode === 'fixed' && stepped);
-    $('fixed-ds-free').hidden = !(mode === 'fixed' && !stepped);
+    $('fixed-ds-steps').hidden = mode !== 'fixed';
     $('automatic-length-field').hidden = mode !== 'automatic';
-    $('ds-max-field').hidden = stepped || mode !== 'automatic';
-    $('mask').max = PRESETS.generic.maskMax;
-    if (Number($('mask').value) > Number($('mask').max)) $('mask').value = $('mask').max;
-    UI.paintRange($('mask'));
 
     if (Number($('stop-angle').value) < Number($('start-angle').value)) { $('stop-angle').value = Math.ceil(Number($('start-angle').value)); UI.paintRange($('stop-angle')); }
-    ['diameter', 'start-angle', 'stop-angle', 'gen-radius', 'gen-mask-distance'].forEach(id => sync(id));
-    sync('omega-offset', 1); sync('target-length', 1); sync('mask', 1); sync('ds-free', 3); sync('ds-max', 2);
-    paintSeg('gen-soller', state.genSoller);
+    ['diameter', 'start-angle', 'stop-angle'].forEach(id => sync(id));
+    sync('omega-offset', 1); sync('target-length', 1);
     paintSeg('fixed-ds', state.fixedStep); paintSeg('mask1', state.mask1); paintSeg('mask2', state.mask2); paintSeg('soller', state.diffSoller);
-    $('gen-soller-out').textContent = `${state.genSoller} rad`;
     $('fixed-ds-out').textContent = state.fixedStep === E.maxDivergence ? 'Max · 0.61°' : `${DS_FRACTIONS.get(state.fixedStep)}° · ${state.fixedStep}°`;
     $('mask1-out').textContent = state.mask1; $('mask2-out').textContent = state.mask2;
     $('soller-out').textContent = state.diffSoller === 'None' ? 'none' : `${state.diffSoller} rad`;
 
     const g = currentGeometry();
-    $('spec-text').textContent = preset === 'empyrean'
-      ? 'Empyrean-class geometry · R = 240 mm · incident Soller 0.03 rad · dual beam masks at 171.5 and 111 mm'
-      : `Generic geometry · R = ${g.radius} mm · incident Soller ${g.soller} rad · beam mask ${format(g.maskDistance, 1)} mm before the sample`;
+    $('spec-text').textContent = 'Empyrean-class geometry · R = 240 mm · incident Soller 0.03 rad · dual beam masks at 171.5 and 111 mm';
 
     const input = {
       mode, diameter: Number($('diameter').value), startAngle: Number($('start-angle').value),
       stopAngle: Number($('stop-angle').value), omegaOffset: Number($('omega-offset').value),
-      fixedDS: stepped ? state.fixedStep : Number($('ds-free').value), targetLength: Number($('target-length').value),
-      mask1: state.mask1, mask2: state.mask2, mask: Number($('mask').value)
+      fixedDS: state.fixedStep, targetLength: Number($('target-length').value),
+      mask1: state.mask1, mask2: state.mask2
     };
     const result = calculateSetup(g, input);
     renderCandidates(g, input, result);
@@ -327,7 +306,7 @@ if (typeof document !== 'undefined') {
     $('l-stop-label').textContent = mode === 'automatic' ? 'Est. L at stop' : 'L at stop';
     $('actual-length-stop').innerHTML = Number.isFinite(result.lengthStop) ? `${fixed2(result.lengthStop)}<small>mm</small>` : '∞';
 
-    const fix = g.masks === 'dual' ? 'Reduce the mask(s).' : 'Reduce the mask opening.';
+    const fix = 'Reduce the mask(s).';
     if (result.maskWarning) {
       status.classList.add('bad');
       text.textContent = `Overfills by ${(result.footprint - input.diameter).toFixed(1)} mm`;
@@ -380,7 +359,7 @@ if (typeof document !== 'undefined') {
     ].join(''));
   }
 
-  for (const id of ['diameter', 'start-angle', 'stop-angle', 'omega-offset', 'target-length', 'gen-radius', 'gen-mask-distance', 'mask', 'ds-free', 'ds-max'])
+  for (const id of ['diameter', 'start-angle', 'stop-angle', 'omega-offset', 'target-length'])
     $(id).addEventListener('input', render);
   window.addEventListener('hashchange', () => {
     const p = ({ '#empyrean': 'empyrean', '#xrdynamic': 'xrdynamic' })[location.hash];

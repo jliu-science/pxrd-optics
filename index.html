@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PXRD Optics · Powder X-ray diffraction optics</title>
-  <meta name="description" content="Interactive explanations of powder X-ray diffraction optics (Soller slits, divergence slits, beam masks, sample illumination) and geometry calculators for Bragg–Brentano diffractometers.">
+  <meta name="description" content="Interactive explanations of powder X-ray diffraction optics (Soller slits, divergence slits, beam masks, sample illumination) and a sample-illumination calculator.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
   <link rel="stylesheet" href="assets/look.css?v=14">
@@ -110,7 +110,7 @@
 
       <section id="calculators" aria-labelledby="calc-title">
         <h2 id="calc-title">Calculator</h2>
-        <p class="sub">First-principles sample-fit and beam-mask geometry.</p>
+        <p class="sub">First-principles sample-fit geometry; enter your own instrument dimensions.</p>
         <div class="calc-feature">
           <div class="cf-body">
             <span class="vp" aria-hidden="true">
@@ -133,15 +133,15 @@
               </svg>
             </span>
             <div class="cf-main">
-              <a class="tt" href="calculator.html">Sample-fit calculator</a>
-              <a class="btn" href="calculator.html">Open →</a>
+              <a class="tt" href="generic.html">Sample illumination calculator</a>
+              <a class="btn" href="generic.html">Open →</a>
             </div>
             <nav class="qs" aria-label="Presets">
               <span class="qs-h">Presets</span>
               <ul>
-                <li><a href="calculator.html?preset=generic"><span class="pn">Generic</span><span class="pd">Custom R · DS · mask</span><span class="ar">→</span></a></li>
-                <li><a href="calculator.html?preset=empyrean"><span class="pn">Empyrean-class</span><span class="pd">240 mm · DS + masks</span><span class="ar">→</span></a></li>
-                <li><a href="calculator.html?preset=xrdynamic"><span class="pn">XRDynamic-class</span><span class="pd">360 / 400 mm · mask</span><span class="ar">→</span></a></li>
+                <li><a href="generic.html"><span class="pn">Generic</span><span class="pd">Your R · DS · one or two masks</span><span class="ar">→</span></a></li>
+                <!--model--><li><a href="calculator.html?preset=empyrean"><span class="pn">Empyrean-class</span><span class="pd">240 mm · DS + masks</span><span class="ar">→</span></a></li>
+                <li><a href="calculator.html?preset=xrdynamic"><span class="pn">XRDynamic-class</span><span class="pd">360 / 400 mm · mask</span><span class="ar">→</span></a></li><!--/model-->
               </ul>
             </nav>
           </div>
@@ -154,7 +154,8 @@
     <div class="wrap">
       <div class="colophon">
         <p class="mark">© 2026 J. Liu · PXRD Optics</p>
-        <p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p>
+        <!--model--><p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p><!--/model-->
+        <!--generic-only <p class="note">An independently developed educational resource. Results are geometric estimates and should be checked on the actual instrument.</p> -->
       </div>
     </div>
   </footer>

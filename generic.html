@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample illumination calculator · PXRD Optics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="assets/look.css?v=14">
+  <style>
+    .spec { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 18px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
+    .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+    .numbox input { width: 100%; }
+    .teach { margin: 14px 0 0; padding: 9px 12px; border: 1px dashed var(--line-strong); border-radius: 4px; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); max-width: 640px; }
+    .sub-title { margin: 14px 0 6px; font: 500 12.5px/1.3 var(--sans); color: var(--ink-2); }
+    #g-svg { aspect-ratio: 540 / 340; }
+    .after { margin-top: 56px; }
+  </style>
+  <script data-goatcounter="https://jliu-science.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html">PXRD Optics</a>
+      <nav class="topnav" aria-label="Main">
+        <a href="index.html#learn">Optics</a>
+        <a href="index.html#calculators" aria-current="page">Calculator</a>
+        <a href="index.html#beam-path" class="opt">Beam path</a>
+      </nav>
+      <a class="gh-pill" href="https://github.com/jliu-science/pxrd-optics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="page-head">
+      <p class="eyebrow">Calculator · any Bragg–Brentano instrument</p>
+      <h1>Sample illumination</h1>
+      <p class="lede">Enter your own radius, divergence slit and beam-mask geometry, then see whether the illuminated patch fits the sample and which part of the optics limits it.</p>
+      <div class="spec"><span>flat sample · line source · incident Soller slit · none, one or two masks</span><button type="button" class="btn-line" data-drawer="model">Model &amp; limits</button></div>
+      <p class="teach"><strong>Teaching values.</strong> The numbers filled in below are made up for teaching and do not describe any real instrument. Replace them with the values for your own optics.</p>
+    </header>
+
+    <div class="bench">
+      <form class="controls" id="g-form" aria-label="Optics and sample" onsubmit="return false">
+        <section class="group" aria-labelledby="g1">
+          <h2 class="group-title" id="g1"><span class="num">1</span>Sample &amp; scan</h2>
+          <div class="two">
+            <div class="field"><label class="field-label" for="g-dia"><span>Sample diameter <i class="v">D</i></span></label><div class="numbox"><input id="g-dia" type="number" min="0" step="0.5" value="15"><span class="unit">mm</span></div></div>
+            <div class="field"><label class="field-label" for="g-r"><span>Radius <i class="v">R</i><span class="tip" tabindex="0" data-tip="Source-to-sample distance (goniometer radius).">?</span></span></label><div class="numbox"><input id="g-r" type="number" min="0" step="1" value="250"><span class="unit">mm</span></div></div>
+          </div>
+          <div class="two">
+            <div class="field"><label class="field-label" for="g-start"><span>Start 2<i class="v">θ</i></span></label><div class="numbox"><input id="g-start" type="number" min="0" step="0.5" value="10"><span class="unit">°</span></div></div>
+            <div class="field"><label class="field-label" for="g-stop"><span>Stop 2<i class="v">θ</i></span></label><div class="numbox"><input id="g-stop" type="number" min="0" step="1" value="80"><span class="unit">°</span></div></div>
+          </div>
+          <p class="field-hint">Use the sample itself, not the holder. Symmetric scan, ω = 2θ/2.</p>
+        </section>
+
+        <section class="group" aria-labelledby="g2">
+          <h2 class="group-title" id="g2"><span class="num">2</span>Divergence slit · length <i class="v">L</i></h2>
+          <div class="field">
+            <div class="seg" role="radiogroup" aria-label="Divergence slit mode">
+              <label><input type="radio" name="g-mode" value="fixed" checked>Fixed opening</label>
+              <label><input type="radio" name="g-mode" value="constant">Constant length</label>
+            </div>
+          </div>
+          <div class="field" id="g-fixed"><label class="field-label" for="g-ds"><span>DS opening <i class="v">α</i></span></label><div class="numbox"><input id="g-ds" type="number" min="0" step="0.05" value="0.2"><span class="unit">°</span></div></div>
+          <div class="two" id="g-const" hidden>
+            <div class="field"><label class="field-label" for="g-target"><span>Target <i class="v">L</i></span></label><div class="numbox"><input id="g-target" type="number" min="0" step="0.5" value="8"><span class="unit">mm</span></div></div>
+            <div class="field"><label class="field-label" for="g-dsmax"><span>Largest opening<span class="tip" tabindex="0" data-tip="The widest opening your programmable slit allows. Beyond the angle where it is reached, L falls below the target.">?</span></span></label><div class="numbox"><input id="g-dsmax" type="number" min="0" step="0.05" value="1"><span class="unit">°</span></div></div>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="g3">
+          <h2 class="group-title" id="g3"><span class="num">3</span>Beam masks · width <i class="v">F</i></h2>
+          <div class="two">
+            <div class="field"><label class="field-label" for="g-src"><span>Source length<span class="tip" tabindex="0" data-tip="Length of the line focus as seen along the beam (axial direction).">?</span></span></label><div class="numbox"><input id="g-src" type="number" min="0" step="0.5" value="10"><span class="unit">mm</span></div></div>
+            <div class="field"><label class="field-label" for="g-sol"><span>Soller <i class="v">α</i><span class="tip" tabindex="0" data-tip="Full acceptance angle of the incident Soller slit.">?</span></span></label><div class="numbox"><input id="g-sol" type="number" min="0" step="0.005" value="0.02"><span class="unit">rad</span></div></div>
+          </div>
+          <div class="field">
+            <div class="seg" role="radiogroup" aria-label="Number of beam masks">
+              <label><input type="radio" name="g-masks" value="none">No mask</label>
+              <label><input type="radio" name="g-masks" value="single">One mask</label>
+              <label><input type="radio" name="g-masks" value="double" checked>Two masks</label>
+            </div>
+          </div>
+          <div id="g-mask1">
+            <p class="sub-title">Mask 1 · nearer the source</p>
+            <div class="two">
+              <div class="field"><label class="field-label" for="g-m1"><span>Opening</span></label><div class="numbox"><input id="g-m1" type="number" min="0" step="0.5" value="8"><span class="unit">mm</span></div></div>
+              <div class="field"><label class="field-label" for="g-d1"><span>Distance to sample</span></label><div class="numbox"><input id="g-d1" type="number" min="0" step="1" value="160"><span class="unit">mm</span></div></div>
+            </div>
+          </div>
+          <div id="g-mask2">
+            <p class="sub-title" id="g-mask2-title">Mask 2 · nearer the sample</p>
+            <div class="two">
+              <div class="field"><label class="field-label" for="g-m2"><span>Opening</span></label><div class="numbox"><input id="g-m2" type="number" min="0" step="0.5" value="5"><span class="unit">mm</span></div></div>
+              <div class="field"><label class="field-label" for="g-d2"><span>Distance to sample</span></label><div class="numbox"><input id="g-d2" type="number" min="0" step="1" value="100"><span class="unit">mm</span></div></div>
+            </div>
+          </div>
+        </section>
+      </form>
+
+      <section class="stage" aria-live="polite" aria-label="Sample fit at the scan start">
+        <div class="vp">
+          <div class="status" id="status"><span id="status-text">Calculating</span><span class="msg" id="message"></span></div>
+          <svg id="g-svg" viewBox="0 0 540 340" role="img" aria-labelledby="g-svg-title"><title id="g-svg-title">To-scale top view of the illuminated patch on the sample at the scan start</title></svg>
+          <dl class="readout big">
+            <div><dt>Footprint × length · F × L</dt><dd id="g-o-fl">—</dd></div>
+            <div><dt>Max L for this D and F</dt><dd id="g-o-lmax">—</dd></div>
+          </dl>
+          <dl class="readout fine">
+            <div><dt>F set by</dt><dd id="g-o-lim" style="font-size:13px">—</dd></div>
+            <div><dt>Beam width W</dt><dd id="g-o-w">—</dd></div>
+            <div><dt>Full-intensity core</dt><dd id="g-o-core">—</dd></div>
+            <div><dt>DS start → stop</dt><dd id="g-o-ds">—</dd></div>
+            <div><dt>L at stop</dt><dd id="g-o-lstop">—</dd></div>
+          </dl>
+          <p class="vp-foot">Geometric estimate at the scan start, to scale; weak tails beyond F are not included.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="after" aria-label="Related pages">
+      <div class="links"><a href="divergent-slit.html">Divergence slit</a><a href="training.html">Beam masks</a><a href="beam-geometry.html">Beam geometry and sample illumination</a><!--model--><a href="calculator.html">Instrument reference calculator</a><!--/model--></div>
+    </section>
+  </main>
+
+  <dialog class="drawer" id="model" aria-labelledby="model-title">
+    <div class="drawer-head"><h2 id="model-title">Model &amp; limits</h2><button type="button" class="drawer-close" aria-label="Close">×</button></div>
+    <dl class="drawer-body">
+      <dt>Applicable configuration</dt>
+      <dd>Bragg–Brentano reflection geometry with a flat sample on the goniometer axis, a line source, an incident Soller slit and none, one or two beam masks. No instrument data are built in: every value comes from the fields.</dd>
+      <dt>Length along the beam, L</dt>
+      <dd>
+        <p>Point source at R, straight rays, ω = 2θ/2:</p>
+        <p class="formula">L = R/(sin ω / tan(α/2) + cos ω) + R/(sin ω / tan(α/2) − cos ω)</p>
+        <p>Constant-length mode solves this for α at each angle and caps it at the largest opening. Instrument software may use its own calibrated relation instead.</p>
+      </dd>
+      <dt>Width across the beam, F</dt>
+      <dd>
+        <p>Each point of the line source sends rays within ±α/2 of the beam axis (the Soller acceptance); each mask removes rays outside its opening. F is the full width at the sample that any ray still reaches. For a single limiting mask of opening m at distance d this is</p>
+        <p class="formula">F ≈ m + 2 · d · tan(α/2)</p>
+        <p>W = m + d · tan(α/2) for the limiting mask is shown for reference, and the core is the part at full intensity. "F set by" names the element that alone gives the same F: the source and Soller slit, one of the masks, or both masks together when rays clipped by both set the edge.</p>
+      </dd>
+      <dt>Sample-fit check</dt>
+      <dd>The patch is taken as an F × L rectangle centred on a round sample. It fits while L² + F² ≤ D². If F &gt; D, the masks limit; otherwise, if L &gt; √(D² − F²), the DS limits, worst at the scan start (low angle).</dd>
+      <dt>Assumptions and limitations</dt>
+      <dd><ul>
+        <li>Geometric envelope, not a measured profile; weak tails beyond F are not included, so check holder clearance on the instrument.</li>
+        <li>Without a Soller slit this model does not apply, and that is not the same as α = 0.</li>
+        <li>The teaching values filled in on load are fictional.</li>
+      </ul></dd>
+    </dl>
+  </dialog>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="colophon">
+        <p class="mark">© 2026 J. Liu · PXRD Optics</p>
+        <!--model--><p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p><!--/model-->
+        <!--generic-only <p class="note">An independently developed educational resource. Results are geometric estimates and should be checked on the actual instrument.</p> -->
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js?v=12"></script>
+  <script src="generic.js?v=1"></script>
+  <script src="assets/suite-drawer.js?v=5" defer></script>
+</body>
+</html>

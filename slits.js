@@ -5,7 +5,7 @@
   const rad = d => d * Math.PI / 180;
   const E = UI.el, P = UI.path, n = UI.n;
   const f2 = v => v.toFixed(2);
-  const R = 240;
+  const R = 250;   // teaching value, not tied to an instrument
 
   // Same geometric model as the divergence slit page (point source at R, flat sample, ω = 2θ/2).
   // Returns the landing distances of the limiting rays from the centre (near = source side).

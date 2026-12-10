@@ -54,8 +54,8 @@
             <div class="seg tight" id="ds-fixed" role="radiogroup" aria-label="Fixed divergence slit"></div>
           </div>
           <div class="field">
-            <label class="field-label" for="ds-radius"><span>Goniometer radius <i class="v">R</i><span class="tip" tabindex="0" data-tip="Source-to-sample distance. Use your instrument's value.">?</span></span><span class="num"><span id="ds-radius-out">240</span> mm</span></label>
-            <input class="range" id="ds-radius" type="range" min="150" max="500" step="5" value="240">
+            <label class="field-label" for="ds-radius"><span>Goniometer radius <i class="v">R</i><span class="tip" tabindex="0" data-tip="Source-to-sample distance. Use your instrument's value.">?</span></span><span class="num"><span id="ds-radius-out">250</span> mm</span></label>
+            <input class="range" id="ds-radius" type="range" min="150" max="500" step="5" value="250">
           </div>
           <div class="field">
             <label class="field-label" for="ds-sample"><span>Sample length along the beam<span class="tip" tabindex="0" data-tip="Use the sample itself, not the holder. Rectangular: the side along the beam. Round: the diameter, or √(D² − F²) to keep the full axial footprint F on the sample (see beam geometry).">?</span></span><span class="num"><span id="ds-sample-out">10.0</span> mm</span></label>
@@ -105,7 +105,7 @@
           <p><a href="https://journals.iucr.org/j/issues/2023/03/00/dv5004/" target="_blank" rel="noopener noreferrer">IUCr education article, Part II, Eq. 52</a> · <a href="https://journals.iucr.org/j/issues/1999/01/00/gl0561/" target="_blank" rel="noopener noreferrer">IUCr Rietveld refinement guidelines</a></p>
         </div>
       </details>
-      <div class="links"><a href="calculator.html">Sample-fit calculator →</a></div>
+      <div class="links"><a href="generic.html">Sample illumination calculator →</a><!--model--><a href="calculator.html">Instrument reference calculator →</a><!--/model--></div>
     </section>
 
     <nav class="pager" aria-label="General XRD optics pages">
@@ -119,7 +119,8 @@
     <div class="wrap">
       <div class="colophon">
         <p class="mark">© 2026 J. Liu · PXRD Optics</p>
-        <p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p>
+        <!--model--><p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p><!--/model-->
+        <!--generic-only <p class="note">An independently developed educational resource. Results are geometric estimates and should be checked on the actual instrument.</p> -->
       </div>
     </div>
   </footer>

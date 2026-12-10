@@ -91,20 +91,20 @@
           <thead><tr><th scope="col">Quantity</th><th scope="col">Direction</th><th scope="col">Mainly set by</th><th scope="col">What it describes</th></tr></thead>
           <tbody>
             <tr><th scope="row">Irradiated length <i class="v">L</i></th><td data-label="Direction">Along the beam, in the scattering plane</td><td data-label="Mainly set by">Divergence slit opening and incident angle ω</td><td data-label="What it describes">Geometric length between the limiting rays on the sample</td></tr>
-            <tr><th scope="row">Beam width <i class="v">W</i></th><td data-label="Direction">Across the beam, axial</td><td data-label="Mainly set by">Beam mask(s), Soller acceptance</td><td data-label="What it describes"><i class="v">W</i> ≈ m + L<sub>mask</sub> · tan(α/2), the width used throughout these pages</td></tr>
+            <tr><th scope="row">Beam width <i class="v">W</i></th><td data-label="Direction">Across the beam, axial</td><td data-label="Mainly set by">Beam mask(s), Soller acceptance</td><td data-label="What it describes"><i class="v">W</i> ≈ m + L<sub>mask</sub> · tan(α/2), the width used throughout these pages<!--model--> and quoted in the Empyrean tables<!--/model--></td></tr>
             <tr><th scope="row">Beam FWHM <i class="v">W</i><sub>FWHM</sub></th><td data-label="Direction">Across the beam, axial</td><td data-label="Mainly set by">Beam mask(s), Soller acceptance, source</td><td data-label="What it describes">Width at half the maximum intensity of the actual profile; close to m, so somewhat smaller than <i class="v">W</i></td></tr>
             <tr><th scope="row">Full axial footprint <i class="v">F</i></th><td data-label="Direction">Across the beam, axial</td><td data-label="Mainly set by">Same as W</td><td data-label="What it describes">Full width down to (near) zero intensity; always ≥ W</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:14px">W shows where most of the intensity falls; F shows whether any of the beam leaves the sample. The instrument calculators supply L, W and F for documented configurations.</p>
-      <div class="links"><a href="divergent-slit.html">Divergence slit (L)</a><a href="training.html">Beam masks (W and F)</a><a href="calculator.html">Sample-fit calculator →</a></div>
+      <p style="margin-top:14px">W shows where most of the intensity falls; F shows whether any of the beam leaves the sample. The <a href="generic.html">sample illumination calculator</a> computes L, W and F from your own geometry<!--model-->; the instrument reference calculator uses documented values for specific configurations<!--/model-->.</p>
+      <div class="links"><a href="divergent-slit.html">Divergence slit (L)</a><a href="training.html">Beam masks (W and F)</a><a href="generic.html">Sample illumination calculator →</a><!--model--><a href="calculator.html">Instrument reference calculator →</a><!--/model--></div>
     </section>
 
     <nav class="pager" aria-label="General XRD optics pages">
       <a class="prev" href="training.html"><span>← Previous</span><strong>Beam masks</strong></a>
       <span class="count">5 / 5</span>
-      <a class="next" href="index.html#calculators"><span>Next →</span><strong>Instrument calculators</strong></a>
+      <a class="next" href="index.html#calculators"><span>Next →</span><strong>Calculators</strong></a>
     </nav>
   </main>
 
@@ -112,7 +112,8 @@
     <div class="wrap">
       <div class="colophon">
         <p class="mark">© 2026 J. Liu · PXRD Optics</p>
-        <p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p>
+        <!--model--><p class="note">An independent educational project, not affiliated with or endorsed by Malvern Panalytical or Anton Paar. Product names are trademarks of their respective owners and are used only to describe instrument geometry. Verify final optical settings against the manufacturer's documentation and your local facility procedures.</p><!--/model-->
+        <!--generic-only <p class="note">An independently developed educational resource. Results are geometric estimates and should be checked on the actual instrument.</p> -->
       </div>
     </div>
   </footer>
@@ -137,7 +138,7 @@
       $('g-maxlf').innerHTML = F > D ? 'F > D' : mm(Math.sqrt(D * D - F * F));
 
       var st = $('status');
-      // Same rule and wording as the sample-fit calculator: the whole beam fits while L² + F² ≤ D²;
+      // Same rule and wording as the sample illumination calculator: the whole beam fits while L² + F² ≤ D²;
       // the overfill is how far F exceeds D, or how far L exceeds the largest allowed L = √(D² − F²)
       if (F > D) { st.className = 'status bad'; $('status-text').textContent = 'Overfills by ' + (F - D).toFixed(1) + ' mm'; $('message').textContent = 'F ' + f2(F) + ' mm is wider than D: no length fits. Use a smaller mask.'; }
       else if (dF > D) { var Lmax = Math.sqrt(D * D - F * F); st.className = 'status bad'; $('status-text').textContent = 'Overfills by ' + (L - Lmax).toFixed(1) + ' mm'; $('message').textContent = 'L ' + f2(L) + ' mm exceeds √(D² − F²) = ' + f2(Lmax) + ' mm' + (dW <= D ? '; the W patch alone would fit.' : '.') + ' Reduce L (smaller DS) or F (smaller mask).'; }

@@ -24,15 +24,27 @@ Interactive diagrams help users explore how different optical components affect 
 
 The diagrams are primarily intended for conceptual understanding and are not necessarily to scale.
 
-## Calculator
+Where a general page needs instrument-like numbers (radius, mask distances, source length, Soller acceptance), it uses fictional teaching values, labelled on the page, not the values of any real instrument.
+
+## Generic Sample-Illumination Calculator
+
+`generic.html` checks whether the illuminated patch fits a round sample for any Bragg–Brentano instrument. The user enters the radius, divergence slit (fixed opening, or constant length with a largest opening), source length, Soller acceptance and none, one or two beam masks with their distances from the sample. It reports the length L along the beam, the full width F across it, which element sets F (source and Soller slit, Mask 1, Mask 2, or both masks together) and whether the DS or the masks limit the fit. No instrument data are built in; the values filled in on load are fictional teaching values.
+
+## Instrument Reference Calculator
+
+`calculator.html` uses the same geometry with the dimensions and setting steps of two specific instruments, as presets. It is kept separate from the general pages and is not part of the Generic preview. Every value is listed with its source in [SOURCES.md](SOURCES.md).
 
 The calculator uses first-principles Bragg–Brentano geometry (flat sample, line focus). No manufacturer lookup tables or empirical relations are used.
 
-### Sample-fit calculator
+### Empyrean-class preset
 
-Checks whether the illuminated patch (irradiated length L × beam footprint F) fits a round sample at the scan start, for a fixed or automatic divergence slit and one or two beam masks. It starts from a generic goniometer; optional presets fill in only the geometric dimensions of an Empyrean-class (dual beam masks, R = 240 mm) or XRDynamic-class (single beam mask, R = 360/400 mm) instrument. It also gives the beam mask width: the relation between the mask opening m and the full axial width F behind the incident Soller slit, in both directions. With the XRDynamic-class preset only the beam mask is calculated, because the measurement software sets the divergence slit.
+Dual beam masks, R = 240 mm, fixed or automatic divergence slit. The mask steps, the mask distances (171.5 and 111 mm), the fixed DS steps, the 0.61° maximum, the 0.5–20 mm automatic range and the 14 / 6 mm default masks come from the Malvern Panalytical Data Collector Help; R = 240 mm and the diffracted Soller options come from the MultiCore Optics Optimization Guide workbook supplied by Malvern Panalytical. The incident Soller is fixed at 0.03 rad inside the dual-mask module.
 
-Results are geometric estimates and should be checked on the instrument.
+### XRDynamic-class preset
+
+Beam mask only, because the measurement software sets the divergence slit. F = m + 2 (R − 242.4 mm) tan(α/2), R = 360 or 400 mm and the Soller options come from an Anton Paar calculation workbook for line focus. The mask range (up to 13.7 mm) and the condition of a mask below 14 mm are Anton Paar's limits for this instrument and appear only in this preset.
+
+These values apply only to the documented configurations and should not be assumed valid for other optics without verification.
 
 ## Educational Use
 
@@ -59,9 +71,20 @@ Users should verify calculated results against their actual instrument configura
 | General XRD optics | Fixed, programmable and automatic DS | `slits.html` |
 | General XRD optics | Beam masks | `training.html` |
 | General XRD optics | Beam geometry and sample illumination | `beam-geometry.html` |
-| Calculator | Sample-fit calculator with beam mask width (generic, with instrument geometry presets) | `calculator.html`, `app.js`, `assets/mask-calc.js` |
+| Generic calculator | Sample illumination, any Bragg–Brentano instrument | `generic.html`, `generic.js` |
+| Instrument reference | Empyrean-class and XRDynamic-class presets | `calculator.html`, `app.js`, `assets/mask-calc.js` |
 
 The site is static HTML, CSS and JavaScript served by GitHub Pages; no build step is required.
+
+## Generic Preview
+
+A standalone preview with only the general pages and the generic calculator can be built with
+
+```
+py tools/build_generic.py
+```
+
+It writes `_generic/` (not tracked), leaves out `calculator.html`, `app.js` and `assets/mask-calc.js`, removes every `<!--model-->…<!--/model-->` block from the general pages, and stops with an error if any instrument name or instrument parameter is still present. Open `_generic/index.html` in a browser to view it.
 
 ## Attribution
 
